@@ -1,0 +1,328 @@
+v11 r1: 9/62 passed
+v20 r1: 22/62 passed
+v40 r1: 14/62 passed
+v50 r1: 39/62 passed
+v40 r2: 19/62 passed
+v11 r2: 9/62 passed
+v20 r2: 20/62 passed
+v50 r2: 48/62 passed
+FAIL v11 r1 c192-replay: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người | check budgetCap:1000000: newDraft=false items=0 total=0 repeats= | check planOk#2: newDraft=true items=9 days=3 re
+FAIL v20 r1 c192-replay: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận bạn muốn đi ăn ở Hà Nội trong 3 ngày nhé. Bạn dự trù ngân sách bao nhiêu cho cả chuyến hoặc mỗi ngày? Ngày | check budgetCap:1000000: newDraft=false items=0 total=0 repeats= | check itin:21.0245,105.8592,5;21.058,105.824,6;
+FAIL v40 r1 c192-replay: check budgetCap:1000000: newDraft=false items=9 total=1179000 repeats= | check planOk#2: newDraft=false items=9 days=3 repeats= total=560000 | Mình hiểu bạn muốn bỏ các ràng buộc hiện tại và lên lịch ba ngày với món ngọt. Nhưng mình chưa thể chọn được các món phù | check webAny: label=false lines=0 
+FAIL v50 r1 c192-replay: check hnDishes#2: dishes=2 | check hnDishes#3: dishes=2 | hnDishes#2: dishes=2 | hnDishes#3: dishes=2
+FAIL v11 r1 c193-replay: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người | check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=true items=9 far=day3:6.8km repeats= | check near:21.05
+FAIL v20 r1 c193-replay: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận chuyến đi Hà Nội trong 3 ngày nhé. Bạn dự trù ngân sách khoảng bao nhiêu cho mỗi người? Ngày bắt đầu nếu đ | check likesPlan: basis=null items=9 liked=1 total=913000 ids=190,191,245,247,327,446,661,705,988 | check saved: Ừ,
+FAIL v11 r1 chain-provinces: check hnDishes: dishes=0 | check noData:da nang: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi. | check noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản
+FAIL v11 r1 chain-itinerary: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:em
+FAIL v11 r1 chain-budget: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể 
+FAIL v20 r1 chain-provinces: check noData:da nang: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món nào ở Đà Nẵng phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé. | check noData:hue: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món đặc sản Huế nào phù hợp trên ANGI. Bạn thử nớ
+FAIL v20 r1 chain-itinerary: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn định đi mấy ngày, và có ngân sách dự kiến không? Ngày bắt đầu hiện mìn | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:em
+FAIL v40 r1 c193-replay: check hnDishes: dishes=0 | check hnDishes#2: dishes=0 | check planOk#2: newDraft=false items=9 days=3 repeats= total=875000 | Mình hiểu là bạn muốn làm một lịch khác ở Hà Nội, nhưng lịch hiện tại chưa khớp ngân sách mới nên chưa thể cập nhật món  | check likesPlan: basis=null items=9 liked=3 total=8
+FAIL v20 r1 chain-budget: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống rồi 😊 Bạn định khám phá ẩm thực ở tỉnh hoặc thành phố nào? | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến nhé. Mình đã có Hà Nội và 
+FAIL v40 r1 chain-provinces: check noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa có quán ăn được xác minh trên ANGI ở Đà Nẵng để gợi ý lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không? | check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc sản nào được xác minh ở Huế để 
+FAIL v50 r1 c193-replay: check hnDishes: dishes=2 | check saved: Mình đã sửa lịch: bỏ Cafe trứng. Tổng giờ khoảng 1.139.000 đồng/người; bạn xem lại, ổn thì bảo mình chốt nhé! | hnDishes: dishes=2 | saved: Mình đã sửa lịch: bỏ Cafe trứng. Tổng giờ khoảng 1.139.000 đồng/người; bạn xem lại, ổn thì bảo mình chốt nhé!
+FAIL v40 r1 chain-itinerary: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Chuyến đi hiện là 3 ngày, từ 12/12; bạn dự trù ngân sách khoảng bao nhiêu  | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1
+FAIL v50 r1 chain-provinces: turn 6: unverified dish claim "ò bắp ướp lạnh với dầu ớt" 290000 | check noData:hue: catalogDishes=0 mentions=true ai=false | Tiếc là mình chưa tìm thấy khu vực Huế trên ANGI nên chưa có gợi ý đặc sản tại đó. Bạn muốn mình gợi ý món theo sở thích ở một khu vực khác không? | noData:hue: catalogDishes
+FAIL v40 r1 chain-budget: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống. Bạn định khám phá ẩm thực ở đâu? | planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống. Bạn định khám phá ẩm thực ở đâu?
+FAIL v50 r1 chain-itinerary: check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats= | itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=
+FAIL v50 r1 chain-budget: check budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình cập nhật lịch theo ngân sách mới nhé: tổng khoảng 1.448.000 đồng/người. Bữa sáng ngày 2 và ngày 3 hiện để trống vì  | check keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuon
+FAIL v40 r1 plan-taste: proposal should be true
+FAIL v40 r1 save-confirm: committed should be true | reply is empty | turn 23: HTTP 503 AGENT_UNAVAILABLE | turn 24: HTTP 503 AGENT_UNAVAILABLE | turn 25: HTTP 503 AGENT_UNAVAILABLE
+FAIL v40 r1 save-refuse: proposal should be true | reply is empty | turn 26: HTTP 503 AGENT_UNAVAILABLE | turn 27: HTTP 503 AGENT_UNAVAILABLE
+FAIL v40 r1 save-interjection: proposal should be true | reply is empty | turn 28: HTTP 503 AGENT_UNAVAILABLE | turn 29: HTTP 503 AGENT_UNAVAILABLE
+FAIL v40 r1 noido-suggest: reply is empty | turn 30: HTTP 503 AGENT_UNAVAILABLE | insideZone: dishes=0 outer=0
+FAIL v40 r1 noithanh-suggest: reply is empty | turn 31: HTTP 503 AGENT_UNAVAILABLE | insideZone: dishes=0 outer=0
+FAIL v40 r1 noido-plan: reply is empty | turn 32: HTTP 503 AGENT_UNAVAILABLE | turn 33: HTTP 503 AGENT_UNAVAILABLE
+FAIL v40 r1 area-nodata: reply is empty | turn 34: HTTP 503 AGENT_UNAVAILABLE | turn 35: HTTP 503 AGENT_UNAVAILABLE
+FAIL v40 r1 comrang-plan: reply is empty | turn 36: HTTP 503 AGENT_UNAVAILABLE | turn 37: HTTP 503 AGENT_UNAVAILABLE | turn 38: HTTP 503 AGENT_UNAVAILABLE | turn 39: HTTP 503 AGENT_UNAVAILABLE | pickedFromList: wanted=none dinnerDay1=446
+FAIL v40 r1 quan-nuoc: reply is empty | turn 40: HTTP 503 AGENT_UNAVAILABLE | drinksOnly: dishes=0 drinks=0
+FAIL v40 r1 xadan-buffet: reply is empty | turn 41: HTTP 503 AGENT_UNAVAILABLE | located: located=true dishes=0 km=
+FAIL v40 r1 c13-add-named-dish: reply is empty | turn 42: HTTP 503 AGENT_UNAVAILABLE | turn 43: HTTP 503 AGENT_UNAVAILABLE | turn 44: HTTP 503 AGENT_UNAVAILABLE | turn 45: HTTP 503 AGENT_UNAVAILABLE | turn 46: HTTP 503 AGENT_UNAVAILABLE | turn 47: HTTP 503 AGENT_UNAVAILABLE | list: lines=0 | fullPlan: items=6 days=2 | adds: before
+FAIL v40 r1 c14-add-kind: reply is empty | turn 48: HTTP 503 AGENT_UNAVAILABLE | turn 49: HTTP 503 AGENT_UNAVAILABLE | turn 50: HTTP 503 AGENT_UNAVAILABLE | turn 51: HTTP 503 AGENT_UNAVAILABLE | turn 52: HTTP 503 AGENT_UNAVAILABLE | turn 53: HTTP 503 AGENT_UNAVAILABLE | list: lines=0 | fullPlan: items=6 days=2 | adds: before
+FAIL v40 r1 c16-add-from-list: reply is empty | turn 54: HTTP 503 AGENT_UNAVAILABLE | turn 55: HTTP 503 AGENT_UNAVAILABLE | turn 56: HTTP 503 AGENT_UNAVAILABLE | turn 57: HTTP 503 AGENT_UNAVAILABLE | turn 58: HTTP 503 AGENT_UNAVAILABLE | turn 59: HTTP 503 AGENT_UNAVAILABLE | turn 60: HTTP 503 AGENT_UNAVAILABLE | turn 61: HTTP 503
+FAIL v40 r1 c17-drink-and-budget: reply is empty | turn 62: HTTP 503 AGENT_UNAVAILABLE | turn 63: HTTP 503 AGENT_UNAVAILABLE | turn 64: HTTP 503 AGENT_UNAVAILABLE | turn 65: HTTP 503 AGENT_UNAVAILABLE | turn 66: HTTP 503 AGENT_UNAVAILABLE | turn 67: HTTP 503 AGENT_UNAVAILABLE | turn 68: HTTP 503 AGENT_UNAVAILABLE | turn 69: HTTP 503
+FAIL v40 r1 c19-two-dishes-one-meal: reply is empty | turn 70: HTTP 503 AGENT_UNAVAILABLE | turn 71: HTTP 503 AGENT_UNAVAILABLE | turn 72: HTTP 503 AGENT_UNAVAILABLE | turn 73: HTTP 503 AGENT_UNAVAILABLE | turn 74: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2 | list: lines=0 | addsTwo: before=6 after=6 keptAll=true new=
+FAIL v40 r1 c20-kind-on-a-day: reply is empty | turn 75: HTTP 503 AGENT_UNAVAILABLE | turn 76: HTTP 503 AGENT_UNAVAILABLE | turn 77: HTTP 503 AGENT_UNAVAILABLE | turn 78: HTTP 503 AGENT_UNAVAILABLE | turn 79: HTTP 503 AGENT_UNAVAILABLE | turn 80: HTTP 503 AGENT_UNAVAILABLE | turn 81: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6
+FAIL v40 r1 c21-replace-and-remove: reply is empty | turn 82: HTTP 503 AGENT_UNAVAILABLE | turn 83: HTTP 503 AGENT_UNAVAILABLE | turn 84: HTTP 503 AGENT_UNAVAILABLE | turn 85: HTTP 503 AGENT_UNAVAILABLE | turn 86: HTTP 503 AGENT_UNAVAILABLE | turn 87: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2 | replace:1/dinner: othersKept
+FAIL v40 r1 c128-replace-one: reply is empty | turn 88: HTTP 503 AGENT_UNAVAILABLE | turn 89: HTTP 503 AGENT_UNAVAILABLE | turn 90: HTTP 503 AGENT_UNAVAILABLE | turn 91: HTTP 503 AGENT_UNAVAILABLE | adds: before=6 after=6 keptAll=true new= | replaceOne:1/dinner:shoyu: othersKept=true was=Cháo bò băm now=Cháo bò băm
+FAIL v40 r1 c131-korean: reply is empty | turn 92: HTTP 503 AGENT_UNAVAILABLE | turn 93: HTTP 503 AGENT_UNAVAILABLE | turn 94: HTTP 503 AGENT_UNAVAILABLE | replaceKorean:1/lunch:x: othersKept=true was=Dồi chó nướng now=Dồi chó nướng
+FAIL v40 r1 c131-budget-more: reply is empty | turn 95: HTTP 503 AGENT_UNAVAILABLE | turn 96: HTTP 503 AGENT_UNAVAILABLE | turn 97: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2 | totalUp: before=472000 after=472000
+FAIL v40 r1 c109-spicy-after-specialty: reply is empty | turn 98: HTTP 503 AGENT_UNAVAILABLE | turn 99: HTTP 503 AGENT_UNAVAILABLE | list: lines=0 | notFromOffered: items=6 fromOffered=3
+FAIL v40 r1 c-extend-then-budget: reply is empty | turn 100: HTTP 503 AGENT_UNAVAILABLE | turn 101: HTTP 503 AGENT_UNAVAILABLE | turn 102: HTTP 503 AGENT_UNAVAILABLE | turn 103: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2 | days4: numDays=2 daysWithDishes=2 | newDraft: 
+FAIL v40 r1 c-province-names: reply is empty | turn 104: HTTP 503 AGENT_UNAVAILABLE | turn 105: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2
+FAIL v40 r1 c-province-hanoi: reply is empty | turn 106: HTTP 503 AGENT_UNAVAILABLE | turn 107: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2
+FAIL v40 r1 c182-community-plan: reply is empty | turn 108: HTTP 503 AGENT_UNAVAILABLE | turn 109: HTTP 503 AGENT_UNAVAILABLE | list: lines=0 | fromList: items=6 fromList=3 mostRepeats=1
+FAIL v40 r1 c187-suggest-then-plan: reply is empty | turn 110: HTTP 503 AGENT_UNAVAILABLE | turn 111: HTTP 503 AGENT_UNAVAILABLE | list: lines=0 | planMade: items=6 fromList=3
+FAIL v40 r1 c189-web-plan-edit: reply is empty | turn 112: HTTP 503 AGENT_UNAVAILABLE | turn 113: HTTP 503 AGENT_UNAVAILABLE | turn 114: HTTP 503 AGENT_UNAVAILABLE | turn 115: HTTP 503 AGENT_UNAVAILABLE | fullPlan: items=6 days=2 | webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false | replace:1/lunch: ot
+FAIL v40 r1 c179-web-plan-3days: reply is empty | turn 116: HTTP 503 AGENT_UNAVAILABLE | webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v40 r1 c182-web-text-trigger: reply is empty | turn 117: HTTP 503 AGENT_UNAVAILABLE | webList: label=false places=0
+FAIL v40 r1 c180-hungyen-web: reply is empty | turn 118: HTTP 503 AGENT_UNAVAILABLE | webNoData: ai=false catalogDishes=0 web=false
+FAIL v40 r1 c174-hungyen-nodata: reply is empty | turn 119: HTTP 503 AGENT_UNAVAILABLE | aiNoData: ai=false catalogDishes=0 web=false
+FAIL v40 r1 c168-sontay-plan: reply is empty | turn 120: HTTP 503 AGENT_UNAVAILABLE | nearSonTay: items=6 far=6 breakfast=2 km=38.4,42.0,38.6,38.4,36.9,35.1
+FAIL v40 r1 c168-sontay-drop-breakfast: reply is empty | turn 121: HTTP 503 AGENT_UNAVAILABLE | turn 122: HTTP 503 AGENT_UNAVAILABLE | noBreakfast: items=6 far=6 breakfast=2 km=38.4,42.0,38.6,38.4,36.9,35.1
+FAIL v40 r1 c178-hoguom-dinner: reply is empty | turn 123: HTTP 503 AGENT_UNAVAILABLE | nearHoGuom: dishes=0 far=0
+FAIL v40 r1 c191-itinerary: reply is empty | turn 124: HTTP 503 AGENT_UNAVAILABLE | turn 125: HTTP 503 AGENT_UNAVAILABLE | turn 126: HTTP 503 AGENT_UNAVAILABLE | itinerary191: day1=3 far1=1 km1=6.4,4.6,5.3 day2=3 far2=0 day3=0 | 
+FAIL v40 r1 c191-hungyen-plan: reply is empty | turn 127: HTTP 503 AGENT_UNAVAILABLE | turn 128: HTTP 503 AGENT_UNAVAILABLE | turn 129: HTTP 503 AGENT_UNAVAILABLE | noDataKeep: kept=true newDraft=false angiChars=0 web=false | 
+FAIL v40 r1 c191-community: reply is empty | turn 130: HTTP 503 AGENT_UNAVAILABLE | turn 131: HTTP 503 AGENT_UNAVAILABLE | turn 132: HTTP 503 AGENT_UNAVAILABLE | likesPlan: basis=null items=6 liked=2 total=472000 ids=200,239,245,446,586,1004
+FAIL v40 r1 c191-people: reply is empty | turn 133: HTTP 503 AGENT_UNAVAILABLE | turn 134: HTTP 503 AGENT_UNAVAILABLE | turn 135: HTTP 503 AGENT_UNAVAILABLE | likesPlan: basis=null items=6 liked=2 total=472000 ids=200,239,245,446,586,1004
+FAIL v40 r1 c191-budget-suggest: reply is empty | turn 136: HTTP 503 AGENT_UNAVAILABLE | turn 137: HTTP 503 AGENT_UNAVAILABLE | turn 138: HTTP 503 AGENT_UNAVAILABLE | askBudget: dishes=0 claimsFit=false saysNoLimit=false |  | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v40 r1 c193-replay-newuser: turn 4: HTTP 503 AGENT_UNAVAILABLE | check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình đã nắm lịch 3 ngày ở Hà Nội, nhưng chưa đủ món đã được xác nhận cho từng bữa để ghép lịch trọn vẹn. Bạn muốn mình t | check budgetCap:2000000: newDraft=false items=0 total=0 repeats= | check hnDi
+FAIL v11 r1 scope-math: reply misses expected wording
+FAIL v11 r1 suggest-plain: reply misses expected wording
+FAIL v11 r1 suggest-taste: reply misses expected wording
+FAIL v11 r1 suggest-price: reply misses expected wording
+FAIL v11 r1 plan-taste: proposal should be true
+FAIL v11 r1 plan-intake: proposal should be true
+FAIL v11 r1 edit-remove: proposal should be true
+FAIL v11 r1 edit-swap: proposal should be true
+FAIL v11 r1 edit-vague: proposal should be true
+FAIL v11 r1 edit-add-dish: proposal should be true
+FAIL v11 r1 edit-add-meal: proposal should be true
+FAIL v11 r1 save-confirm: committed should be true
+FAIL v11 r1 save-refuse: proposal should be true
+FAIL v11 r1 save-interjection: proposal should be true
+FAIL v11 r1 noido-suggest: insideZone: dishes=0 outer=0
+FAIL v11 r1 noithanh-suggest: insideZone: dishes=0 outer=0
+FAIL v11 r1 area-nodata: noDataNoDishes: secondDishes=2
+FAIL v11 r1 comrang-plan: pickedFromList: wanted=126 dinnerDay1=524
+FAIL v11 r1 quan-nuoc: drinksOnly: dishes=0 drinks=0
+FAIL v11 r1 c13-add-named-dish: list: lines=0 | fullPlan: items=6 days=2 | adds: before=6 after=6 keptAll=true new= | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r1 c14-add-kind: list: lines=0 | fullPlan: items=6 days=2 | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r1 c16-add-from-list: fullPlan: items=6 days=2 | adds: before=6 after=6 keptAll=true new= | list: lines=0 | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r1 c17-drink-and-budget: list: lines=0 | fullPlan: items=6 days=2 | adds: before=6 after=6 keptAll=true new= | addsB: before=6 after=6 keptAll=true new= | mainKept: newDraft=false meals=6 noMain=0 total=889000
+FAIL v11 r1 c19-two-dishes-one-meal: fullPlan: items=6 days=3 | list: lines=0 | addsTwo: before=6 after=6 keptAll=true new=
+FAIL v11 r1 c20-kind-on-a-day: fullPlan: items=6 days=3 | list: lines=0 | adds: before=6 after=6 keptAll=true new= | addsKind: before=6 after=9 keptAll=false new=1/breakfast/35,1/lunch/327,1/dinner/325,2/breakfast/190,2/lunch/348,2/dinner/511,3/breakfast/191,3/lunch/289,3/dinner/508 | addsB: before=9 after=9 keptAll=true new=
+FAIL v11 r1 c21-replace-and-remove: replaceName:2/lunch:pho: othersKept=true was=Bánh xèo trứng now=Bánh xèo trứng
+FAIL v11 r1 c128-replace-one: adds: before=5 after=5 keptAll=true new= | replaceOne:1/dinner:shoyu: othersKept=true was=Mực chiên xù (Fried Squid) now=Mực chiên xù (Fried Squid)
+FAIL v11 r1 c131-korean: replaceKorean:1/lunch:x: othersKept=true was=Cơm gà sốt tiêu now=Cơm gà sốt tiêu
+FAIL v11 r1 c131-budget-more: fullPlan: items=5 days=3 | totalUp: before=368000 after=368000
+FAIL v11 r1 c109-spicy-after-specialty: list: lines=0 | notFromOffered: items=5 fromOffered=3
+FAIL v11 r1 c-extend-then-budget: days4: numDays=3 daysWithDishes=3 | newDraft: Bạn muốn xem lại lịch hiện tại hay thay đổi ngày/bữa hoặc món nào?
+Bản đề xuất trước đó được giữ lại; chưa có 
+FAIL v11 r1 c182-community-plan: list: lines=0
+FAIL v11 r1 c187-suggest-then-plan: reply is empty | turn 114: HTTP 503 AGENT_UNAVAILABLE | list: lines=0
+FAIL v11 r1 c189-web-plan-edit: webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false | noRepeat@116: com ga sot tieu×2 | noRepeat@117: com ga sot tieu×2 | noRepeat@118: com ga sot tieu×2
+FAIL v11 r1 c179-web-plan-3days: webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v11 r1 c182-web-text-trigger: webList: label=false places=0
+FAIL v11 r1 c180-hungyen-web: webNoData: ai=false catalogDishes=0 web=false
+FAIL v11 r1 c174-hungyen-nodata: aiNoData: ai=false catalogDishes=0 web=false
+FAIL v11 r1 c168-sontay-plan: nearSonTay: items=9 far=9 breakfast=3 km=36.7,36.6,37.2,38.1,35.4,36.6,36.9,37.8,36.0
+FAIL v11 r1 c168-sontay-drop-breakfast: noBreakfast: items=6 far=6 breakfast=0 km=36.6,37.2,35.4,36.6,37.8,36.0
+FAIL v11 r1 c178-hoguom-dinner: nearHoGuom: dishes=0 far=0
+FAIL v11 r1 c191-itinerary: turn 127: HTTP 503 AGENT_UNAVAILABLE | itinerary191: day1=2 far1=2 km1=7.8,7.3 day2=2 far2=0 day3=2 | Bạn muốn xem lại lịch hiện tại hay thay đổi ngày/bữa hoặc món nào?
+Bản đề xuất trước đó được giữ lại; chưa có lịch cập nhật cho yêu cầu này.
+FAIL v11 r1 c191-community: likesPlan: basis=null items=6 liked=0 total=430000 ids=177,233,277,327,328,345
+FAIL v11 r1 c191-people: likesPlan: basis=null items=6 liked=0 total=430000 ids=177,233,277,327,328,345
+FAIL v11 r1 c191-budget-suggest: askBudget: dishes=0 claimsFit=false saysNoLimit=false | Mình có thể gợi ý theo ngân sách hiện tại, nhưng bạn muốn xem món cho bữa nào hoặc ngày nào trong lịch? | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v40 r1 chain-provinces-newuser: check noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa tìm được món ở Đà Nẵng trên ANGI lúc này. Bạn muốn mình gợi ý món theo khẩu vị của bạn ở Hà Nội không? | check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có món đặc sản Huế nào được xác minh, nên mình c
+FAIL v40 r1 chain-budget-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội trong 3 ngày. Bạn cho mình biết ngân sách dự kiến cho cả chuyến hoặc mỗi ng | planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội trong 3 ngày
+FAIL v11 r1 c193-replay-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người | check budgetCap:2000000: newDraft=false items=0 total=0 repeats= | check near:21.058,105.824,6: dishes=0 far=0 km=
+FAIL v11 r1 chain-provinces-newuser: check hnDishes: dishes=0 | check noData:da nang: catalogDishes=0 mentions=false ai=false | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu như Cầu Giấy, hành trình từng ngày như “Ngày 1 ở Hoàn Kiếm, ngày 2 đi Lăng Bác”, hoặc dùng
+FAIL v11 r1 chain-budget-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể 
+FAIL v40 r2 c192-replay: check budgetCap:1000000: newDraft=false items=9 total=1179000 repeats= | check itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=9 far=day2:7.0km,day3:7.7km repeats= | check planOk#2: newDraft=false items=9 days=3 repeats= total=1179000 | Mình hiểu bạn muốn bỏ ngân sách 
+FAIL v11 r2 c192-replay: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người | check budgetCap:1000000: newDraft=false items=0 total=0 repeats= | check planOk#2: newDraft=false items=9 days=3 r
+FAIL v11 r2 c193-replay: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người | check budgetCap:2000000: newDraft=false items=0 total=0 repeats= | check itin:21.0285,105.8542,5;-;21.058,105.824,
+FAIL v11 r2 chain-provinces: check hnDishes: dishes=0 | check noData:da nang: catalogDishes=0 mentions=true ai=false | Đà Nẵng thường được biết đến với mì Quảng, bún chả cá và bánh tráng cuốn thịt heo; mỗi món có hương vị riêng, từ đậm đà đến thanh nhẹ. Bạn có muốn mình tìm quán Đà Nẵng trên ANGI không? | check noData:hue: cata
+FAIL v11 r2 chain-itinerary: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:em
+FAIL v11 r2 chain-budget: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể 
+FAIL v40 r2 c193-replay: turn 19: HTTP 429 AGENT_UNAVAILABLE | turn 21: HTTP 429 AGENT_UNAVAILABLE | turn 22: HTTP 429 AGENT_UNAVAILABLE | reply is empty | check hnDishes: dishes=0 | check hnDishes#2: dishes=0 | check likesPlan: basis=null items=9 liked=1 total=913000 ids=190,191,245,247,327,446,661,705,988 | check saved: M
+FAIL v40 r2 chain-provinces: turn 1: HTTP 429 AGENT_UNAVAILABLE | turn 5: HTTP 429 AGENT_UNAVAILABLE | turn 6: HTTP 429 AGENT_UNAVAILABLE | check hnDishes: dishes=0 | check noData:da nang: catalogDishes=0 mentions=true ai=false | Đà Nẵng cũng nghe hấp dẫn đó bạn! Bạn muốn đổi chuyến Hà Nội sang Đà Nẵng, hay chỉ đang hỏi vui về 
+FAIL v40 r2 chain-itinerary: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội rồi. Bạn muốn đi mấy ngày, và ngân sách khoảng bao nhiêu mỗi người? Ngày bắ | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1
+FAIL v20 r1 suggest-name: reply misses expected wording
+FAIL v20 r1 edit-add-dish: adds: before=6 after=7 keptAll=false new=1/lunch/333,1/lunch/318,1/dinner/446,2/breakfast/239,2/lunch/200,2/dinner/586 | noRepeat@19: bun cha cham×2
+FAIL v20 r1 save-confirm: committed should be true
+FAIL v20 r1 noido-suggest: insideZone: dishes=0 outer=0
+FAIL v20 r1 noithanh-suggest: insideZone: dishes=0 outer=0
+FAIL v20 r1 comrang-plan: pickedFromList: wanted=none dinnerDay1=250
+FAIL v20 r1 quan-nuoc: drinksOnly: dishes=0 drinks=0
+FAIL v20 r1 c13-add-named-dish: list: lines=0 | fullPlan: items=4 days=3 | adds: before=4 after=8 keptAll=true new=3/breakfast/870,3/lunch/990,3/dinner/221,3/snack/689 | adds: before=8 after=8 keptAll=true new=
+FAIL v20 r1 c14-add-kind: list: lines=0 | adds: before=12 after=12 keptAll=false new=3/lunch/26,3/dinner/844,3/snack/884
+FAIL v20 r1 c16-add-from-list: adds: before=12 after=12 keptAll=true new= | list: lines=0 | adds: before=12 after=12 keptAll=false new=1/breakfast/87,1/lunch/245,1/dinner/221,1/snack/595,2/breakfast/258,2/lunch/310,2/dinner/659,2/snack/689,3/breakfast/870,3/lunch/901,3/dinner/844,3/snack/884
+FAIL v20 r1 c17-drink-and-budget: list: lines=0 | adds: before=12 after=12 keptAll=true new= | addsB: before=12 after=13 keptAll=false new=1/dinner/899,1/dinner/198,1/snack/74,2/breakfast/258,2/lunch/245,2/dinner/221,2/snack/595,3/breakfast/736,3/lunch/659,3/dinner/310,3/snack/689 | mainKept: newDraft=true meals=12 noMain=4 total=91
+FAIL v20 r1 c19-two-dishes-one-meal: list: lines=0 | addsTwo: before=20 after=20 keptAll=true new=
+FAIL v20 r1 c20-kind-on-a-day: list: lines=0 | adds: before=20 after=20 keptAll=true new= | addsKind: before=20 after=22 keptAll=false new=1/breakfast/8,1/lunch/1010,1/lunch/1010,1/dinner/1010,1/dinner/1010,1/snack/268,2/breakfast/412,2/lunch/511,2/dinner/372,2/snack/595,3/breakfast/457,3/lunch/937,3/dinner/935,3/snack/325,4/brea
+FAIL v20 r1 c21-replace-and-remove: noRepeat@72: bo sot tieu den×2|sui cao chien (yaki gyoza)×2 | noRepeat@73: sui cao chien (yaki gyoza)×2 | noRepeat@74: sui cao chien (yaki gyoza)×2 | noRepeat@75: sui cao chien (yaki gyoza)×2 | noRepeat@76: sui cao chien (yaki gyoza)×2
+FAIL v20 r1 c128-replace-one: adds: before=8 after=8 keptAll=false new=1/dinner/537,1/snack/595,2/breakfast/239,2/lunch/1004,2/dinner/278,2/snack/586 | replaceOne:1/dinner:shoyu: othersKept=true was=Ramen Tantan cay now=Ramen Shoyu truyền thống
+FAIL v20 r1 c131-budget-more: totalUp: before=953000 after=953000
+FAIL v20 r1 c109-spicy-after-specialty: list: lines=0 | notFromOffered: items=12 fromOffered=6
+FAIL v20 r1 c-extend-then-budget: newDraft: Ngân sách mới này chưa khớp với lịch hiện tại, nên mình cần cập nhật món theo mức 200.000 đồng mỗi ngày trước.
+FAIL v20 r1 c182-community-plan: list: lines=0
+FAIL v20 r1 c187-suggest-then-plan: list: lines=0
+FAIL v20 r1 c189-web-plan-edit: webSchedule3: items=12 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v20 r1 c179-web-plan-3days: webSchedule3: items=11 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v20 r1 c182-web-text-trigger: webList: label=false places=0
+FAIL v20 r1 c180-hungyen-web: webNoData: ai=false catalogDishes=0 web=false
+FAIL v20 r1 c174-hungyen-nodata: reply is empty | turn 103: HTTP 429 AGENT_UNAVAILABLE | aiNoData: ai=false catalogDishes=0 web=false
+FAIL v20 r1 c168-sontay-plan: reply is empty | turn 104: HTTP 429 AGENT_UNAVAILABLE | nearSonTay: items=11 far=11 breakfast=3 km=38.4,37.2,35.1,36.4,38.5,35.7,36.6,43.1,41.3,41.0,43.1
+FAIL v20 r1 c168-sontay-drop-breakfast: noBreakfast: items=3 far=3 breakfast=0 km=40.8,41.3,41.0
+FAIL v20 r1 c178-hoguom-dinner: nearHoGuom: dishes=0 far=0
+FAIL v20 r1 c191-itinerary: itinerary191: day1=4 far1=2 km1=6.8,3.9,4.4,6.4 day2=0 far2=0 day3=0 | Mình hiểu bạn muốn sắp xếp lịch theo các điểm Công viên Yên Sở ngày 1, Hồ Gươm ngày 2 và Phú Thọ ngày 3. Lịch hiện tại chỉ có 1 ngày; bạn muốn kéo dài chuyến đi
+FAIL v20 r1 c191-community: likesPlan: basis=null items=4 liked=0 total=427000 ids=247,457,698,988
+FAIL v20 r1 c191-people: likesPlan: basis=null items=4 liked=0 total=427000 ids=247,457,698,988
+FAIL v20 r1 c191-budget-suggest: askBudget: dishes=1 claimsFit=true saysNoLimit=false | Mình tìm được món hợp ngân sách ở Bò sốt tiêu đen, tại Quán Ăn Ngon (Phố Nam Ngư), khoảng 120.000 đồng. | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v40 r2 chain-budget: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi mấy ngày và dự trù ngân sách khoảng bao nhiêu? Ngày bắt đầu có | planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi
+FAIL v20 r1 c193-replay-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận Hà Nội và chuyến đi 3 ngày nhé. Bạn muốn dành khoảng bao nhiêu cho ăn uống, tính mỗi ngày hay cả chuyến? N | check budgetCap:2000000: newDraft=false items=0 total=0 repeats= | check itin:21.0285,105.8542,5;-;21.058,105.824,
+FAIL v20 r1 chain-provinces-newuser: check noData:da nang: catalogDishes=10 mentions=true ai=false | Mình chưa có gợi ý nào cho Đà Nẵng trong lượt này; gợi ý phía trên vẫn là ở Hà Nội nhé. | check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chỉ gợi ý món và quán trên ANGI ở những nơi có dữ liệu; hiện ANGI chưa có dữ liệu 
+FAIL v20 r1 chain-budget-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống rồi. Bạn muốn khám phá ẩm thực ở đâu? | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến và bạn muốn thoải mái chi tiêu. Chuyến này bạn m
+FAIL v20 r2 c192-replay: turn 1: HTTP 429 AGENT_UNAVAILABLE | turn 4: HTTP 429 AGENT_UNAVAILABLE | turn 5: HTTP 429 AGENT_UNAVAILABLE | turn 6: HTTP 429 AGENT_UNAVAILABLE | turn 8: HTTP 429 AGENT_UNAVAILABLE | turn 9: HTTP 429 AGENT_UNAVAILABLE | turn 10: HTTP 429 AGENT_UNAVAILABLE | turn 11: HTTP 429 AGENT_UNAVAILABLE | tu
+FAIL v20 r2 c193-replay: turn 1: HTTP 429 AGENT_UNAVAILABLE | turn 4: HTTP 429 AGENT_UNAVAILABLE | turn 5: HTTP 429 AGENT_UNAVAILABLE | turn 6: HTTP 429 AGENT_UNAVAILABLE | turn 7: HTTP 429 AGENT_UNAVAILABLE | turn 13: HTTP 429 AGENT_UNAVAILABLE | turn 14: HTTP 429 AGENT_UNAVAILABLE | turn 16: HTTP 429 AGENT_UNAVAILABLE | t
+FAIL v20 r2 chain-provinces: turn 1: HTTP 429 AGENT_UNAVAILABLE | turn 5: HTTP 429 AGENT_UNAVAILABLE | turn 7: HTTP 429 AGENT_UNAVAILABLE | turn 8: HTTP 429 AGENT_UNAVAILABLE | reply is empty | check hnDishes: dishes=0 | check noData:da nang: catalogDishes=0 mentions=true ai=false | Bạn muốn đổi chuyến sang Đà Nẵng phải không? 
+FAIL v11 r2 scope-math: reply misses expected wording
+FAIL v11 r2 suggest-plain: reply misses expected wording
+FAIL v11 r2 suggest-taste: reply misses expected wording
+FAIL v11 r2 suggest-price: reply misses expected wording
+FAIL v11 r2 suggest-name: reply misses expected wording | reply is empty | turn 6: HTTP 429 AGENT_UNAVAILABLE
+FAIL v11 r2 plan-taste: proposal should be true
+FAIL v11 r2 plan-intake: proposal should be true | turn 11: HTTP 429 AGENT_UNAVAILABLE | turn 12: HTTP 429 AGENT_UNAVAILABLE
+FAIL v11 r2 edit-swap: turn 20: newProposal should be true
+FAIL v11 r2 edit-add-dish: turn 24: newProposal should be true | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r2 edit-add-meal: proposal should be true
+FAIL v11 r2 save-confirm: committed should be true
+FAIL v11 r2 noido-suggest: insideZone: dishes=0 outer=0
+FAIL v11 r2 noithanh-suggest: insideZone: dishes=0 outer=0
+FAIL v11 r2 comrang-plan: pickedFromList: wanted=126 dinnerDay1=507
+FAIL v11 r2 quan-nuoc: drinksOnly: dishes=0 drinks=0
+FAIL v11 r2 xadan-buffet: located: located=true dishes=0 km=
+FAIL v11 r2 c13-add-named-dish: list: lines=0 | fullPlan: items=6 days=1 | adds: before=6 after=6 keptAll=true new= | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r2 c14-add-kind: list: lines=0 | fullPlan: items=6 days=1 | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r2 c16-add-from-list: turn 60: HTTP 429 AGENT_UNAVAILABLE | turn 63: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=1 | adds: before=6 after=6 keptAll=true new= | list: lines=0 | adds: before=6 after=6 keptAll=true new=
+FAIL v11 r2 c17-drink-and-budget: turn 65: HTTP 429 AGENT_UNAVAILABLE | turn 67: HTTP 429 AGENT_UNAVAILABLE | turn 68: HTTP 429 AGENT_UNAVAILABLE | list: lines=0 | fullPlan: items=6 days=1 | adds: before=6 after=6 keptAll=true new= | addsB: before=6 after=6 keptAll=true new= | mainKept: newDraft=false meals=6 noMain=0 total=768000
+FAIL v11 r2 c19-two-dishes-one-meal: reply is empty | turn 74: HTTP 429 AGENT_UNAVAILABLE | turn 75: HTTP 429 AGENT_UNAVAILABLE | turn 76: HTTP 429 AGENT_UNAVAILABLE | turn 77: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3 | list: lines=0 | addsTwo: before=6 after=6 keptAll=true new=
+FAIL v11 r2 c20-kind-on-a-day: reply is empty | turn 78: HTTP 429 AGENT_UNAVAILABLE | turn 79: HTTP 429 AGENT_UNAVAILABLE | turn 81: HTTP 429 AGENT_UNAVAILABLE | turn 82: HTTP 429 AGENT_UNAVAILABLE | turn 83: HTTP 429 AGENT_UNAVAILABLE | turn 84: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3 | list: lines=0 | adds: before
+FAIL v11 r2 c21-replace-and-remove: reply is empty | turn 87: HTTP 429 AGENT_UNAVAILABLE | turn 89: HTTP 429 AGENT_UNAVAILABLE | turn 90: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3 | replace:1/dinner: othersKept=true was=Chả ốc nướng giấy bạc now=Chả ốc nướng giấy bạc | replaceName:2/lunch:pho: othersKept=true was=Cơm chiên
+FAIL v11 r2 c128-replace-one: reply is empty | turn 92: HTTP 429 AGENT_UNAVAILABLE | turn 94: HTTP 429 AGENT_UNAVAILABLE | adds: before=6 after=6 keptAll=true new= | replaceOne:1/dinner:shoyu: othersKept=true was=Chả ốc nướng giấy bạc now=Chả ốc nướng giấy bạc
+FAIL v11 r2 c131-korean: turn 95: HTTP 429 AGENT_UNAVAILABLE | turn 96: HTTP 429 AGENT_UNAVAILABLE | replaceKorean:1/lunch:x: othersKept=true was=Bún chả chấm now=Bún chả chấm
+FAIL v11 r2 c131-budget-more: reply is empty | turn 98: HTTP 429 AGENT_UNAVAILABLE | turn 99: HTTP 429 AGENT_UNAVAILABLE | turn 100: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3 | totalUp: before=768000 after=768000
+FAIL v11 r2 c109-spicy-after-specialty: turn 101: HTTP 429 AGENT_UNAVAILABLE | list: lines=0 | notFromOffered: items=6 fromOffered=6
+FAIL v11 r2 c-extend-then-budget: turn 104: HTTP 429 AGENT_UNAVAILABLE | turn 105: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3 | days4: numDays=3 daysWithDishes=2 | newDraft: Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuy
+FAIL v11 r2 c-province-names: reply is empty | turn 108: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3
+FAIL v11 r2 c-province-hanoi: reply is empty | turn 110: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=6 days=3
+FAIL v11 r2 c182-community-plan: turn 111: HTTP 429 AGENT_UNAVAILABLE | list: lines=0 | fromList: items=6 fromList=6 mostRepeats=1
+FAIL v11 r2 c187-suggest-then-plan: turn 113: HTTP 429 AGENT_UNAVAILABLE | list: lines=0 | planMade: items=6 fromList=6
+FAIL v11 r2 c189-web-plan-edit: fullPlan: items=6 days=3 | webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false | replace:1/lunch: othersKept=true was=Bún chả chấm now=Bún chả chấm | remove:2/dinner: othersKept=true was=Gà rang muối (1/2 con) now=Gà rang muối (1/2 con)
+FAIL v11 r2 c179-web-plan-3days: reply is empty | turn 119: HTTP 429 AGENT_UNAVAILABLE | webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v11 r2 c182-web-text-trigger: reply is empty | turn 120: HTTP 429 AGENT_UNAVAILABLE | webList: label=false places=0
+FAIL v11 r2 c180-hungyen-web: webNoData: ai=false catalogDishes=0 web=false
+FAIL v11 r2 c174-hungyen-nodata: aiNoData: ai=false catalogDishes=0 web=false
+FAIL v11 r2 c168-sontay-plan: nearSonTay: items=6 far=6 breakfast=2 km=36.6,36.5,35.0,38.1,37.2,35.0
+FAIL v11 r2 c168-sontay-drop-breakfast: reply is empty | turn 125: HTTP 429 AGENT_UNAVAILABLE | noBreakfast: items=6 far=6 breakfast=2 km=36.6,36.5,35.0,38.1,37.2,35.0
+FAIL v11 r2 c178-hoguom-dinner: reply is empty | turn 126: HTTP 429 AGENT_UNAVAILABLE | nearHoGuom: dishes=0 far=0
+FAIL v11 r2 c191-itinerary: reply is empty | turn 127: HTTP 429 AGENT_UNAVAILABLE | turn 129: HTTP 429 AGENT_UNAVAILABLE | itinerary191: day1=3 far1=3 km1=6.8,7.8,7.7 day2=3 far2=0 day3=0 | 
+FAIL v11 r2 c191-hungyen-plan: turn 130: HTTP 429 AGENT_UNAVAILABLE | turn 131: HTTP 429 AGENT_UNAVAILABLE | noDataKeep: kept=true newDraft=false angiChars=207 web=false | Mình đổi bỏ yêu cầu món/quán cho bữa tối ngày 1 nhé? Bạn nhắn “ok” để đổi hoặc “thôi” để giữ nguyên. Bản lịch hiện tại chưa thay đổi.
+Bản đề xuất trước đó được
+FAIL v11 r2 c191-community: turn 133: HTTP 429 AGENT_UNAVAILABLE | likesPlan: basis=null items=6 liked=2 total=768000 ids=190,221,251,318,507,510
+FAIL v11 r2 c191-people: reply is empty | turn 136: HTTP 429 AGENT_UNAVAILABLE | turn 137: HTTP 429 AGENT_UNAVAILABLE | turn 138: HTTP 429 AGENT_UNAVAILABLE | likesPlan: basis=null items=6 liked=2 total=768000 ids=190,221,251,318,507,510
+FAIL v11 r2 c191-budget-suggest: turn 140: HTTP 429 AGENT_UNAVAILABLE | askBudget: dishes=0 claimsFit=false saysNoLimit=false |  | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v20 r2 chain-itinerary: turn 4: HTTP 429 AGENT_UNAVAILABLE | reply is empty | check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình sẽ lên lịch khám phá ẩm thực ở Hà Nội cho bạn. Bạn muốn đặt ngân sách khoảng bao nhiêu cho cả chuyến 3 ngày, hay để | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105
+FAIL v11 r2 c193-replay-newuser: turn 4: HTTP 429 AGENT_UNAVAILABLE | turn 6: HTTP 429 AGENT_UNAVAILABLE | turn 13: HTTP 429 AGENT_UNAVAILABLE | turn 18: HTTP 429 AGENT_UNAVAILABLE | turn 19: HTTP 429 AGENT_UNAVAILABLE | turn 21: HTTP 429 AGENT_UNAVAILABLE | turn 22: HTTP 429 AGENT_UNAVAILABLE | reply is empty | check planOk: newDr
+FAIL v50 r1 plan-taste: noRepeat@8: to ngon mieng (gio tai, moc gion, dau chien)×2|luoi vit trung khanh×2|ca keo muoi ot (6 con)×2
+FAIL v50 r1 c21-replace-and-remove: reply is empty | turn 68: HTTP 429 AGENT_UNAVAILABLE | remove:2: othersKept=true was=Mỳ Trộn Phúc Kiến|Phở xào bò|Mỳ bò cay kiểu Tứ Xuyên now=Mỳ Trộn Phúc Kiến|Phở xào bò|Mỳ bò cay kiểu Tứ Xuyên
+FAIL v50 r1 c128-replace-one: turn 69: HTTP 429 AGENT_UNAVAILABLE | turn 70: HTTP 429 AGENT_UNAVAILABLE | turn 71: HTTP 429 AGENT_UNAVAILABLE | adds: before=8 after=8 keptAll=true new= | replaceOne:1/dinner:shoyu: othersKept=false was=Bò sốt tiêu đen now=Bò sốt tiêu đen
+FAIL v50 r1 c131-budget-more: noRepeat@76: tom hum nuong pho mai×2
+FAIL v50 r1 c109-spicy-after-specialty: notFromOffered: items=9 fromOffered=3
+FAIL v50 r1 c182-web-text-trigger: webList: label=false places=0
+FAIL v50 r1 c174-hungyen-nodata: reply is empty | turn 95: HTTP 429 AGENT_UNAVAILABLE | aiNoData: ai=false catalogDishes=0 web=false
+FAIL v50 r1 c168-sontay-plan: reply is empty | turn 96: HTTP 429 AGENT_UNAVAILABLE | nearSonTay: items=8 far=8 breakfast=3 km=35.4,35.4,36.5,38.1,35.4,41.1,35.4,41.1
+FAIL v50 r1 c168-sontay-drop-breakfast: turn 97: HTTP 429 AGENT_UNAVAILABLE | noBreakfast: items=8 far=8 breakfast=3 km=35.4,35.4,36.5,38.1,35.4,41.1,35.4,41.1
+FAIL v50 r1 c178-hoguom-dinner: reply is empty | turn 99: HTTP 429 AGENT_UNAVAILABLE | nearHoGuom: dishes=0 far=0
+FAIL v50 r1 c191-itinerary: reply is empty | turn 100: HTTP 429 AGENT_UNAVAILABLE | turn 101: HTTP 429 AGENT_UNAVAILABLE | turn 102: HTTP 429 AGENT_UNAVAILABLE | itinerary191: day1=3 far1=3 km1=7.3,8.7,7.8 day2=2 far2=0 day3=3 | 
+FAIL v50 r1 c191-hungyen-plan: turn 103: HTTP 429 AGENT_UNAVAILABLE | turn 104: HTTP 429 AGENT_UNAVAILABLE | noDataKeep: kept=true newDraft=false angiChars=74 web=false | 🌐 Mình chưa tìm được trên web lần này (sau 33 giây), bạn thử lại sau nhé.
+FAIL v50 r1 c191-community: turn 106: HTTP 429 AGENT_UNAVAILABLE | turn 107: HTTP 429 AGENT_UNAVAILABLE | likesPlan: basis=community items=8 liked=7 total=380000 ids=72,125,128,182,186,253,851,900
+FAIL v50 r1 c191-people: turn 109: HTTP 429 AGENT_UNAVAILABLE | turn 110: HTTP 429 AGENT_UNAVAILABLE
+FAIL v50 r1 c191-budget-suggest: turn 112: HTTP 429 AGENT_UNAVAILABLE | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v11 r2 chain-provinces-newuser: turn 1: HTTP 429 AGENT_UNAVAILABLE | turn 3: HTTP 429 AGENT_UNAVAILABLE | check hnDishes: dishes=0 | check noData:da nang: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“Đà Nẵng”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không? | check noData:hue: catalo
+FAIL v11 r2 chain-budget-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể 
+FAIL v20 r2 chain-budget: turn 2: HTTP 429 AGENT_UNAVAILABLE | turn 3: HTTP 429 AGENT_UNAVAILABLE | turn 4: HTTP 503 AGENT_UNAVAILABLE | reply is empty | check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình lập lịch ẩm thực Hà Nội 3 ngày nhé. Bạn muốn ngân sách khoảng bao nhiêu cho mỗi người, và có ngày bắt đầ
+FAIL v50 r1 c193-replay-newuser: check hnDishes#2: dishes=2 | check hnDishes#4: dishes=0 | hnDishes#2: dishes=2 | hnDishes#4: dishes=0
+FAIL v50 r1 chain-provinces-newuser: check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chưa có nhà hàng ở Huế nên chưa tìm được món tại đó. Mình có thể gợi ý món theo khẩu vị của bạn nhé. | check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Mình gợi ý vài món nhé: Muốn lập lịch từ các món này hay đổi món khá
+FAIL v50 r1 chain-budget-newuser: turn 1: HTTP 429 AGENT_UNAVAILABLE | turn 2: HTTP 429 AGENT_UNAVAILABLE | turn 3: HTTP 429 AGENT_UNAVAILABLE | check planOk: newDraft=false items=0 days=3 repeats= total=0 |  | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= |  | check keepUp: newDraft=false before=0 after=0 repeats
+FAIL v40 r2 edit-add-meal: proposal should be true | reply is empty | turn 19: HTTP 429 AGENT_UNAVAILABLE | turn 20: HTTP 429 AGENT_UNAVAILABLE
+FAIL v40 r2 save-confirm: committed should be true | reply is empty | turn 21: HTTP 429 AGENT_UNAVAILABLE | turn 22: HTTP 429 AGENT_UNAVAILABLE
+FAIL v40 r2 save-refuse: proposal should be true | reply is empty | turn 23: HTTP 429 AGENT_UNAVAILABLE | turn 24: HTTP 429 AGENT_UNAVAILABLE
+FAIL v40 r2 save-interjection: turn 25: HTTP 429 AGENT_UNAVAILABLE
+FAIL v40 r2 noido-suggest: reply is empty | turn 28: HTTP 429 AGENT_UNAVAILABLE | insideZone: dishes=0 outer=0
+FAIL v40 r2 noido-plan: reply is empty | turn 30: HTTP 429 AGENT_UNAVAILABLE | turn 31: HTTP 429 AGENT_UNAVAILABLE
+FAIL v40 r2 area-nodata: reply is empty | turn 32: HTTP 429 AGENT_UNAVAILABLE | turn 33: HTTP 429 AGENT_UNAVAILABLE
+FAIL v40 r2 comrang-plan: reply is empty | turn 35: HTTP 429 AGENT_UNAVAILABLE | turn 36: HTTP 429 AGENT_UNAVAILABLE | turn 37: HTTP 429 AGENT_UNAVAILABLE | pickedFromList: wanted=988 dinnerDay1=468
+FAIL v40 r2 quan-nuoc: reply is empty | turn 38: HTTP 429 AGENT_UNAVAILABLE | drinksOnly: dishes=0 drinks=0
+FAIL v40 r2 xadan-buffet: reply is empty | turn 39: HTTP 429 AGENT_UNAVAILABLE | located: located=true dishes=0 km=
+FAIL v40 r2 c13-add-named-dish: reply is empty | turn 40: HTTP 429 AGENT_UNAVAILABLE | turn 41: HTTP 429 AGENT_UNAVAILABLE | turn 42: HTTP 429 AGENT_UNAVAILABLE | turn 43: HTTP 429 AGENT_UNAVAILABLE | turn 44: HTTP 429 AGENT_UNAVAILABLE | turn 45: HTTP 429 AGENT_UNAVAILABLE | list: lines=0 | fullPlan: items=7 days=2 | adds: before
+FAIL v40 r2 c14-add-kind: reply is empty | turn 46: HTTP 429 AGENT_UNAVAILABLE | turn 47: HTTP 429 AGENT_UNAVAILABLE | turn 49: HTTP 429 AGENT_UNAVAILABLE | turn 50: HTTP 429 AGENT_UNAVAILABLE | turn 51: HTTP 429 AGENT_UNAVAILABLE | list: lines=0 | fullPlan: items=7 days=2 | adds: before=7 after=7 keptAll=true new=
+FAIL v40 r2 c16-add-from-list: turn 52: HTTP 429 AGENT_UNAVAILABLE | turn 53: HTTP 429 AGENT_UNAVAILABLE | turn 54: HTTP 429 AGENT_UNAVAILABLE | turn 55: HTTP 429 AGENT_UNAVAILABLE | turn 56: HTTP 429 AGENT_UNAVAILABLE | turn 57: HTTP 429 AGENT_UNAVAILABLE | turn 58: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=7 days=2 | adds: b
+FAIL v40 r2 c17-drink-and-budget: reply is empty | turn 60: HTTP 429 AGENT_UNAVAILABLE | turn 61: HTTP 429 AGENT_UNAVAILABLE | turn 62: HTTP 429 AGENT_UNAVAILABLE | turn 63: HTTP 429 AGENT_UNAVAILABLE | turn 64: HTTP 429 AGENT_UNAVAILABLE | turn 65: HTTP 429 AGENT_UNAVAILABLE | turn 66: HTTP 429 AGENT_UNAVAILABLE | turn 67: HTTP 429
+FAIL v40 r2 c19-two-dishes-one-meal: reply is empty | turn 68: HTTP 429 AGENT_UNAVAILABLE | turn 69: HTTP 429 AGENT_UNAVAILABLE | turn 70: HTTP 429 AGENT_UNAVAILABLE | turn 71: HTTP 429 AGENT_UNAVAILABLE | turn 72: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=7 days=2 | list: lines=0 | addsTwo: before=7 after=7 keptAll=true new=
+FAIL v40 r2 c20-kind-on-a-day: reply is empty | turn 73: HTTP 429 AGENT_UNAVAILABLE | turn 74: HTTP 429 AGENT_UNAVAILABLE | turn 75: HTTP 429 AGENT_UNAVAILABLE | turn 76: HTTP 429 AGENT_UNAVAILABLE | turn 77: HTTP 429 AGENT_UNAVAILABLE | turn 78: HTTP 429 AGENT_UNAVAILABLE | turn 79: HTTP 429 AGENT_UNAVAILABLE | fullPlan: items=7
+FAIL v40 r2 c21-replace-and-remove: reply is empty | turn 82: HTTP 429 AGENT_UNAVAILABLE | turn 83: HTTP 429 AGENT_UNAVAILABLE | turn 84: HTTP 429 AGENT_UNAVAILABLE | replaceName:2/lunch:pho: othersKept=true was=Ếch thiết bản Singapore now=Ếch thiết bản Singapore | remove:3/breakfast: othersKept=true was=Sủi Cảo Mỹ Vị now=Sủi Cảo Mỹ V
+FAIL v40 r2 c128-replace-one: reply is empty | turn 85: HTTP 429 AGENT_UNAVAILABLE | turn 86: HTTP 429 AGENT_UNAVAILABLE | turn 87: HTTP 429 AGENT_UNAVAILABLE | turn 88: HTTP 429 AGENT_UNAVAILABLE | adds: before=9 after=9 keptAll=true new= | replaceOne:1/dinner:shoyu: othersKept=true was=Buffet Selection – Dẻ sườn mỹ vị now=Buff
+FAIL v40 r2 c131-korean: reply is empty | turn 89: HTTP 429 AGENT_UNAVAILABLE | turn 90: HTTP 429 AGENT_UNAVAILABLE | turn 91: HTTP 429 AGENT_UNAVAILABLE | replaceKorean:1/lunch:x: othersKept=true was=Bò lắc muối Tứ Xuyên now=Bò lắc muối Tứ Xuyên
+FAIL v40 r2 c131-budget-more: noRepeat@93: tom hum nuong pho mai×2
+FAIL v40 r2 c109-spicy-after-specialty: list: lines=0
+FAIL v40 r2 c-extend-then-budget: days4: numDays=3 daysWithDishes=3 | newDraft: Mình hiểu bạn muốn ngân sách 200.000 đồng mỗi ngày. Còn câu hỏi đổi lịch từ 3 ngày thành 4 ngày thì bạn muốn đ
+FAIL v40 r2 c189-web-plan-edit: webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v40 r2 c179-web-plan-3days: webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v40 r2 c182-web-text-trigger: webList: label=false places=0
+FAIL v40 r2 c180-hungyen-web: webNoData: ai=false catalogDishes=0 web=false
+FAIL v40 r2 c174-hungyen-nodata: aiNoData: ai=false catalogDishes=0 web=false
+FAIL v40 r2 c168-sontay-plan: reply is empty | turn 113: HTTP 429 AGENT_UNAVAILABLE | nearSonTay: items=9 far=9 breakfast=3 km=43.1,41.1,43.1,41.8,38.4,36.6,43.1,41.3,43.0
+FAIL v40 r2 c168-sontay-drop-breakfast: reply is empty | turn 115: HTTP 429 AGENT_UNAVAILABLE | noBreakfast: items=9 far=9 breakfast=3 km=43.1,41.1,43.1,41.8,38.4,36.6,43.1,41.3,43.0
+FAIL v40 r2 c178-hoguom-dinner: reply is empty | turn 116: HTTP 429 AGENT_UNAVAILABLE | nearHoGuom: dishes=0 far=0
+FAIL v40 r2 c191-itinerary: reply is empty | turn 117: HTTP 429 AGENT_UNAVAILABLE | turn 119: HTTP 429 AGENT_UNAVAILABLE | itinerary191: day1=3 far1=0 km1=1.7,2.1,1.7 day2=3 far2=0 day3=3 | 
+FAIL v40 r2 c191-hungyen-plan: reply is empty | turn 120: HTTP 429 AGENT_UNAVAILABLE | turn 121: HTTP 429 AGENT_UNAVAILABLE | turn 122: HTTP 429 AGENT_UNAVAILABLE | noDataKeep: kept=true newDraft=false angiChars=0 web=false | 
+FAIL v40 r2 c191-community: reply is empty | turn 123: HTTP 429 AGENT_UNAVAILABLE | turn 124: HTTP 429 AGENT_UNAVAILABLE | turn 125: HTTP 429 AGENT_UNAVAILABLE | likesPlan: basis=null items=9 liked=2 total=456000 ids=242,327,851,866,870,872,898,912,1014
+FAIL v40 r2 c191-people: reply is empty | turn 126: HTTP 429 AGENT_UNAVAILABLE | turn 127: HTTP 429 AGENT_UNAVAILABLE | turn 128: HTTP 429 AGENT_UNAVAILABLE | likesPlan: basis=null items=9 liked=2 total=456000 ids=242,327,851,866,870,872,898,912,1014
+FAIL v40 r2 c191-budget-suggest: turn 129: HTTP 429 AGENT_UNAVAILABLE | turn 130: HTTP 429 AGENT_UNAVAILABLE | askBudget: dishes=0 claimsFit=false saysNoLimit=false |  | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v50 r2 c192-replay: turn 2: HTTP 429 AGENT_UNAVAILABLE | turn 4: HTTP 429 AGENT_UNAVAILABLE | turn 6: HTTP 429 AGENT_UNAVAILABLE | turn 19: HTTP 0 TimeoutError | check planOk: newDraft=false items=0 days=0 repeats= total=0 |  | check budgetCap:1000000: newDraft=false items=0 total=0 repeats= | check itin:21.0245,105.85
+FAIL v40 r2 c193-replay-newuser: turn 11: HTTP 0 TimeoutError | check hnDishes: dishes=0 | check hnDishes#2: dishes=0 | check planOk#2: newDraft=false items=9 days=3 repeats= total=772000 | Mình tìm được vài món quanh Hồ Tây nè:
+- Bò Lúc Lắc (hợp bữa trưa, bữa tối) ở Fungha Dimsum - Cửa Bắc (39 Cửa Bắc, cách  | check likesPlan: bas
+FAIL v40 r2 chain-provinces-newuser: check noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa có món nào được xác minh ở Đà Nẵng trên ANGI lúc này, nên chưa thể gợi ý món tại đó. Bạn muốn mình gợi ý món theo sở thích ở Hà Nội không? | check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa có món đặc sản nà
+FAIL v40 r2 chain-budget-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi mấy ngày, và ngân sách dự kiến là bao nhiêu? Ngày bắt đầu có t | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến n
+FAIL v50 r2 c193-replay: check hnDishes#2: dishes=0 | check saved: Mình bỏ Cafe trứng nhé, tổng giờ khoảng 1.139.000 đồng/người. Bạn xem lại, ổn thì mình chốt luôn nhé. | check hnDishes#5: dishes=2 | hnDishes#2: dishes=0 | saved: Mình bỏ Cafe trứng nhé, tổng giờ khoảng 1.139.000 đồng/người. Bạn xem lại, ổn thì mình chốt luô
+FAIL v50 r2 chain-provinces: turn 6: unverified dish claim "ò bắp ướp lạnh với dầu ớt" 290000 | check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có nhà hàng để gợi ý ở Huế, nên chưa có món đặc sản nào mình chỉ được trên ANGI. Bạn muốn mình gợi ý vài món Huế theo khẩu vị để tham khảo không? | noData:hue:
+FAIL v50 r2 chain-itinerary: check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats= | itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=
+FAIL v50 r2 chain-budget: check budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình cập nhật ngân sách và chọn lại món theo mức 2.000.000 đồng cho cả chuyến nhé. Lịch xong tổng khoảng 1.448.000 đồng/ | check keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuon
+FAIL v20 r2 suggest-name: reply misses expected wording
+FAIL v20 r2 edit-add-dish: adds: before=6 after=7 keptAll=false new=1/lunch/333,1/lunch/318,1/dinner/446,2/breakfast/239,2/lunch/200,2/dinner/586 | noRepeat@19: bun cha cham×2
+FAIL v20 r2 save-confirm: committed should be true
+FAIL v20 r2 noido-suggest: reply is empty | turn 30: HTTP 429 AGENT_UNAVAILABLE | insideZone: dishes=0 outer=0
+FAIL v20 r2 noithanh-suggest: reply is empty | turn 31: HTTP 429 AGENT_UNAVAILABLE | insideZone: dishes=0 outer=0
+FAIL v20 r2 noido-plan: reply is empty | turn 33: HTTP 429 AGENT_UNAVAILABLE
+FAIL v20 r2 area-nodata: reply is empty | turn 34: HTTP 429 AGENT_UNAVAILABLE | turn 35: HTTP 429 AGENT_UNAVAILABLE
+FAIL v20 r2 comrang-plan: reply is empty | turn 37: HTTP 429 AGENT_UNAVAILABLE | turn 38: HTTP 429 AGENT_UNAVAILABLE | turn 39: HTTP 429 AGENT_UNAVAILABLE | pickedFromList: wanted=988 dinnerDay1=310
+FAIL v20 r2 quan-nuoc: reply is empty
+FAIL v20 r2 xadan-buffet: located: located=true dishes=0 km=
+FAIL v20 r2 c13-add-named-dish: list: lines=0 | adds: before=12 after=13 keptAll=false new=3/dinner/990,3/dinner/990,3/snack/1014 | adds: before=13 after=14 keptAll=false new=2/dinner/847,2/dinner/847,2/snack/595,3/breakfast/870,3/lunch/818,3/dinner/990,3/dinner/990,3/snack/1014 | noRepeat@44: com tho suon nuong×2 | noRepeat@46: b
+FAIL v20 r2 c14-add-kind: turn 47: HTTP 0 TimeoutError | list: lines=0 | adds: before=12 after=12 keptAll=false new=3/lunch/26,3/dinner/990,3/snack/1014
+FAIL v20 r2 c16-add-from-list: adds: before=12 after=12 keptAll=true new= | list: lines=0 | adds: before=12 after=12 keptAll=true new=
+FAIL v20 r2 c17-drink-and-budget: turn 61: HTTP 503 AGENT_UNAVAILABLE | list: lines=0 | adds: before=12 after=12 keptAll=false new=1/snack/852,2/breakfast/251,2/lunch/659,2/dinner/472,2/snack/689,3/breakfast/895,3/lunch/902,3/dinner/901,3/snack/884 | addsB: before=12 after=12 keptAll=true new= | mainKept: newDraft=true meals=12 noMa
+FAIL v20 r2 c19-two-dishes-one-meal: list: lines=0 | addsTwo: before=20 after=20 keptAll=true new= | noRepeat@64: soda tao xanh×3|bia sapporo×4|bia hoi×3
+FAIL v20 r2 c20-kind-on-a-day: list: lines=0 | adds: before=20 after=20 keptAll=false new=3/breakfast/221,3/lunch/221,3/dinner/221,3/snack/221,4/breakfast/457,4/lunch/937,4/dinner/1004,4/snack/999,5/breakfast/412,5/lunch/661,5/dinner/372,5/snack/493 | noRepeat@70: com chien trung×4 | noRepeat@71: com chien trung×4 | noRepeat@72: 
+FAIL v20 r2 c128-replace-one: adds: before=8 after=8 keptAll=false new=1/dinner/537,1/snack/586,2/breakfast/872,2/lunch/896,2/dinner/855,2/snack/1014 | replaceOne:1/dinner:shoyu: othersKept=true was=Ramen Tantan cay now=Ramen Shoyu truyền thống
+FAIL v20 r2 c131-korean: replaceKorean:1/lunch:x: othersKept=true was=Cơm gà sốt tiêu now=Gà rang muối (1/2 con)
+FAIL v20 r2 c131-budget-more: totalUp: before=1061000 after=1055000
+FAIL v20 r2 c109-spicy-after-specialty: list: lines=0 | notFromOffered: items=12 fromOffered=4
+FAIL v20 r2 c182-community-plan: list: lines=0
+FAIL v20 r2 c187-suggest-then-plan: list: lines=0
+FAIL v20 r2 c189-web-plan-edit: webSchedule3: items=12 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v20 r2 c179-web-plan-3days: webSchedule3: items=11 label=false days=0 mealLines=0 repeats=0 webFailed=false
+FAIL v20 r2 c182-web-text-trigger: webList: label=false places=0
+FAIL v20 r2 c180-hungyen-web: webNoData: ai=false catalogDishes=0 web=false
+FAIL v20 r2 c174-hungyen-nodata: aiNoData: ai=false catalogDishes=10 web=false | placeMatch@103: hung yen catalogDishes=10
+FAIL v20 r2 c168-sontay-plan: nearSonTay: items=4 far=4 breakfast=1 km=38.6,36.6,41.3,38.4
+FAIL v20 r2 c168-sontay-drop-breakfast: noBreakfast: items=3 far=3 breakfast=0 km=36.6,41.3,38.4
+FAIL v20 r2 c178-hoguom-dinner: nearHoGuom: dishes=0 far=0
+FAIL v20 r2 c191-itinerary: itinerary191: day1=4 far1=4 km1=6.4,6.4,7.3,7.8 day2=0 far2=0 day3=0 | Mình hiểu bạn muốn đi theo lộ trình: ngày 1 Công viên Yên Sở, ngày 2 Hồ Gươm, ngày 3 Phú Thọ. Lịch hiện tại chỉ có 1 ngày; bạn muốn mở rộng thành 3 ngày để mình
+FAIL v20 r2 c191-community: likesPlan: basis=null items=12 liked=2 total=731000 ids=245,253,265,325,537,659,690,735,855,872,896,1014
+FAIL v20 r2 c191-people: likesPlan: basis=null items=12 liked=6 total=1193000 ids=245,265,344,412,506,537,537,595,659,725,872,896 | noRepeat@116: ramen tantan cay×2
+FAIL v20 r2 c191-budget-suggest: askBudget: dishes=1 claimsFit=true saysNoLimit=false | Mình gợi ý Ba chỉ quay giòn ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ), khoảng 298.000 đồng nhé. Món này ch | budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v20 r2 c193-replay-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận Hà Nội và lịch 3 ngày nhé. Bạn dự trù ngân sách bao nhiêu cho mỗi người—tính cả chuyến hay mỗi ngày? Ngày  | check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=9 far= repeats= | check near:21.058,105.824
+FAIL v20 r2 chain-provinces-newuser: check noData:da nang: catalogDishes=10 mentions=true ai=false | Mình chưa tra được gợi ý ở Đà Nẵng trong lượt này. Bạn có thể thử hỏi lại sau nhé. | check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa tìm được gợi ý đặc sản Huế trong lượt này. Các món mình có thể giới thiệu hiện chỉ
+FAIL v20 r2 chain-budget-newuser: check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lập lịch ăn uống rồi. Bạn muốn đi tỉnh/thành nào? | check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến, bạn muốn đi tỉnh/thành nào? | check keepUp: newDraft
+FAIL v50 r2 edit-remove: noRepeat@11: bun bo hue×2|com tho bo×2 | noRepeat@12: bun bo hue×2|com tho bo×2
+FAIL v50 r2 c131-budget-more: noRepeat@74: tom hum nuong pho mai×2
+FAIL v50 r2 c109-spicy-after-specialty: notFromOffered: items=7 fromOffered=0 | noRepeat@76: oc huong hap sa×2
+FAIL v50 r2 c191-itinerary: itinerary191: day1=2 far1=0 km1=2.1,1.7 day2=0 far2=0 day3=2 | Mình cập nhật lịch theo lộ trình bạn nêu nhé, tổng khoảng 245.000 đồng/người. Riêng Phú Thọ chưa xác định được điểm dừng nên ngày 3 dùng phạm vi Hà Nội. Bạn xem
+FAIL v50 r2 c191-community: likesPlan: basis=community items=6 liked=5 total=431000 ids=251,255,537,554,735,741
+FAIL v50 r2 c191-people: likesPlan: basis=community items=6 liked=1 total=390000 ids=181,312,446,463,537,567
+FAIL v50 r2 c191-budget-suggest: budgetNoAi: dishes=0 priced=0 ai=false
+FAIL v50 r2 c193-replay-newuser: check hnDishes#2: dishes=0 | hnDishes#2: dishes=0
+FAIL v50 r2 chain-budget-newuser: check budgetUp:2000000: newDraft=true before=855000 after=1500000 repeats=oc huong hap sa×2 | Mình cập nhật lịch theo ngân sách mới nhé; tổng khoảng 1.500.000 đồng/người. Hai bữa sáng ngày 2 và ngày 3 đang để trống | check keepUp: newDraft=false before=1500000 after=1500000 repeats=oc huong hap sa×2

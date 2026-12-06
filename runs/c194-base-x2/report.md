@@ -1,0 +1,26 @@
+# Evaluation report: c194-base-x2
+
+Scenario runs: 8. Model calls: 220. Calls without a scenario: 0. Calls with mismatched route: 0.
+
+| Version | Passed | Pass rate | Turns | Failed turns | Model calls | Input tokens | Cached | Output tokens | Total tokens | Tokens per scenario | Tokens per passed scenario | Median turn s | P90 turn s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v40 | 0/8 | 0.0% | 70 | 2 | 220 | 5,687,729 | 2,484,669 | 78,624 | 5,766,353 | 720,794 | n/a | 11.5 | 20.0 |
+
+## By scenario kind
+
+| Kind | Version | Passed | Median tokens per scenario | Median model calls |
+|---|---|---|---|---|
+| conversation | v40 | 0/8 | 445,267 | 24 |
+
+## Failed scenarios
+
+| Version | Scenario | Problem |
+|---|---|---|
+| v40 | c194-replay | turn 18: HTTP 503 AGENT_UNAVAILABLE; turn 19: HTTP 503 AGENT_UNAVAILABLE; reply is empty; turn 10: unverified dish claim "ò bắp ướp lạnh với dầu ớt" 290000; check noData:hung yen: catalogDishes=12 mentions=false ai=true / Mình tìm được vài món ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên (hợp bữa trưa, bữa tối, bữa khuya) ở Quán Nhỏ Vĩnh Tuy (122 P. Vĩnh Tuy), khoảng 228.000 đồng - Lưỡi vịt Trùng Khánh; check noData:nam dinh: catalogDishes=0 mentions=false ai=true / Mình chưa có món đặc sản Nam Định nào trên ANGI để giới thiệu. Bạn muốn mình gợi ý món theo khẩu vị để tham khảo không? ✨ Đặc sản AI biết, chưa có trên ANGI: - Phở bò Nam Định: Nước dùng đậm đà, bánh phở mềm (chưa có trê; check keepUp: newDraft=true before=1764000 after=755000 repeats= / Mình làm lại lịch 3 ngày ở Hà Nội với ngân sách bạn đặt nhé. Tổng khoảng 755.000 đồng/người; bạn xem thử, ưng thì bảo mì; check planOk#2: newDraft=false items=9 days=3 repeats= total=854000 / ; check likesPlan: basis=personalized items=9 liked=0 total=854000 ids=239,277,327,342,692,705,855,896,912; check placeMatch@4: hung yen catalogDishes=12 |
+| v40 | chain-provinces | turn 6: unverified dish claim "ò bắp ướp lạnh với dầu ớt" 290000; check noData:da nang: catalogDishes=10 mentions=false ai=true / Mình tìm được vài gợi ý ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên (hợp bữa trưa, bữa tối, bữa khuya) ở Quán Nhỏ Vĩnh Tuy (122 P. Vĩnh Tuy), khoảng 228.000 đồng - Lưỡi vịt Trùng Khá; check noData:hue: catalogDishes=2 mentions=true ai=true / Mình tìm được vài gợi ý đặc sản Huế hợp khẩu vị của bạn nè: 🎯 Đặc sản hợp khẩu vị của bạn: - Bún bò huế ở Vị Quảng (Nhà hàng 13 năm tuổi) (Phố Ngô Quyền), khoảng 55.000 đồng 👥 Đặc sản được cộng đồng ANGI yêu thích: - B; check noData:hai phong: catalogDishes=10 mentions=true ai=true / Mình tìm được vài gợi ý ở Hà Nội hợp khẩu vị của bạn nè: 🎯 Hợp khẩu vị của bạn: - Gà đồi rang gừng (hợp bữa trưa, bữa tối) ở Nhà hàng Mâm Son (Ngõ 81 Láng Hạ), khoảng 259.000 đồng - Ếch thiết bản Singapore (hợp bữa trưa; check placeMatch@3: hue catalogDishes=2; check placeMatch@5: hai phong catalogDishes=10 |
+| v40 | chain-itinerary | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.1km repeats= |
+| v40 | chain-budget | check budgetUp:2000000: newDraft=false before=963000 after=963000 repeats= / Mình đã cập nhật ngân sách chuyến đi lên 2.000.000 đồng, nhưng lịch hiện tại chưa khớp với điều kiện mới. Bạn muốn mình  |
+| v40 | c194-replay | turn 10: unverified dish claim "ò bắp ướp lạnh với dầu ớt" 290000; check noData:nam dinh: catalogDishes=0 mentions=false ai=true / Nam Định chưa có nhà hàng trên ANGI nên chưa tìm được món đặc sản tại đó. Bạn có thể nhắn mình xin gợi ý món theo khẩu vị nhé. ✨ Đặc sản AI biết, chưa có trên ANGI: - Phở bò Nam Định: Nước dùng đậm đà, phong cách phở địa; check noData:ha nam: catalogDishes=11 mentions=false ai=true / Mình gợi ý vài món theo sở thích của bạn ở Hà Nội nhé: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên (hợp bữa trưa, bữa tối, bữa khuya) ở Quán Nhỏ Vĩnh Tuy (122 P. Vĩnh Tuy), khoảng 228.000 đồng - Lưỡi vịt Trùng Khánh (; check keepUp: newDraft=true before=1764000 after=755000 repeats= / Mình làm lại lịch theo ngân sách chuyến đi nhé, tổng khoảng 755.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nha!; check placeMatch@7: ha nam catalogDishes=11 |
+| v40 | chain-provinces | turn 6: unverified dish claim "ò bắp ướp lạnh với dầu ớt" 290000; check noData:da nang: catalogDishes=0 mentions=false ai=true / Đà Nẵng hiện chưa có nhà hàng trên ANGI, nên mình chưa tìm được món ở đó. Theo hiểu biết chung, bạn có thể tham khảo các món đặc trưng của Đà Nẵng: ✨ Theo hiểu biết của AI: - Mì Quảng: Món mì đậm đà, đặc trưng của ẩm thự; check noData:hue: catalogDishes=1 mentions=true ai=true / Mình tìm được một món đặc sản Huế hợp khẩu vị của bạn: 🎯 Đặc sản hợp khẩu vị của bạn: - Bún bò huế ở Vị Quảng (Nhà hàng 13 năm tuổi) (Phố Ngô Quyền), khoảng 55.000 đồng ✨ Đặc sản AI biết, chưa có trên ANGI: - Cơm hến: C; check placeMatch@3: hue catalogDishes=1 |
+| v40 | chain-itinerary | check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.1km repeats= |
+| v40 | chain-budget | check budgetUp:2000000: newDraft=true before=963000 after=780000 repeats= / Mình cập nhật lịch theo ngân sách mới nhé: tổng khoảng 780.000 đồng/người. Bạn xem thử, ổn thì bảo mình chốt nhé! |

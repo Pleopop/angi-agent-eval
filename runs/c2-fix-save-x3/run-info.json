@@ -1,0 +1,26 @@
+{
+  "runId": "c2-fix-save-x3",
+  "startedAt": "2026-12-01T14:37:20.4566547+07:00",
+  "model": "gpt-6-luna",
+  "mode": "live",
+  "versions": {
+    "c2-try2": "c2-try1 + read-rule save fix (uncommitted try)"
+  },
+  "seedDump": "angi-prod-sync-20261123.dump",
+  "dataAdjustments": "none",
+  "seedDumpSha256": "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+  "scenarios": "save-confirm",
+  "repeats": 3,
+  "tokenCap": 2000000,
+  "slots": {
+    "c2-try2": {
+      "slot": "v31",
+      "build": "c2-try1 + read-rule save fix (uncommitted try)",
+      "database": "angi_eval_v31",
+      "recoContainer": "angi-eval-reco-v31",
+      "backendPort": 5204,
+      "proxyRoute": "/run/v31/v1/"
+    }
+  },
+  "slotsNote": "Labels luna/haiku/gemini name the model of each slot. All slots ran the same V4.0 build; v30/v31/v40 are only the database, reco container and port that slot used."
+}

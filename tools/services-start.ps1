@@ -20,7 +20,7 @@ if($Mode -eq 'dry'){
   $apiKey=$env:EVAL_OPENAI_KEY
 }
 $pids+=(Start-Process node -ArgumentList "$R\tools\proxy.mjs" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$run\proxy.out" -RedirectStandardError "$run\proxy.err").Id
-$slot=@{ v11=1; v20=2; v30=3; v31=4; v40=5 }
+$slot=@{ v11=1; v20=2; v30=3; v31=4; v40=5; v50=6 }
 # Place search: the real Mapbox when EVAL_MAPBOX_TOKEN is set (the area scenarios name streets and zones), otherwise disabled.
 $mapboxUrl = if ($env:EVAL_MAPBOX_TOKEN) { 'https://api.mapbox.com/' } else { 'http://127.0.0.1:9/' }
 $mapboxToken = if ($env:EVAL_MAPBOX_TOKEN) { $env:EVAL_MAPBOX_TOKEN } else { 'disabled' }
@@ -39,6 +39,7 @@ foreach($v in $Versions){
     Ai__Model=$(if($model[$v]){ $model[$v] } else { 'gpt-6-luna' })
     Agent__MessagesPerMinute='1000'
     Agent__MessagesPerDay='100000'
+    Agent__WebSearchesPerDay='100000'
     Agent__ReasoningEffort='none'
     RateLimit__GeneralPermitLimit='100000'
     RateLimit__ReadPermitLimit='100000'

@@ -1,0 +1,30 @@
+{
+  "runId": "web-1202i-budget-x3",
+  "startedAt": "2026-12-03T10:54:20.2456508+07:00",
+  "model": "gpt-6-luna",
+  "mode": "live",
+  "versions": {
+    "web-1202i": "angi-backend @ 2836329 + 30 uncommitted files (2026-12-03: web-1202h + budget asked without an amount: answer at once, never call it within a budget)"
+  },
+  "seedDump": "angi-prod-sync-20261123.dump",
+  "dataAdjustments": "none",
+  "seedDumpSha256": "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+  "scenarios": [
+    "c191-budget-suggest",
+    "c191-budget-plan"
+  ],
+  "repeats": 3,
+  "tokenCap": 4320000,
+  "build": "build\\web-1202i",
+  "slots": {
+    "web-1202i": {
+      "slot": "v40",
+      "build": "build\\web-1202i",
+      "database": "angi_eval_v40",
+      "recoContainer": "angi-eval-reco-v40",
+      "backendPort": 5205,
+      "proxyRoute": "/run/v40/v1/"
+    }
+  },
+  "slotsNote": "Label web-1202i names the build (build\\web-1202i, see BUILD.txt). v40 is only the database, reco container and port the run used."
+}

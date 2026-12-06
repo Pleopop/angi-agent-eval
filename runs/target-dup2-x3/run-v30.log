@@ -1,0 +1,12 @@
+r1 v30 c14-add-kind       PASS turns=3 
+r1 v30 c17-drink-and-budget PASS turns=5 
+r1 v30 c131-budget-more   PASS turns=2 
+r1 v30 c-extend-then-budget PASS turns=3 
+r2 v30 c14-add-kind       PASS turns=3 
+r2 v30 c17-drink-and-budget PASS turns=5 
+r2 v30 c131-budget-more   PASS turns=2 
+r2 v30 c-extend-then-budget FAIL turns=4 turn 1: HTTP 503 AGENT_UNAVAILABLE
+r3 v30 c14-add-kind       PASS turns=3 
+r3 v30 c17-drink-and-budget PASS turns=5 
+r3 v30 c131-budget-more   PASS turns=2 
+r3 v30 c-extend-then-budget PASS turns=3 

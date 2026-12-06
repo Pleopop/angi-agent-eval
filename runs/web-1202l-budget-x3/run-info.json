@@ -1,0 +1,35 @@
+{
+  "runId": "web-1202l-budget-x3",
+  "startedAt": "2026-12-03T13:19:36.4495020+07:00",
+  "model": "gpt-6-luna",
+  "mode": "live",
+  "versions": {
+    "web-1202l": "angi-backend @ 2836329 + 34 uncommitted files (2026-12-03: web-1202k + \"hợp/tối ưu theo ngân sách\" is the budget, never priceTier; a meal the 10 km leg empties takes the cheapest dish within 10 km while the trip stays within the budget, reported as pricierMeals)"
+  },
+  "seedDump": "angi-prod-sync-20261123.dump",
+  "dataAdjustments": "none",
+  "seedDumpSha256": "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+  "scenarios": [
+    "c17-drink-and-budget",
+    "c-extend-then-budget",
+    "c191-budget-plan",
+    "c191-budget-suggest",
+    "c131-budget-more",
+    "plan-tight",
+    "c168-sontay-plan"
+  ],
+  "repeats": 3,
+  "tokenCap": 13248000,
+  "build": "build\\web-1202l",
+  "slots": {
+    "web-1202l": {
+      "slot": "v40",
+      "build": "build\\web-1202l",
+      "database": "angi_eval_v40",
+      "recoContainer": "angi-eval-reco-v40",
+      "backendPort": 5205,
+      "proxyRoute": "/run/v40/v1/"
+    }
+  },
+  "slotsNote": "Label web-1202l names the build (build\\web-1202l, see BUILD.txt). v40 is only the database, reco container and port the run used."
+}

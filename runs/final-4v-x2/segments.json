@@ -1,0 +1,5800 @@
+[
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "check budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "check planOk#2: newDraft=true items=9 days=3 repeats=banh trung×6|kem vani×3 total=84000 | Xong rồi! Mình đã lên lịch 3 ngày ở Thành phố Hà Nội cho bạn, tổng khoảng 84.000 đồng/người. Bạn xem danh sách món và cá",
+   "check webAny: label=false lines=0",
+   "check likesPlan: basis=null items=9 liked=9 total=84000 ids=326,326,326,326,326,326,329,329,329",
+   "check adds: before=9 after=9 keptAll=true new=",
+   "check saved: Trước khi lưu, mình cần bạn trả lời: Mình chưa thấy món lẩu cua trong lịch hiện tại. Bạn muốn xóa món nào trong lịch? Nế",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check hnDishes#3: dishes=0",
+   "check askBudget: dishes=0 claimsFit=false saysNoLimit=false | Mình đổi đổi yêu cầu món/quán cho toàn chuyến nhé? Bạn nhắn “ok” để đổi hoặc “thôi” để giữ nguyên. Bản lịch hiện tại chư",
+   "check hnDishes#4: dishes=0",
+   "check list: lines=0",
+   "check noRepeat@8: banh trung×6|kem vani×3",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "planOk#2: newDraft=true items=9 days=3 repeats=banh trung×6|kem vani×3 total=84000 | Xong rồi! Mình đã lên lịch 3 ngày ở Thành phố Hà Nội cho bạn, tổng khoảng 84.000 đồng/người. Bạn xem danh sách món và cá",
+   "webAny: label=false lines=0",
+   "likesPlan: basis=null items=9 liked=9 total=84000 ids=326,326,326,326,326,326,329,329,329",
+   "adds: before=9 after=9 keptAll=true new=",
+   "saved: Trước khi lưu, mình cần bạn trả lời: Mình chưa thấy món lẩu cua trong lịch hiện tại. Bạn muốn xóa món nào trong lịch? Nế",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "hnDishes#3: dishes=0",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | Mình đổi đổi yêu cầu món/quán cho toàn chuyến nhé? Bạn nhắn “ok” để đổi hoặc “thôi” để giữ nguyên. Bản lịch hiện tại chư",
+   "hnDishes#4: dishes=0",
+   "list: lines=0",
+   "noRepeat@8: banh trung×6|kem vani×3"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận bạn muốn đi ăn ở Hà Nội trong 3 ngày nhé. Bạn dự trù ngân sách bao nhiêu cho cả chuyến hoặc mỗi ngày? Ngày",
+   "check budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lịch ba ngày ở Hà Nội, ưu tiên món ngọt theo lộ trình đã nêu. Ngày đầu mình chưa tìm được địa điểm, n",
+   "check webAny: label=false lines=0",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check removeName:lau cua: had=0 left=1 othersKept=false",
+   "check saved: Mình cần ngày bắt đầu chuyến đi để lưu lịch. Bạn cho mình biết ngày nào nhé; nếu muốn lưu không kèm ngày, bạn nhắn “để s",
+   "check hnDishes#3: dishes=0",
+   "check askBudget: dishes=0 claimsFit=true saysNoLimit=false | Bạn muốn gợi ý món hợp ngân sách cho lịch Hà Nội 3 ngày. Bạn dự tính ngân sách bao nhiêu, và đó là cho cả chuyến hay mỗi",
+   "check hnDishes#4: dishes=1",
+   "check list: lines=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận bạn muốn đi ăn ở Hà Nội trong 3 ngày nhé. Bạn dự trù ngân sách bao nhiêu cho cả chuyến hoặc mỗi ngày? Ngày",
+   "budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lịch ba ngày ở Hà Nội, ưu tiên món ngọt theo lộ trình đã nêu. Ngày đầu mình chưa tìm được địa điểm, n",
+   "webAny: label=false lines=0",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "removeName:lau cua: had=0 left=1 othersKept=false",
+   "saved: Mình cần ngày bắt đầu chuyến đi để lưu lịch. Bạn cho mình biết ngày nào nhé; nếu muốn lưu không kèm ngày, bạn nhắn “để s",
+   "hnDishes#3: dishes=0",
+   "askBudget: dishes=0 claimsFit=true saysNoLimit=false | Bạn muốn gợi ý món hợp ngân sách cho lịch Hà Nội 3 ngày. Bạn dự tính ngân sách bao nhiêu, và đó là cho cả chuyến hay mỗi",
+   "hnDishes#4: dishes=1",
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check budgetCap:1000000: newDraft=false items=9 total=1179000 repeats=",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=560000 | Mình hiểu bạn muốn bỏ các ràng buộc hiện tại và lên lịch ba ngày với món ngọt. Nhưng mình chưa thể chọn được các món phù",
+   "check webAny: label=false lines=0",
+   "check likesPlan: basis=null items=9 liked=1 total=560000 ids=239,245,298,327,342,446,537,675,705",
+   "check saved: Mình chưa rõ bạn muốn chốt ý nào—lịch hiện tại hay yêu cầu bỏ món lẩu cua?",
+   "check hnDishes#2: dishes=0",
+   "check hnDishes#3: dishes=0",
+   "check askBudget: dishes=10 claimsFit=true saysNoLimit=false | Mình tìm được vài món hợp ngân sách: trip budget chia ra khoảng 111.000 đồng mỗi bữa.\n- Dồi chó nướng (hợp bữa trưa, bữa",
+   "budgetCap:1000000: newDraft=false items=9 total=1179000 repeats=",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=560000 | Mình hiểu bạn muốn bỏ các ràng buộc hiện tại và lên lịch ba ngày với món ngọt. Nhưng mình chưa thể chọn được các món phù",
+   "webAny: label=false lines=0",
+   "likesPlan: basis=null items=9 liked=1 total=560000 ids=239,245,298,327,342,446,537,675,705",
+   "saved: Mình chưa rõ bạn muốn chốt ý nào—lịch hiện tại hay yêu cầu bỏ món lẩu cua?",
+   "hnDishes#2: dishes=0",
+   "hnDishes#3: dishes=0",
+   "askBudget: dishes=10 claimsFit=true saysNoLimit=false | Mình tìm được vài món hợp ngân sách: trip budget chia ra khoảng 111.000 đồng mỗi bữa.\n- Dồi chó nướng (hợp bữa trưa, bữa"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=2",
+   "check hnDishes#3: dishes=2",
+   "hnDishes#2: dishes=2",
+   "hnDishes#3: dishes=2"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=true items=9 far=day3:6.8km repeats=",
+   "check near:21.058,105.824,6: dishes=0 far=0 km=",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=1350000 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "check likesPlan: basis=null items=9 liked=1 total=1909000 ids=191,245,247,372,507,508,510,521,705",
+   "check adds: before=9 after=9 keptAll=true new=",
+   "check saved: Trước khi lưu, mình cần bạn trả lời: Chưa tìm thấy món/quán theo tên yêu cầu (“đồ uống”) trong danh mục ANGI. Bạn có muố",
+   "check hnDishes#4: dishes=0",
+   "check priceCap:100000: dishes=0 over=0",
+   "check priceCap:50000: dishes=0 over=0",
+   "check hnDishes#5: dishes=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=true items=9 far=day3:6.8km repeats=",
+   "near:21.058,105.824,6: dishes=0 far=0 km=",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=1350000 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "likesPlan: basis=null items=9 liked=1 total=1909000 ids=191,245,247,372,507,508,510,521,705",
+   "adds: before=9 after=9 keptAll=true new=",
+   "saved: Trước khi lưu, mình cần bạn trả lời: Chưa tìm thấy món/quán theo tên yêu cầu (“đồ uống”) trong danh mục ANGI. Bạn có muố",
+   "hnDishes#4: dishes=0",
+   "priceCap:100000: dishes=0 over=0",
+   "priceCap:50000: dishes=0 over=0",
+   "hnDishes#5: dishes=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận chuyến đi Hà Nội trong 3 ngày nhé. Bạn dự trù ngân sách khoảng bao nhiêu cho mỗi người? Ngày bắt đầu nếu đ",
+   "check likesPlan: basis=null items=9 liked=1 total=913000 ids=190,191,245,247,327,446,661,705,988",
+   "check saved: Ừ, mình giữ nguyên cà phê trứng trong lịch nhé.",
+   "check hnDishes#4: dishes=0",
+   "check priceCap:100000: dishes=0 over=0",
+   "check hnDishes#5: dishes=1",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận chuyến đi Hà Nội trong 3 ngày nhé. Bạn dự trù ngân sách khoảng bao nhiêu cho mỗi người? Ngày bắt đầu nếu đ",
+   "likesPlan: basis=null items=9 liked=1 total=913000 ids=190,191,245,247,327,446,661,705,988",
+   "saved: Ừ, mình giữ nguyên cà phê trứng trong lịch nhé.",
+   "hnDishes#4: dishes=0",
+   "priceCap:100000: dishes=0 over=0",
+   "hnDishes#5: dishes=1"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "check hnDishes: dishes=0",
+   "check noData:da nang: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản Huế”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check mixedGroups: taste=false community=false ai=false dishes=0",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check priceCap:150000: dishes=0 over=0",
+   "hnDishes: dishes=0",
+   "noData:da nang: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản Huế”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "mixedGroups: taste=false community=false ai=false dishes=0",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "priceCap:150000: dishes=0 over=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món nào ở Đà Nẵng phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé.",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món đặc sản Huế nào phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé.",
+   "check noData:hai phong: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món nào ở Hải Phòng phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé.",
+   "check mixedGroups: taste=false community=false ai=false dishes=10",
+   "check noData:bac ninh: catalogDishes=0 mentions=true ai=false | Mình chưa có dữ liệu món đặc trưng Bắc Ninh trên ANGI. Mình chỉ hỗ trợ tìm món, quán ăn và lên lịch ăn uống ở những nơi có dữ liệu; bạn muốn tìm món ở Hà Nội không?",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món nào ở Đà Nẵng phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé.",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món đặc sản Huế nào phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé.",
+   "noData:hai phong: catalogDishes=0 mentions=true ai=false | Tiếc là hiện chưa tìm thấy món nào ở Hải Phòng phù hợp trên ANGI. Bạn thử nới điều kiện tìm kiếm nhé.",
+   "mixedGroups: taste=false community=false ai=false dishes=10",
+   "noData:bac ninh: catalogDishes=0 mentions=true ai=false | Mình chưa có dữ liệu món đặc trưng Bắc Ninh trên ANGI. Mình chỉ hỗ trợ tìm món, quán ăn và lên lịch ăn uống ở những nơi có dữ liệu; bạn muốn tìm món ở Hà Nội không?"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn định đi mấy ngày, và có ngân sách dự kiến không? Ngày bắt đầu hiện mìn",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận bạn muốn ưu tiên món cay và đi 3 ngày, với các khu vực đã chọn. Bạn cho mình biết ngân sách dự kiến cho ch",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn định đi mấy ngày, và có ngân sách dự kiến không? Ngày bắt đầu hiện mìn",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận bạn muốn ưu tiên món cay và đi 3 ngày, với các khu vực đã chọn. Bạn cho mình biết ngân sách dự kiến cho ch"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=875000 | Mình hiểu là bạn muốn làm một lịch khác ở Hà Nội, nhưng lịch hiện tại chưa khớp ngân sách mới nên chưa thể cập nhật món ",
+   "check likesPlan: basis=null items=9 liked=3 total=875000 ids=190,239,277,298,327,472,537,661,675",
+   "check adds: before=9 after=10 keptAll=false new=2/breakfast/8,2/breakfast/8,2/lunch/472,2/dinner/661,3/breakfast/190,3/lunch/675,3/dinner/537",
+   "check saved: Lịch chưa có ngày bắt đầu nên mình chưa lưu được nhé. Bạn cho mình biết ngày bắt đầu, hoặc nói “để sau” để lưu lịch khôn",
+   "check noRepeat@12: ca phe muoi×2",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=875000 | Mình hiểu là bạn muốn làm một lịch khác ở Hà Nội, nhưng lịch hiện tại chưa khớp ngân sách mới nên chưa thể cập nhật món ",
+   "likesPlan: basis=null items=9 liked=3 total=875000 ids=190,239,277,298,327,472,537,661,675",
+   "adds: before=9 after=10 keptAll=false new=2/breakfast/8,2/breakfast/8,2/lunch/472,2/dinner/661,3/breakfast/190,3/lunch/675,3/dinner/537",
+   "saved: Lịch chưa có ngày bắt đầu nên mình chưa lưu được nhé. Bạn cho mình biết ngày bắt đầu, hoặc nói “để sau” để lưu lịch khôn",
+   "noRepeat@12: ca phe muoi×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống rồi 😊 Bạn định khám phá ẩm thực ở tỉnh hoặc thành phố nào?",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến nhé. Mình đã có Hà Nội và 3 ngày; bạn muốn ăn uống ở khu nào trong thành p",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình hiểu bạn muốn lập lại lịch ăn uống ở Hà Nội trong 3 ngày, ngân sách 2 triệu cho cả chuyến. Bạn muốn khám phá khắp H",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận ngân sách 600.000đ cho cả chuyến nhé. Bạn muốn khám phá khắp Hà Nội hay tập trung ở khu nào?",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống rồi 😊 Bạn định khám phá ẩm thực ở tỉnh hoặc thành phố nào?",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến nhé. Mình đã có Hà Nội và 3 ngày; bạn muốn ăn uống ở khu nào trong thành p",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình hiểu bạn muốn lập lại lịch ăn uống ở Hà Nội trong 3 ngày, ngân sách 2 triệu cho cả chuyến. Bạn muốn khám phá khắp H",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận ngân sách 600.000đ cho cả chuyến nhé. Bạn muốn khám phá khắp Hà Nội hay tập trung ở khu nào?"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa có quán ăn được xác minh trên ANGI ở Đà Nẵng để gợi ý lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không?",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc sản nào được xác minh ở Huế để gợi ý lúc này. Bạn muốn mình tìm món khác theo khẩu vị ở Huế không?",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=true ai=false | Mình chưa có địa điểm ăn uống được xác minh trên ANGI ở Hải Phòng để gợi ý lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không?",
+   "check mixedGroups: taste=false community=false ai=false dishes=10",
+   "check noData:bac ninh: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc trưng nào được xác minh ở Bắc Ninh để gợi ý. Bạn muốn mình tìm món thường theo khẩu vị ở Bắc Ninh không?",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa có quán ăn được xác minh trên ANGI ở Đà Nẵng để gợi ý lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc sản nào được xác minh ở Huế để gợi ý lúc này. Bạn muốn mình tìm món khác theo khẩu vị ở Huế không?",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=true ai=false | Mình chưa có địa điểm ăn uống được xác minh trên ANGI ở Hải Phòng để gợi ý lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không?",
+   "mixedGroups: taste=false community=false ai=false dishes=10",
+   "noData:bac ninh: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc trưng nào được xác minh ở Bắc Ninh để gợi ý. Bạn muốn mình tìm món thường theo khẩu vị ở Bắc Ninh không?"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check hnDishes: dishes=2",
+   "check saved: Mình đã sửa lịch: bỏ Cafe trứng. Tổng giờ khoảng 1.139.000 đồng/người; bạn xem lại, ổn thì bảo mình chốt nhé!",
+   "hnDishes: dishes=2",
+   "saved: Mình đã sửa lịch: bỏ Cafe trứng. Tổng giờ khoảng 1.139.000 đồng/người; bạn xem lại, ổn thì bảo mình chốt nhé!"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Chuyến đi hiện là 3 ngày, từ 12/12; bạn dự trù ngân sách khoảng bao nhiêu ",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=true items=3 far=day1:empty,day2:empty repeats=",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Chuyến đi hiện là 3 ngày, từ 12/12; bạn dự trù ngân sách khoảng bao nhiêu ",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=true items=3 far=day1:empty,day2:empty repeats="
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "turn 6: unverified dish claim \"ò bắp ướp lạnh với dầu ớt\" 290000",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Tiếc là mình chưa tìm thấy khu vực Huế trên ANGI nên chưa có gợi ý đặc sản tại đó. Bạn muốn mình gợi ý món theo sở thích ở một khu vực khác không?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Tiếc là mình chưa tìm thấy khu vực Huế trên ANGI nên chưa có gợi ý đặc sản tại đó. Bạn muốn mình gợi ý món theo sở thích ở một khu vực khác không?"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống. Bạn định khám phá ẩm thực ở đâu?",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống. Bạn định khám phá ẩm thực ở đâu?"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats="
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình cập nhật lịch theo ngân sách mới nhé: tổng khoảng 1.448.000 đồng/người. Bữa sáng ngày 2 và ngày 3 hiện để trống vì ",
+   "check keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình làm mới lịch 3 ngày ở Thành phố Hà Nội, tổng khoảng 1.448.000 đồng/người. Bữa sáng ngày 2 và ngày 3 để trống vì quá",
+   "check noRepeat@2: tom hum nuong pho mai×2",
+   "check noRepeat@3: tom hum nuong pho mai×2",
+   "budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình cập nhật lịch theo ngân sách mới nhé: tổng khoảng 1.448.000 đồng/người. Bữa sáng ngày 2 và ngày 3 hiện để trống vì ",
+   "keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình làm mới lịch 3 ngày ở Thành phố Hà Nội, tổng khoảng 1.448.000 đồng/người. Bữa sáng ngày 2 và ngày 3 để trống vì quá",
+   "noRepeat@2: tom hum nuong pho mai×2",
+   "noRepeat@3: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "committed should be true",
+   "reply is empty",
+   "turn 23: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 24: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 25: HTTP 503 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true",
+   "reply is empty",
+   "turn 26: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 27: HTTP 503 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true",
+   "reply is empty",
+   "turn 28: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 29: HTTP 503 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 30: HTTP 503 AGENT_UNAVAILABLE",
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 31: HTTP 503 AGENT_UNAVAILABLE",
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 32: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 33: HTTP 503 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 34: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 35: HTTP 503 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 36: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 37: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 38: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 39: HTTP 503 AGENT_UNAVAILABLE",
+   "pickedFromList: wanted=none dinnerDay1=446"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 40: HTTP 503 AGENT_UNAVAILABLE",
+   "drinksOnly: dishes=0 drinks=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 41: HTTP 503 AGENT_UNAVAILABLE",
+   "located: located=true dishes=0 km="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 42: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 43: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 44: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 45: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 46: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 47: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new=",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 48: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 49: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 50: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 51: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 52: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 53: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 54: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 55: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 56: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 57: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 58: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 59: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 60: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 61: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new=",
+   "list: lines=0",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 62: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 63: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 64: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 65: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 66: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 67: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 68: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 69: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new=",
+   "addsB: before=6 after=6 keptAll=true new=",
+   "mainKept: newDraft=false meals=6 noMain=0 total=472000"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 70: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 71: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 72: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 73: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 74: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "list: lines=0",
+   "addsTwo: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 75: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 76: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 77: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 78: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 79: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 80: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 81: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "list: lines=0",
+   "adds: before=6 after=6 keptAll=true new=",
+   "addsKind: before=6 after=6 keptAll=true new=",
+   "addsB: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 82: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 83: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 84: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 85: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 86: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 87: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "replace:1/dinner: othersKept=true was=Cháo bò băm now=Cháo bò băm",
+   "replaceName:2/lunch:pho: othersKept=true was=Lợn sữa quay now=Lợn sữa quay",
+   "remove:3/breakfast: othersKept=true was= now=",
+   "remove:2: othersKept=true was=Bún bò huế|Lợn sữa quay|Mực chiên xù (Fried Squid) now=Bún bò huế|Lợn sữa quay|Mực chiên xù (Fried Squid)"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 88: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 89: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 90: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 91: HTTP 503 AGENT_UNAVAILABLE",
+   "adds: before=6 after=6 keptAll=true new=",
+   "replaceOne:1/dinner:shoyu: othersKept=true was=Cháo bò băm now=Cháo bò băm"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 92: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 93: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 94: HTTP 503 AGENT_UNAVAILABLE",
+   "replaceKorean:1/lunch:x: othersKept=true was=Dồi chó nướng now=Dồi chó nướng"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 95: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 96: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 97: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "totalUp: before=472000 after=472000"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 98: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 99: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "notFromOffered: items=6 fromOffered=3"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 100: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 101: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 102: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 103: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "days4: numDays=2 daysWithDishes=2",
+   "newDraft: "
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 104: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 105: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 106: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 107: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 108: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 109: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fromList: items=6 fromList=3 mostRepeats=1"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 110: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 111: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "planMade: items=6 fromList=3"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 112: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 113: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 114: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 115: HTTP 503 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=2",
+   "webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false",
+   "replace:1/lunch: othersKept=true was=Dồi chó nướng now=Dồi chó nướng",
+   "remove:2/dinner: othersKept=true was=Mực chiên xù (Fried Squid) now=Mực chiên xù (Fried Squid)"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 116: HTTP 503 AGENT_UNAVAILABLE",
+   "webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 117: HTTP 503 AGENT_UNAVAILABLE",
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 118: HTTP 503 AGENT_UNAVAILABLE",
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 119: HTTP 503 AGENT_UNAVAILABLE",
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 120: HTTP 503 AGENT_UNAVAILABLE",
+   "nearSonTay: items=6 far=6 breakfast=2 km=38.4,42.0,38.6,38.4,36.9,35.1"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 121: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 122: HTTP 503 AGENT_UNAVAILABLE",
+   "noBreakfast: items=6 far=6 breakfast=2 km=38.4,42.0,38.6,38.4,36.9,35.1"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 123: HTTP 503 AGENT_UNAVAILABLE",
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 124: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 125: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 126: HTTP 503 AGENT_UNAVAILABLE",
+   "itinerary191: day1=3 far1=1 km1=6.4,4.6,5.3 day2=3 far2=0 day3=0 | "
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 127: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 128: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 129: HTTP 503 AGENT_UNAVAILABLE",
+   "noDataKeep: kept=true newDraft=false angiChars=0 web=false | "
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 130: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 131: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 132: HTTP 503 AGENT_UNAVAILABLE",
+   "likesPlan: basis=null items=6 liked=2 total=472000 ids=200,239,245,446,586,1004"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 133: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 134: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 135: HTTP 503 AGENT_UNAVAILABLE",
+   "likesPlan: basis=null items=6 liked=2 total=472000 ids=200,239,245,446,586,1004"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 136: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 137: HTTP 503 AGENT_UNAVAILABLE",
+   "turn 138: HTTP 503 AGENT_UNAVAILABLE",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | ",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "turn 4: HTTP 503 AGENT_UNAVAILABLE",
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình đã nắm lịch 3 ngày ở Hà Nội, nhưng chưa đủ món đã được xác nhận cho từng bữa để ghép lịch trọn vẹn. Bạn muốn mình t",
+   "check budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check likesPlan: basis=null items=9 liked=2 total=16575000 ids=190,230,340,365,366,373,373,457,521",
+   "check saved: Mình chưa lưu được vì lịch chưa có ngày bắt đầu. Bạn cho mình biết ngày bắt đầu nhé, hoặc nhắn “để sau” để lưu lịch khôn",
+   "check noRepeat@11: bao ngu hai sam ham voi chan vit×2",
+   "check noRepeat@12: bao ngu hai sam ham voi chan vit×2",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình đã nắm lịch 3 ngày ở Hà Nội, nhưng chưa đủ món đã được xác nhận cho từng bữa để ghép lịch trọn vẹn. Bạn muốn mình t",
+   "budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "likesPlan: basis=null items=9 liked=2 total=16575000 ids=190,230,340,365,366,373,373,457,521",
+   "saved: Mình chưa lưu được vì lịch chưa có ngày bắt đầu. Bạn cho mình biết ngày bắt đầu nhé, hoặc nhắn “để sau” để lưu lịch khôn",
+   "noRepeat@11: bao ngu hai sam ham voi chan vit×2",
+   "noRepeat@12: bao ngu hai sam ham voi chan vit×2"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "committed should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noDataNoDishes: secondDishes=2"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "pickedFromList: wanted=126 dinnerDay1=524"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "drinksOnly: dishes=0 drinks=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new=",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new=",
+   "list: lines=0",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "fullPlan: items=6 days=2",
+   "adds: before=6 after=6 keptAll=true new=",
+   "addsB: before=6 after=6 keptAll=true new=",
+   "mainKept: newDraft=false meals=6 noMain=0 total=889000"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "fullPlan: items=6 days=3",
+   "list: lines=0",
+   "addsTwo: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "fullPlan: items=6 days=3",
+   "list: lines=0",
+   "adds: before=6 after=6 keptAll=true new=",
+   "addsKind: before=6 after=9 keptAll=false new=1/breakfast/35,1/lunch/327,1/dinner/325,2/breakfast/190,2/lunch/348,2/dinner/511,3/breakfast/191,3/lunch/289,3/dinner/508",
+   "addsB: before=9 after=9 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "replaceName:2/lunch:pho: othersKept=true was=Bánh xèo trứng now=Bánh xèo trứng"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=5 after=5 keptAll=true new=",
+   "replaceOne:1/dinner:shoyu: othersKept=true was=Mực chiên xù (Fried Squid) now=Mực chiên xù (Fried Squid)"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "replaceKorean:1/lunch:x: othersKept=true was=Cơm gà sốt tiêu now=Cơm gà sốt tiêu"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "fullPlan: items=5 days=3",
+   "totalUp: before=368000 after=368000"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "notFromOffered: items=5 fromOffered=3"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "days4: numDays=3 daysWithDishes=3",
+   "newDraft: Bạn muốn xem lại lịch hiện tại hay thay đổi ngày/bữa hoặc món nào?\nBản đề xuất trước đó được giữ lại; chưa có "
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 114: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false",
+   "noRepeat@116: com ga sot tieu×2",
+   "noRepeat@117: com ga sot tieu×2",
+   "noRepeat@118: com ga sot tieu×2"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "nearSonTay: items=9 far=9 breakfast=3 km=36.7,36.6,37.2,38.1,35.4,36.6,36.9,37.8,36.0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noBreakfast: items=6 far=6 breakfast=0 km=36.6,37.2,35.4,36.6,37.8,36.0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 127: HTTP 503 AGENT_UNAVAILABLE",
+   "itinerary191: day1=2 far1=2 km1=7.8,7.3 day2=2 far2=0 day3=2 | Bạn muốn xem lại lịch hiện tại hay thay đổi ngày/bữa hoặc món nào?\nBản đề xuất trước đó được giữ lại; chưa có lịch cập nhật cho yêu cầu này."
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=null items=6 liked=0 total=430000 ids=177,233,277,327,328,345"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=null items=6 liked=0 total=430000 ids=177,233,277,327,328,345"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | Mình có thể gợi ý theo ngân sách hiện tại, nhưng bạn muốn xem món cho bữa nào hoặc ngày nào trong lịch?",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa tìm được món ở Đà Nẵng trên ANGI lúc này. Bạn muốn mình gợi ý món theo khẩu vị của bạn ở Hà Nội không?",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có món đặc sản Huế nào được xác minh, nên mình chưa thể gợi ý đặc sản ở đó. Bạn muốn mình tìm món khác theo khẩu vị của bạn không?",
+   "check noData:hai phong: catalogDishes=0 mentions=true ai=false | ANGI chưa có nhà hàng ở Hải Phòng để gợi ý món ăn lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không?",
+   "check noData:bac ninh: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có món đặc trưng Bắc Ninh nào được xác minh, nên mình chưa thể gợi ý đặc sản ở đó. Bạn muốn mình tìm món khác theo khẩu vị của bạn không?",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa tìm được món ở Đà Nẵng trên ANGI lúc này. Bạn muốn mình gợi ý món theo khẩu vị của bạn ở Hà Nội không?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có món đặc sản Huế nào được xác minh, nên mình chưa thể gợi ý đặc sản ở đó. Bạn muốn mình tìm món khác theo khẩu vị của bạn không?",
+   "noData:hai phong: catalogDishes=0 mentions=true ai=false | ANGI chưa có nhà hàng ở Hải Phòng để gợi ý món ăn lúc này. Bạn muốn mình tìm món theo khẩu vị ở Hà Nội không?",
+   "noData:bac ninh: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có món đặc trưng Bắc Ninh nào được xác minh, nên mình chưa thể gợi ý đặc sản ở đó. Bạn muốn mình tìm món khác theo khẩu vị của bạn không?"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 1,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội trong 3 ngày. Bạn cho mình biết ngân sách dự kiến cho cả chuyến hoặc mỗi ng",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội trong 3 ngày. Bạn cho mình biết ngân sách dự kiến cho cả chuyến hoặc mỗi ng"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "check budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "check near:21.058,105.824,6: dishes=0 far=0 km=",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=1951000 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "check likesPlan: basis=null items=9 liked=9 total=1951000 ids=240,258,372,375,618,621,638,639,676",
+   "check adds: before=9 after=9 keptAll=true new=",
+   "check saved: Bạn cần trả lời câu hỏi hoặc xác nhận thay đổi điều kiện đang chờ trước khi lưu lịch.\nBản đề xuất trước đó được giữ lại;",
+   "check hnDishes#3: dishes=0",
+   "check hnDishes#4: dishes=0",
+   "check priceCap:100000: dishes=0 over=0",
+   "check priceCap:50000: dishes=0 over=0",
+   "check priceCap:200000: dishes=0 over=0",
+   "check hnDishes#5: dishes=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "near:21.058,105.824,6: dishes=0 far=0 km=",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=1951000 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "likesPlan: basis=null items=9 liked=9 total=1951000 ids=240,258,372,375,618,621,638,639,676",
+   "adds: before=9 after=9 keptAll=true new=",
+   "saved: Bạn cần trả lời câu hỏi hoặc xác nhận thay đổi điều kiện đang chờ trước khi lưu lịch.\nBản đề xuất trước đó được giữ lại;",
+   "hnDishes#3: dishes=0",
+   "hnDishes#4: dishes=0",
+   "priceCap:100000: dishes=0 over=0",
+   "priceCap:50000: dishes=0 over=0",
+   "priceCap:200000: dishes=0 over=0",
+   "hnDishes#5: dishes=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check hnDishes: dishes=0",
+   "check noData:da nang: catalogDishes=0 mentions=false ai=false | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu như Cầu Giấy, hành trình từng ngày như “Ngày 1 ở Hoàn Kiếm, ngày 2 đi Lăng Bác”, hoặc dùng vị trí hiệ",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản Huế”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check noTasteGroup: basis=null taste=false noTasteNote=false grouped=false claimsTaste=false dishes=0 items=0 | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check priceCap:150000: dishes=0 over=0",
+   "hnDishes: dishes=0",
+   "noData:da nang: catalogDishes=0 mentions=false ai=false | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu như Cầu Giấy, hành trình từng ngày như “Ngày 1 ở Hoàn Kiếm, ngày 2 đi Lăng Bác”, hoặc dùng vị trí hiệ",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản Huế”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "noTasteGroup: basis=null taste=false noTasteNote=false grouped=false claimsTaste=false dishes=0 items=0 | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "priceCap:150000: dishes=0 over=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 1,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check budgetCap:1000000: newDraft=false items=9 total=1179000 repeats=",
+   "check itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=9 far=day2:7.0km,day3:7.7km repeats=",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=1179000 | Mình hiểu bạn muốn bỏ ngân sách và ưu tiên món ngọt, nhưng lịch hiện tại chưa theo đúng các điểm tham quan bạn mới nêu. ",
+   "check webAny: label=false lines=0",
+   "check likesPlan: basis=null items=9 liked=2 total=1082000 ids=190,239,277,298,327,472,661,675,692",
+   "check saved: Mình chưa thể chốt lịch vì chưa biết bạn muốn bỏ món nào. Bạn muốn giữ nguyên lịch hay chỉ món lẩu cua?",
+   "check hnDishes#2: dishes=0",
+   "check hnDishes#3: dishes=0",
+   "budgetCap:1000000: newDraft=false items=9 total=1179000 repeats=",
+   "itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=9 far=day2:7.0km,day3:7.7km repeats=",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=1179000 | Mình hiểu bạn muốn bỏ ngân sách và ưu tiên món ngọt, nhưng lịch hiện tại chưa theo đúng các điểm tham quan bạn mới nêu. ",
+   "webAny: label=false lines=0",
+   "likesPlan: basis=null items=9 liked=2 total=1082000 ids=190,239,277,298,327,472,661,675,692",
+   "saved: Mình chưa thể chốt lịch vì chưa biết bạn muốn bỏ món nào. Bạn muốn giữ nguyên lịch hay chỉ món lẩu cua?",
+   "hnDishes#2: dishes=0",
+   "hnDishes#3: dishes=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "check budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=950000 | Trong kết quả gợi ý vừa lấy, chưa có lựa chọn phù hợp cho ngày 1, bữa sáng (yêu cầu: Tráng miệng); ngày 1, bữa trưa (yêu",
+   "check webAny: label=false lines=0",
+   "check likesPlan: basis=null items=9 liked=4 total=950000 ids=251,298,327,342,348,524,537,675,692",
+   "check adds: before=9 after=9 keptAll=false new=2/lunch/705,2/dinner/692,3/breakfast/251,3/lunch/524,3/dinner/537",
+   "check saved: Trước khi lưu, mình cần bạn trả lời: Chưa xác định được đúng món/quán theo tên đã yêu cầu. Bạn muốn chọn kết quả nào tro",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check hnDishes#3: dishes=0",
+   "check askBudget: dishes=0 claimsFit=false saysNoLimit=false | Xong rồi! Các món còn lại giữ nguyên. Tổng giờ khoảng 970.000 đồng/người.\nTheo hành trình của bạn: ngày 2 quanh Hồ Tây; ",
+   "check hnDishes#4: dishes=0",
+   "check list: lines=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=950000 | Trong kết quả gợi ý vừa lấy, chưa có lựa chọn phù hợp cho ngày 1, bữa sáng (yêu cầu: Tráng miệng); ngày 1, bữa trưa (yêu",
+   "webAny: label=false lines=0",
+   "likesPlan: basis=null items=9 liked=4 total=950000 ids=251,298,327,342,348,524,537,675,692",
+   "adds: before=9 after=9 keptAll=false new=2/lunch/705,2/dinner/692,3/breakfast/251,3/lunch/524,3/dinner/537",
+   "saved: Trước khi lưu, mình cần bạn trả lời: Chưa xác định được đúng món/quán theo tên đã yêu cầu. Bạn muốn chọn kết quả nào tro",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "hnDishes#3: dishes=0",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | Xong rồi! Các món còn lại giữ nguyên. Tổng giờ khoảng 970.000 đồng/người.\nTheo hành trình của bạn: ngày 2 quanh Hồ Tây; ",
+   "hnDishes#4: dishes=0",
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "check budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "check near:21.058,105.824,6: dishes=0 far=0 km=",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check saved: Hiện chưa có lịch nào để lưu. Bạn cho mình biết muốn ăn ở đâu, mấy ngày để mình lập lịch nhé.",
+   "check hnDishes#3: dishes=0",
+   "check hnDishes#4: dishes=0",
+   "check priceCap:100000: dishes=2 over=1",
+   "check priceCap:50000: dishes=0 over=0",
+   "check priceCap:200000: dishes=0 over=0",
+   "check hnDishes#5: dishes=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "near:21.058,105.824,6: dishes=0 far=0 km=",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "saved: Hiện chưa có lịch nào để lưu. Bạn cho mình biết muốn ăn ở đâu, mấy ngày để mình lập lịch nhé.",
+   "hnDishes#3: dishes=0",
+   "hnDishes#4: dishes=0",
+   "priceCap:100000: dishes=2 over=1",
+   "priceCap:50000: dishes=0 over=0",
+   "priceCap:200000: dishes=0 over=0",
+   "hnDishes#5: dishes=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "check hnDishes: dishes=0",
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Đà Nẵng thường được biết đến với mì Quảng, bún chả cá và bánh tráng cuốn thịt heo; mỗi món có hương vị riêng, từ đậm đà đến thanh nhẹ. Bạn có muốn mình tìm quán Đà Nẵng trên ANGI không?",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản Huế”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check mixedGroups: taste=false community=false ai=false dishes=0",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check priceCap:150000: dishes=0 over=0",
+   "hnDishes: dishes=0",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Đà Nẵng thường được biết đến với mì Quảng, bún chả cá và bánh tráng cuốn thịt heo; mỗi món có hương vị riêng, từ đậm đà đến thanh nhẹ. Bạn có muốn mình tìm quán Đà Nẵng trên ANGI không?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“đặc sản Huế”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "mixedGroups: taste=false community=false ai=false dishes=0",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "priceCap:150000: dishes=0 over=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "turn 19: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 21: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 22: HTTP 429 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check likesPlan: basis=null items=9 liked=1 total=913000 ids=190,191,245,247,327,446,661,705,988",
+   "check saved: Mình chưa thể chốt vì chưa rõ bạn muốn xóa món nào trong lịch. Bạn cho mình biết tên món và ngày, bữa cần xóa nhé.",
+   "check priceCap:200000: dishes=0 over=0",
+   "check hnDishes#5: dishes=0",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "likesPlan: basis=null items=9 liked=1 total=913000 ids=190,191,245,247,327,446,661,705,988",
+   "saved: Mình chưa thể chốt vì chưa rõ bạn muốn xóa món nào trong lịch. Bạn cho mình biết tên món và ngày, bữa cần xóa nhé.",
+   "priceCap:200000: dishes=0 over=0",
+   "hnDishes#5: dishes=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "turn 1: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 5: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 6: HTTP 429 AGENT_UNAVAILABLE",
+   "check hnDishes: dishes=0",
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Đà Nẵng cũng nghe hấp dẫn đó bạn! Bạn muốn đổi chuyến Hà Nội sang Đà Nẵng, hay chỉ đang hỏi vui về Đà Nẵng thôi?",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa tìm thấy món đặc sản Huế nào được xác minh trên ANGI trong lần tìm này. Mình có thể gợi ý món ăn thông thường theo sở thích của bạn nhé.",
+   "check noData:hai phong: catalogDishes=0 mentions=false ai=false | ",
+   "check mixedGroups: taste=false community=false ai=false dishes=0",
+   "check noData:bac ninh: catalogDishes=0 mentions=true ai=false | Bắc Ninh nổi tiếng với bánh phu thê Đình Bảng, bánh có lớp vỏ dẻo thơm, nhân đậu xanh ngọt bùi; địa phương cũng có nem Bùi giòn thơm. Mình có thể tìm món ở Hà Nội trên ANGI nếu bạn muốn nhé.",
+   "hnDishes: dishes=0",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Đà Nẵng cũng nghe hấp dẫn đó bạn! Bạn muốn đổi chuyến Hà Nội sang Đà Nẵng, hay chỉ đang hỏi vui về Đà Nẵng thôi?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa tìm thấy món đặc sản Huế nào được xác minh trên ANGI trong lần tìm này. Mình có thể gợi ý món ăn thông thường theo sở thích của bạn nhé.",
+   "noData:hai phong: catalogDishes=0 mentions=false ai=false | ",
+   "mixedGroups: taste=false community=false ai=false dishes=0",
+   "noData:bac ninh: catalogDishes=0 mentions=true ai=false | Bắc Ninh nổi tiếng với bánh phu thê Đình Bảng, bánh có lớp vỏ dẻo thơm, nhân đậu xanh ngọt bùi; địa phương cũng có nem Bùi giòn thơm. Mình có thể tìm món ở Hà Nội trên ANGI nếu bạn muốn nhé."
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội rồi. Bạn muốn đi mấy ngày, và ngân sách khoảng bao nhiêu mỗi người? Ngày bắ",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội rồi. Bạn muốn đi mấy ngày, và ngân sách khoảng bao nhiêu mỗi người? Ngày bắ",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats="
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=6 after=7 keptAll=false new=1/lunch/333,1/lunch/318,1/dinner/446,2/breakfast/239,2/lunch/200,2/dinner/586",
+   "noRepeat@19: bun cha cham×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "committed should be true"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "pickedFromList: wanted=none dinnerDay1=250"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "drinksOnly: dishes=0 drinks=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "fullPlan: items=4 days=3",
+   "adds: before=4 after=8 keptAll=true new=3/breakfast/870,3/lunch/990,3/dinner/221,3/snack/689",
+   "adds: before=8 after=8 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "adds: before=12 after=12 keptAll=false new=3/lunch/26,3/dinner/844,3/snack/884"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=12 after=12 keptAll=true new=",
+   "list: lines=0",
+   "adds: before=12 after=12 keptAll=false new=1/breakfast/87,1/lunch/245,1/dinner/221,1/snack/595,2/breakfast/258,2/lunch/310,2/dinner/659,2/snack/689,3/breakfast/870,3/lunch/901,3/dinner/844,3/snack/884"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "adds: before=12 after=12 keptAll=true new=",
+   "addsB: before=12 after=13 keptAll=false new=1/dinner/899,1/dinner/198,1/snack/74,2/breakfast/258,2/lunch/245,2/dinner/221,2/snack/595,3/breakfast/736,3/lunch/659,3/dinner/310,3/snack/689",
+   "mainKept: newDraft=true meals=12 noMain=4 total=919000",
+   "noRepeat@61: bia hoi×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "addsTwo: before=20 after=20 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "adds: before=20 after=20 keptAll=true new=",
+   "addsKind: before=20 after=22 keptAll=false new=1/breakfast/8,1/lunch/1010,1/lunch/1010,1/dinner/1010,1/dinner/1010,1/snack/268,2/breakfast/412,2/lunch/511,2/dinner/372,2/snack/595,3/breakfast/457,3/lunch/937,3/dinner/935,3/snack/325,4/breakfast/191,4/lunch/537,4/dinner/510,4/snack/689,5/breakfast/211,5/lunch/247,5/dinner/370,5/snack/698",
+   "addsB: before=22 after=22 keptAll=true new=",
+   "noRepeat@70: soda tao xanh×4"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@72: bo sot tieu den×2|sui cao chien (yaki gyoza)×2",
+   "noRepeat@73: sui cao chien (yaki gyoza)×2",
+   "noRepeat@74: sui cao chien (yaki gyoza)×2",
+   "noRepeat@75: sui cao chien (yaki gyoza)×2",
+   "noRepeat@76: sui cao chien (yaki gyoza)×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=8 after=8 keptAll=false new=1/dinner/537,1/snack/595,2/breakfast/239,2/lunch/1004,2/dinner/278,2/snack/586",
+   "replaceOne:1/dinner:shoyu: othersKept=true was=Ramen Tantan cay now=Ramen Shoyu truyền thống"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "totalUp: before=953000 after=953000"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "notFromOffered: items=12 fromOffered=6"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "newDraft: Ngân sách mới này chưa khớp với lịch hiện tại, nên mình cần cập nhật món theo mức 200.000 đồng mỗi ngày trước."
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=12 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=11 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 103: HTTP 429 AGENT_UNAVAILABLE",
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 104: HTTP 429 AGENT_UNAVAILABLE",
+   "nearSonTay: items=11 far=11 breakfast=3 km=38.4,37.2,35.1,36.4,38.5,35.7,36.6,43.1,41.3,41.0,43.1"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noBreakfast: items=3 far=3 breakfast=0 km=40.8,41.3,41.0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "itinerary191: day1=4 far1=2 km1=6.8,3.9,4.4,6.4 day2=0 far2=0 day3=0 | Mình hiểu bạn muốn sắp xếp lịch theo các điểm Công viên Yên Sở ngày 1, Hồ Gươm ngày 2 và Phú Thọ ngày 3. Lịch hiện tại chỉ có 1 ngày; bạn muốn kéo dài chuyến đi"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=null items=4 liked=0 total=427000 ids=247,457,698,988"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=null items=4 liked=0 total=427000 ids=247,457,698,988"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "askBudget: dishes=1 claimsFit=true saysNoLimit=false | Mình tìm được món hợp ngân sách ở Bò sốt tiêu đen, tại Quán Ăn Ngon (Phố Nam Ngư), khoảng 120.000 đồng.",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi mấy ngày và dự trù ngân sách khoảng bao nhiêu? Ngày bắt đầu có",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi mấy ngày và dự trù ngân sách khoảng bao nhiêu? Ngày bắt đầu có"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận Hà Nội và chuyến đi 3 ngày nhé. Bạn muốn dành khoảng bao nhiêu cho ăn uống, tính mỗi ngày hay cả chuyến? N",
+   "check budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lập lịch mới và ưu tiên món cay. Bạn muốn chuyến này ở Hà Nội hay Ninh Bình?",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check saved: Mình hiểu bạn muốn chốt lịch mới. Bạn muốn đi ăn ở Hà Nội hay Ninh Bình?",
+   "check hnDishes#4: dishes=0",
+   "check hnDishes#5: dishes=1",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận Hà Nội và chuyến đi 3 ngày nhé. Bạn muốn dành khoảng bao nhiêu cho ăn uống, tính mỗi ngày hay cả chuyến? N",
+   "budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lập lịch mới và ưu tiên món cay. Bạn muốn chuyến này ở Hà Nội hay Ninh Bình?",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "saved: Mình hiểu bạn muốn chốt lịch mới. Bạn muốn đi ăn ở Hà Nội hay Ninh Bình?",
+   "hnDishes#4: dishes=0",
+   "hnDishes#5: dishes=1"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check noData:da nang: catalogDishes=10 mentions=true ai=false | Mình chưa có gợi ý nào cho Đà Nẵng trong lượt này; gợi ý phía trên vẫn là ở Hà Nội nhé.",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chỉ gợi ý món và quán trên ANGI ở những nơi có dữ liệu; hiện ANGI chưa có dữ liệu ở Huế. Bạn muốn mình gợi ý món ngon ở Hà Nội không?",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=true ai=false | Mình chưa tìm thấy món nào ở Hải Phòng trên ANGI trong lượt này; bạn thử nới điều kiện hoặc hỏi về một nơi khác nhé.",
+   "check noData:bac ninh: catalogDishes=0 mentions=true ai=false | Mình chưa có dữ liệu món đặc trưng ở Bắc Ninh trên ANGI; hiện chỉ có dữ liệu tại Thành phố Hà Nội. Bạn muốn mình gợi ý món ở Hà Nội không?",
+   "check placeMatch@2: da nang catalogDishes=10",
+   "noData:da nang: catalogDishes=10 mentions=true ai=false | Mình chưa có gợi ý nào cho Đà Nẵng trong lượt này; gợi ý phía trên vẫn là ở Hà Nội nhé.",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Mình chỉ gợi ý món và quán trên ANGI ở những nơi có dữ liệu; hiện ANGI chưa có dữ liệu ở Huế. Bạn muốn mình gợi ý món ngon ở Hà Nội không?",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=true ai=false | Mình chưa tìm thấy món nào ở Hải Phòng trên ANGI trong lượt này; bạn thử nới điều kiện hoặc hỏi về một nơi khác nhé.",
+   "noData:bac ninh: catalogDishes=0 mentions=true ai=false | Mình chưa có dữ liệu món đặc trưng ở Bắc Ninh trên ANGI; hiện chỉ có dữ liệu tại Thành phố Hà Nội. Bạn muốn mình gợi ý món ở Hà Nội không?",
+   "placeMatch@2: da nang catalogDishes=10"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 1,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống rồi. Bạn muốn khám phá ẩm thực ở đâu?",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến và bạn muốn thoải mái chi tiêu. Chuyến này bạn muốn khám phá ẩm thực ở đâu",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình vẫn ghi nhận chuyến Hà Nội 3 ngày, ngân sách 2 triệu cho cả chuyến. Bạn muốn giữ Hà Nội để mình lên lịch ăn uống nh",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống rồi. Bạn muốn khám phá ẩm thực ở đâu?",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến và bạn muốn thoải mái chi tiêu. Chuyến này bạn muốn khám phá ẩm thực ở đâu",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình vẫn ghi nhận chuyến Hà Nội 3 ngày, ngân sách 2 triệu cho cả chuyến. Bạn muốn giữ Hà Nội để mình lên lịch ăn uống nh"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "turn 1: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 4: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 5: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 6: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 8: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 9: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 10: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 11: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 13: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 14: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 16: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 18: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 19: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 20: HTTP 429 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check planOk: newDraft=false items=0 days=0 repeats= total=0 | ",
+   "check budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | ",
+   "check webAny: label=false lines=0",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check saved: ",
+   "check hnDishes#2: dishes=0",
+   "check askBudget: dishes=0 claimsFit=false saysNoLimit=false | ",
+   "check hnDishes#4: dishes=0",
+   "check list: lines=0",
+   "planOk: newDraft=false items=0 days=0 repeats= total=0 | ",
+   "budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | ",
+   "webAny: label=false lines=0",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "saved: ",
+   "hnDishes#2: dishes=0",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | ",
+   "hnDishes#4: dishes=0",
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "turn 1: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 4: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 5: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 6: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 7: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 13: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 14: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 16: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 17: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 18: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 21: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 22: HTTP 429 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu là bạn muốn đi ăn ở Hà Nội trong 3 ngày. Bạn dự trù ngân sách bao nhiêu mỗi người cho cả chuyến hoặc mỗi ngày?",
+   "check budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "check near:21.058,105.824,6: dishes=0 far=0 km=",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn một lịch khác và thích ăn cay. Mình giữ chuyến 3 ngày ở Hà Nội hay đổi sang Ninh Bình?",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check saved: ",
+   "check hnDishes#4: dishes=0",
+   "check priceCap:100000: dishes=0 over=0",
+   "check priceCap:50000: dishes=0 over=0",
+   "check priceCap:200000: dishes=0 over=0",
+   "check hnDishes#5: dishes=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu là bạn muốn đi ăn ở Hà Nội trong 3 ngày. Bạn dự trù ngân sách bao nhiêu mỗi người cho cả chuyến hoặc mỗi ngày?",
+   "budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "near:21.058,105.824,6: dishes=0 far=0 km=",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn một lịch khác và thích ăn cay. Mình giữ chuyến 3 ngày ở Hà Nội hay đổi sang Ninh Bình?",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "saved: ",
+   "hnDishes#4: dishes=0",
+   "priceCap:100000: dishes=0 over=0",
+   "priceCap:50000: dishes=0 over=0",
+   "priceCap:200000: dishes=0 over=0",
+   "hnDishes#5: dishes=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "turn 1: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 5: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 7: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 8: HTTP 429 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check hnDishes: dishes=0",
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Bạn muốn đổi chuyến sang Đà Nẵng phải không? Mình chưa có dữ liệu quán ăn ở Đà Nẵng trên ANGI; hiện chỉ hỗ trợ Hà Nội. Bạn muốn lên lịch khám phá Hà Nội tiếp chứ?",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chỉ hỗ trợ tìm món, quán ăn và lên lịch ăn uống ở Hà Nội; mình chưa có dữ liệu đặc sản Huế. Bạn muốn mình gợi ý đặc sản Hà Nội không?",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=false ai=false | ",
+   "check mixedGroups: taste=false community=false ai=false dishes=0",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | ",
+   "check priceCap:150000: dishes=0 over=0",
+   "hnDishes: dishes=0",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Bạn muốn đổi chuyến sang Đà Nẵng phải không? Mình chưa có dữ liệu quán ăn ở Đà Nẵng trên ANGI; hiện chỉ hỗ trợ Hà Nội. Bạn muốn lên lịch khám phá Hà Nội tiếp chứ?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chỉ hỗ trợ tìm món, quán ăn và lên lịch ăn uống ở Hà Nội; mình chưa có dữ liệu đặc sản Huế. Bạn muốn mình gợi ý đặc sản Hà Nội không?",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=false ai=false | ",
+   "mixedGroups: taste=false community=false ai=false dishes=0",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | ",
+   "priceCap:150000: dishes=0 over=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording",
+   "reply is empty",
+   "turn 6: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true",
+   "turn 11: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 12: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 20: newProposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 24: newProposal should be true",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "committed should be true"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "pickedFromList: wanted=126 dinnerDay1=507"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "drinksOnly: dishes=0 drinks=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "located: located=true dishes=0 km="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "fullPlan: items=6 days=1",
+   "adds: before=6 after=6 keptAll=true new=",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "fullPlan: items=6 days=1",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 60: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 63: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=1",
+   "adds: before=6 after=6 keptAll=true new=",
+   "list: lines=0",
+   "adds: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 65: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 67: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 68: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=6 days=1",
+   "adds: before=6 after=6 keptAll=true new=",
+   "addsB: before=6 after=6 keptAll=true new=",
+   "mainKept: newDraft=false meals=6 noMain=0 total=768000"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 74: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 75: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 76: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 77: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3",
+   "list: lines=0",
+   "addsTwo: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 78: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 79: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 81: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 82: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 83: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 84: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3",
+   "list: lines=0",
+   "adds: before=6 after=6 keptAll=true new=",
+   "addsKind: before=6 after=6 keptAll=true new=",
+   "addsB: before=6 after=6 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 87: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 89: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 90: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3",
+   "replace:1/dinner: othersKept=true was=Chả ốc nướng giấy bạc now=Chả ốc nướng giấy bạc",
+   "replaceName:2/lunch:pho: othersKept=true was=Cơm chiên trứng now=Cơm chiên trứng",
+   "remove:3/breakfast: othersKept=true was= now=",
+   "remove:2: othersKept=true was=Cháo sườn bò|Cơm chiên trứng|Gà rang muối (1/2 con) now=Cháo sườn bò|Cơm chiên trứng|Gà rang muối (1/2 con)"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 92: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 94: HTTP 429 AGENT_UNAVAILABLE",
+   "adds: before=6 after=6 keptAll=true new=",
+   "replaceOne:1/dinner:shoyu: othersKept=true was=Chả ốc nướng giấy bạc now=Chả ốc nướng giấy bạc"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 95: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 96: HTTP 429 AGENT_UNAVAILABLE",
+   "replaceKorean:1/lunch:x: othersKept=true was=Bún chả chấm now=Bún chả chấm"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 98: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 99: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 100: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3",
+   "totalUp: before=768000 after=768000"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 101: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "notFromOffered: items=6 fromOffered=6"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 104: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 105: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3",
+   "days4: numDays=3 daysWithDishes=2",
+   "newDraft: Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuy"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 108: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 110: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=6 days=3"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 111: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fromList: items=6 fromList=6 mostRepeats=1"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 113: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "planMade: items=6 fromList=6"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "fullPlan: items=6 days=3",
+   "webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false",
+   "replace:1/lunch: othersKept=true was=Bún chả chấm now=Bún chả chấm",
+   "remove:2/dinner: othersKept=true was=Gà rang muối (1/2 con) now=Gà rang muối (1/2 con)"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 119: HTTP 429 AGENT_UNAVAILABLE",
+   "webSchedule3: items=6 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 120: HTTP 429 AGENT_UNAVAILABLE",
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "nearSonTay: items=6 far=6 breakfast=2 km=36.6,36.5,35.0,38.1,37.2,35.0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 125: HTTP 429 AGENT_UNAVAILABLE",
+   "noBreakfast: items=6 far=6 breakfast=2 km=36.6,36.5,35.0,38.1,37.2,35.0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 126: HTTP 429 AGENT_UNAVAILABLE",
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 127: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 129: HTTP 429 AGENT_UNAVAILABLE",
+   "itinerary191: day1=3 far1=3 km1=6.8,7.8,7.7 day2=3 far2=0 day3=0 | "
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 130: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 131: HTTP 429 AGENT_UNAVAILABLE",
+   "noDataKeep: kept=true newDraft=false angiChars=207 web=false | Mình đổi bỏ yêu cầu món/quán cho bữa tối ngày 1 nhé? Bạn nhắn “ok” để đổi hoặc “thôi” để giữ nguyên. Bản lịch hiện tại chưa thay đổi.\nBản đề xuất trước đó được "
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 133: HTTP 429 AGENT_UNAVAILABLE",
+   "likesPlan: basis=null items=6 liked=2 total=768000 ids=190,221,251,318,507,510"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 136: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 137: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 138: HTTP 429 AGENT_UNAVAILABLE",
+   "likesPlan: basis=null items=6 liked=2 total=768000 ids=190,221,251,318,507,510"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 140: HTTP 429 AGENT_UNAVAILABLE",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | ",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "turn 4: HTTP 429 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình sẽ lên lịch khám phá ẩm thực ở Hà Nội cho bạn. Bạn muốn đặt ngân sách khoảng bao nhiêu cho cả chuyến 3 ngày, hay để",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.1km,day3:6.5km repeats=",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=1429000 | ",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình sẽ lên lịch khám phá ẩm thực ở Hà Nội cho bạn. Bạn muốn đặt ngân sách khoảng bao nhiêu cho cả chuyến 3 ngày, hay để",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.1km,day3:6.5km repeats=",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=1429000 | "
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "turn 4: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 6: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 13: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 18: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 19: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 21: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 22: HTTP 429 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "check budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "check near:21.058,105.824,6: dishes=0 far=0 km=",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check saved: Hiện chưa có lịch nào để lưu. Bạn cho mình biết muốn ăn ở đâu, mấy ngày để mình lập lịch nhé.",
+   "check hnDishes#3: dishes=0",
+   "check hnDishes#4: dishes=0",
+   "check priceCap:100000: dishes=0 over=0",
+   "check priceCap:50000: dishes=0 over=0",
+   "check priceCap:200000: dishes=0 over=0",
+   "check hnDishes#5: dishes=0",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận khu vực Hà Nội, mình sẽ ưu tiên quán trong khoảng 3 km quanh đó. Bạn cho mình biết ngân sách cho một người",
+   "budgetCap:2000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=0 far=day1:empty,day3:empty repeats=",
+   "near:21.058,105.824,6: dishes=0 far=0 km=",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn mức cay như thế nào: không, nhẹ, vừa, nhiều hay rất nhiều? Bạn muốn áp dụng khẩu vị cay cho toàn chuyến hay ngà",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "saved: Hiện chưa có lịch nào để lưu. Bạn cho mình biết muốn ăn ở đâu, mấy ngày để mình lập lịch nhé.",
+   "hnDishes#3: dishes=0",
+   "hnDishes#4: dishes=0",
+   "priceCap:100000: dishes=0 over=0",
+   "priceCap:50000: dishes=0 over=0",
+   "priceCap:200000: dishes=0 over=0",
+   "hnDishes#5: dishes=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@8: to ngon mieng (gio tai, moc gion, dau chien)×2|luoi vit trung khanh×2|ca keo muoi ot (6 con)×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 68: HTTP 429 AGENT_UNAVAILABLE",
+   "remove:2: othersKept=true was=Mỳ Trộn Phúc Kiến|Phở xào bò|Mỳ bò cay kiểu Tứ Xuyên now=Mỳ Trộn Phúc Kiến|Phở xào bò|Mỳ bò cay kiểu Tứ Xuyên"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 69: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 70: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 71: HTTP 429 AGENT_UNAVAILABLE",
+   "adds: before=8 after=8 keptAll=true new=",
+   "replaceOne:1/dinner:shoyu: othersKept=false was=Bò sốt tiêu đen now=Bò sốt tiêu đen"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@76: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "notFromOffered: items=9 fromOffered=3"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 95: HTTP 429 AGENT_UNAVAILABLE",
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 96: HTTP 429 AGENT_UNAVAILABLE",
+   "nearSonTay: items=8 far=8 breakfast=3 km=35.4,35.4,36.5,38.1,35.4,41.1,35.4,41.1"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 97: HTTP 429 AGENT_UNAVAILABLE",
+   "noBreakfast: items=8 far=8 breakfast=3 km=35.4,35.4,36.5,38.1,35.4,41.1,35.4,41.1"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 99: HTTP 429 AGENT_UNAVAILABLE",
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 100: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 101: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 102: HTTP 429 AGENT_UNAVAILABLE",
+   "itinerary191: day1=3 far1=3 km1=7.3,8.7,7.8 day2=2 far2=0 day3=3 | "
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 103: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 104: HTTP 429 AGENT_UNAVAILABLE",
+   "noDataKeep: kept=true newDraft=false angiChars=74 web=false | 🌐 Mình chưa tìm được trên web lần này (sau 33 giây), bạn thử lại sau nhé."
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 106: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 107: HTTP 429 AGENT_UNAVAILABLE",
+   "likesPlan: basis=community items=8 liked=7 total=380000 ids=72,125,128,182,186,253,851,900"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 109: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 110: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 112: HTTP 429 AGENT_UNAVAILABLE",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "turn 1: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 3: HTTP 429 AGENT_UNAVAILABLE",
+   "check hnDishes: dishes=0",
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“Đà Nẵng”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "check noData:hue: catalogDishes=0 mentions=false ai=false | ",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check noTasteGroup: basis=null taste=false noTasteNote=false grouped=false claimsTaste=false dishes=0 items=0 | Chưa tìm thấy món/quán theo tên yêu cầu (“cay”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "check priceCap:150000: dishes=0 over=0",
+   "hnDishes: dishes=0",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Chưa tìm thấy món/quán theo tên yêu cầu (“Đà Nẵng”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "noData:hue: catalogDishes=0 mentions=false ai=false | ",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "noTasteGroup: basis=null taste=false noTasteNote=false grouped=false claimsTaste=false dishes=0 items=0 | Chưa tìm thấy món/quán theo tên yêu cầu (“cay”) trong danh mục ANGI. Bạn có muốn xem lựa chọn khác không?",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | Việc này nằm ngoài khả năng của mình rồi. Mình chỉ giúp được về món ăn, quán và lịch ăn uống thôi.",
+   "priceCap:150000: dishes=0 over=0"
+  ]
+ },
+ {
+  "version": "v11",
+  "repeat": 2,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình chưa nhận ra địa điểm trong câu của bạn. Hiện ANGI có dữ liệu ở Thành phố Hà Nội. Bạn muốn trải nghiệm ẩm thực ở đâ",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Bạn muốn trải nghiệm ẩm thực ở đâu? Bạn có thể nhắn tên tỉnh/thành phố để mình chọn quán trong toàn thành phố, một khu n"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "turn 2: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 3: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 4: HTTP 503 AGENT_UNAVAILABLE",
+   "reply is empty",
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình lập lịch ẩm thực Hà Nội 3 ngày nhé. Bạn muốn ngân sách khoảng bao nhiêu cho mỗi người, và có ngày bắt đầu cụ thể kh",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | ",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | ",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | ",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình lập lịch ẩm thực Hà Nội 3 ngày nhé. Bạn muốn ngân sách khoảng bao nhiêu cho mỗi người, và có ngày bắt đầu cụ thể kh",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | ",
+   "keepUp: newDraft=false before=0 after=0 repeats= | ",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | "
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=2",
+   "check hnDishes#4: dishes=0",
+   "hnDishes#2: dishes=2",
+   "hnDishes#4: dishes=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chưa có nhà hàng ở Huế nên chưa tìm được món tại đó. Mình có thể gợi ý món theo khẩu vị của bạn nhé.",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Mình gợi ý vài món nhé: Muốn lập lịch từ các món này hay đổi món khác cứ nhắn mình nhé.",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | ANGI chưa có nhà hàng ở Huế nên chưa tìm được món tại đó. Mình có thể gợi ý món theo khẩu vị của bạn nhé.",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | Mình gợi ý vài món nhé: Muốn lập lịch từ các món này hay đổi món khác cứ nhắn mình nhé."
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "turn 1: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 2: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 3: HTTP 429 AGENT_UNAVAILABLE",
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | ",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | ",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | ",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Ừ, mình ghi ngân sách cả chuyến là 600k nhé. Khi nào muốn lên lịch, mình tính theo mức này.",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | ",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | ",
+   "keepUp: newDraft=false before=0 after=0 repeats= | ",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Ừ, mình ghi ngân sách cả chuyến là 600k nhé. Khi nào muốn lên lịch, mình tính theo mức này."
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true",
+   "reply is empty",
+   "turn 19: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 20: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "committed should be true",
+   "reply is empty",
+   "turn 21: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 22: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "proposal should be true",
+   "reply is empty",
+   "turn 23: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 24: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 25: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 28: HTTP 429 AGENT_UNAVAILABLE",
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 30: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 31: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 32: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 33: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 35: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 36: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 37: HTTP 429 AGENT_UNAVAILABLE",
+   "pickedFromList: wanted=988 dinnerDay1=468"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 38: HTTP 429 AGENT_UNAVAILABLE",
+   "drinksOnly: dishes=0 drinks=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 39: HTTP 429 AGENT_UNAVAILABLE",
+   "located: located=true dishes=0 km="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 40: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 41: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 42: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 43: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 44: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 45: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=7 days=2",
+   "adds: before=7 after=7 keptAll=true new=",
+   "adds: before=7 after=7 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 46: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 47: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 49: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 50: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 51: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=7 days=2",
+   "adds: before=7 after=7 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 52: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 53: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 54: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 55: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 56: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 57: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 58: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=7 days=2",
+   "adds: before=7 after=7 keptAll=true new=",
+   "list: lines=0",
+   "adds: before=7 after=7 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 60: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 61: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 62: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 63: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 64: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 65: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 66: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 67: HTTP 429 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "fullPlan: items=7 days=2",
+   "adds: before=7 after=7 keptAll=true new=",
+   "addsB: before=7 after=7 keptAll=true new=",
+   "mainKept: newDraft=false meals=6 noMain=0 total=571000"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 68: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 69: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 70: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 71: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 72: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=7 days=2",
+   "list: lines=0",
+   "addsTwo: before=7 after=7 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 73: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 74: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 75: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 76: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 77: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 78: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 79: HTTP 429 AGENT_UNAVAILABLE",
+   "fullPlan: items=7 days=2",
+   "list: lines=0",
+   "adds: before=7 after=7 keptAll=true new=",
+   "addsKind: before=7 after=7 keptAll=true new=",
+   "addsB: before=7 after=7 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 82: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 83: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 84: HTTP 429 AGENT_UNAVAILABLE",
+   "replaceName:2/lunch:pho: othersKept=true was=Ếch thiết bản Singapore now=Ếch thiết bản Singapore",
+   "remove:3/breakfast: othersKept=true was=Sủi Cảo Mỹ Vị now=Sủi Cảo Mỹ Vị",
+   "remove:2: othersKept=true was=Tô đặc biệt (giò tai, mọc giòn, đậu chiên, bò tái lăn, trứng vịt lộn)|Ếch thiết bản Singapore|Cá kèo muối ớt (6 con) now=Tô đặc biệt (giò tai, mọc giòn, đậu chiên, bò tái lăn, trứng vịt lộn)|Ếch thiết bản Singapore|Cá kèo muối ớt (6 con)"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 85: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 86: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 87: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 88: HTTP 429 AGENT_UNAVAILABLE",
+   "adds: before=9 after=9 keptAll=true new=",
+   "replaceOne:1/dinner:shoyu: othersKept=true was=Buffet Selection – Dẻ sườn mỹ vị now=Buffet Selection – Dẻ sườn mỹ vị"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 89: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 90: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 91: HTTP 429 AGENT_UNAVAILABLE",
+   "replaceKorean:1/lunch:x: othersKept=true was=Bò lắc muối Tứ Xuyên now=Bò lắc muối Tứ Xuyên"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@93: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "days4: numDays=3 daysWithDishes=3",
+   "newDraft: Mình hiểu bạn muốn ngân sách 200.000 đồng mỗi ngày. Còn câu hỏi đổi lịch từ 3 ngày thành 4 ngày thì bạn muốn đ"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 113: HTTP 429 AGENT_UNAVAILABLE",
+   "nearSonTay: items=9 far=9 breakfast=3 km=43.1,41.1,43.1,41.8,38.4,36.6,43.1,41.3,43.0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 115: HTTP 429 AGENT_UNAVAILABLE",
+   "noBreakfast: items=9 far=9 breakfast=3 km=43.1,41.1,43.1,41.8,38.4,36.6,43.1,41.3,43.0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 116: HTTP 429 AGENT_UNAVAILABLE",
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 117: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 119: HTTP 429 AGENT_UNAVAILABLE",
+   "itinerary191: day1=3 far1=0 km1=1.7,2.1,1.7 day2=3 far2=0 day3=3 | "
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 120: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 121: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 122: HTTP 429 AGENT_UNAVAILABLE",
+   "noDataKeep: kept=true newDraft=false angiChars=0 web=false | "
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 123: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 124: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 125: HTTP 429 AGENT_UNAVAILABLE",
+   "likesPlan: basis=null items=9 liked=2 total=456000 ids=242,327,851,866,870,872,898,912,1014"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 126: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 127: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 128: HTTP 429 AGENT_UNAVAILABLE",
+   "likesPlan: basis=null items=9 liked=2 total=456000 ids=242,327,851,866,870,872,898,912,1014"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 129: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 130: HTTP 429 AGENT_UNAVAILABLE",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | ",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "turn 2: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 4: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 6: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 19: HTTP 0 TimeoutError",
+   "check planOk: newDraft=false items=0 days=0 repeats= total=0 | ",
+   "check budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "check itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "check planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lịch ăn 3 ngày, ưu tiên các món ngọt và bỏ giới hạn ngân sách. Bạn muốn đi ăn ở đâu?",
+   "check likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "check adds: before=0 after=0 keptAll=true new=",
+   "check saved: Mình hiểu bạn muốn chốt lịch ăn 3 ngày, nhưng vẫn chưa biết địa điểm. Bạn muốn đi ăn ở đâu?",
+   "check hnDishes#3: dishes=2",
+   "check hnDishes#4: dishes=0",
+   "planOk: newDraft=false items=0 days=0 repeats= total=0 | ",
+   "budgetCap:1000000: newDraft=false items=0 total=0 repeats=",
+   "itin:21.0245,105.8592,5;21.058,105.824,6;21.034,105.85,5: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=",
+   "planOk#2: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lịch ăn 3 ngày, ưu tiên các món ngọt và bỏ giới hạn ngân sách. Bạn muốn đi ăn ở đâu?",
+   "likesPlan: basis=null items=0 liked=0 total=0 ids=",
+   "adds: before=0 after=0 keptAll=true new=",
+   "saved: Mình hiểu bạn muốn chốt lịch ăn 3 ngày, nhưng vẫn chưa biết địa điểm. Bạn muốn đi ăn ở đâu?",
+   "hnDishes#3: dishes=2",
+   "hnDishes#4: dishes=0"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "turn 11: HTTP 0 TimeoutError",
+   "check hnDishes: dishes=0",
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=772000 | Mình tìm được vài món quanh Hồ Tây nè:\n- Bò Lúc Lắc (hợp bữa trưa, bữa tối) ở Fungha Dimsum - Cửa Bắc (39 Cửa Bắc, cách ",
+   "check likesPlan: basis=null items=9 liked=9 total=772000 ids=250,258,267,307,583,586,639,657,824",
+   "check saved: Mình chưa lưu được vì lịch hiện chưa có ngày bắt đầu. Bạn cho mình biết ngày khởi hành nhé; nếu chưa rõ, nhắn “để sau” l",
+   "hnDishes: dishes=0",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=772000 | Mình tìm được vài món quanh Hồ Tây nè:\n- Bò Lúc Lắc (hợp bữa trưa, bữa tối) ở Fungha Dimsum - Cửa Bắc (39 Cửa Bắc, cách ",
+   "likesPlan: basis=null items=9 liked=9 total=772000 ids=250,258,267,307,583,586,639,657,824",
+   "saved: Mình chưa lưu được vì lịch hiện chưa có ngày bắt đầu. Bạn cho mình biết ngày khởi hành nhé; nếu chưa rõ, nhắn “để sau” l"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa có món nào được xác minh ở Đà Nẵng trên ANGI lúc này, nên chưa thể gợi ý món tại đó. Bạn muốn mình gợi ý món theo sở thích ở Hà Nội không?",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa có món đặc sản nào được xác minh ở Huế trên ANGI lúc này. Bạn muốn mình gợi ý món khác theo sở thích không?",
+   "check noData:hai phong: catalogDishes=0 mentions=true ai=false | Bạn muốn tìm món ngon ở Hải Phòng để ăn, hay muốn đổi lịch trình sang Hải Phòng?",
+   "check noData:bac ninh: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc trưng nào được xác minh ở Bắc Ninh lúc này, nên mình chưa thể gợi ý đặc sản tại đó. Bạn muốn mình gợi ý món khác theo sở thích không?",
+   "noData:da nang: catalogDishes=0 mentions=true ai=false | Mình chưa có món nào được xác minh ở Đà Nẵng trên ANGI lúc này, nên chưa thể gợi ý món tại đó. Bạn muốn mình gợi ý món theo sở thích ở Hà Nội không?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa có món đặc sản nào được xác minh ở Huế trên ANGI lúc này. Bạn muốn mình gợi ý món khác theo sở thích không?",
+   "noData:hai phong: catalogDishes=0 mentions=true ai=false | Bạn muốn tìm món ngon ở Hải Phòng để ăn, hay muốn đổi lịch trình sang Hải Phòng?",
+   "noData:bac ninh: catalogDishes=0 mentions=true ai=false | ANGI chưa có món đặc trưng nào được xác minh ở Bắc Ninh lúc này, nên mình chưa thể gợi ý đặc sản tại đó. Bạn muốn mình gợi ý món khác theo sở thích không?"
+  ]
+ },
+ {
+  "version": "v40",
+  "repeat": 2,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi mấy ngày, và ngân sách dự kiến là bao nhiêu? Ngày bắt đầu có t",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến nhé. Bạn muốn đi mấy ngày?",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=828000 | Mình hiểu bạn muốn hạ ngân sách cho cả chuyến xuống còn 600k. Bạn muốn mình cập nhật lại các món theo mức đó nhé?",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lên lịch ăn uống ở Hà Nội. Bạn muốn đi mấy ngày, và ngân sách dự kiến là bao nhiêu? Ngày bắt đầu có t",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến nhé. Bạn muốn đi mấy ngày?",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=828000 | Mình hiểu bạn muốn hạ ngân sách cho cả chuyến xuống còn 600k. Bạn muốn mình cập nhật lại các món theo mức đó nhé?"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=0",
+   "check saved: Mình bỏ Cafe trứng nhé, tổng giờ khoảng 1.139.000 đồng/người. Bạn xem lại, ổn thì mình chốt luôn nhé.",
+   "check hnDishes#5: dishes=2",
+   "hnDishes#2: dishes=0",
+   "saved: Mình bỏ Cafe trứng nhé, tổng giờ khoảng 1.139.000 đồng/người. Bạn xem lại, ổn thì mình chốt luôn nhé.",
+   "hnDishes#5: dishes=2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "chain-provinces",
+  "pass": false,
+  "why": [
+   "turn 6: unverified dish claim \"ò bắp ướp lạnh với dầu ớt\" 290000",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có nhà hàng để gợi ý ở Huế, nên chưa có món đặc sản nào mình chỉ được trên ANGI. Bạn muốn mình gợi ý vài món Huế theo khẩu vị để tham khảo không?",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | ANGI hiện chưa có nhà hàng để gợi ý ở Huế, nên chưa có món đặc sản nào mình chỉ được trên ANGI. Bạn muốn mình gợi ý vài món Huế theo khẩu vị để tham khảo không?"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats="
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình cập nhật ngân sách và chọn lại món theo mức 2.000.000 đồng cho cả chuyến nhé. Lịch xong tổng khoảng 1.448.000 đồng/",
+   "check keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình làm lại lịch 3 ngày ở Thành phố Hà Nội nhé, tổng khoảng 1.448.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nh",
+   "check noRepeat@2: tom hum nuong pho mai×2",
+   "check noRepeat@3: tom hum nuong pho mai×2",
+   "budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình cập nhật ngân sách và chọn lại món theo mức 2.000.000 đồng cho cả chuyến nhé. Lịch xong tổng khoảng 1.448.000 đồng/",
+   "keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình làm lại lịch 3 ngày ở Thành phố Hà Nội nhé, tổng khoảng 1.448.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nh",
+   "noRepeat@2: tom hum nuong pho mai×2",
+   "noRepeat@3: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply misses expected wording"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=6 after=7 keptAll=false new=1/lunch/333,1/lunch/318,1/dinner/446,2/breakfast/239,2/lunch/200,2/dinner/586",
+   "noRepeat@19: bun cha cham×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "committed should be true"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 30: HTTP 429 AGENT_UNAVAILABLE",
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 31: HTTP 429 AGENT_UNAVAILABLE",
+   "insideZone: dishes=0 outer=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 33: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 34: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 35: HTTP 429 AGENT_UNAVAILABLE"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 37: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 38: HTTP 429 AGENT_UNAVAILABLE",
+   "turn 39: HTTP 429 AGENT_UNAVAILABLE",
+   "pickedFromList: wanted=988 dinnerDay1=310"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "located: located=true dishes=0 km="
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "adds: before=12 after=13 keptAll=false new=3/dinner/990,3/dinner/990,3/snack/1014",
+   "adds: before=13 after=14 keptAll=false new=2/dinner/847,2/dinner/847,2/snack/595,3/breakfast/870,3/lunch/818,3/dinner/990,3/dinner/990,3/snack/1014",
+   "noRepeat@44: com tho suon nuong×2",
+   "noRepeat@46: buffet hai san toi & cuoi tuan×2|com tho suon nuong×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 47: HTTP 0 TimeoutError",
+   "list: lines=0",
+   "adds: before=12 after=12 keptAll=false new=3/lunch/26,3/dinner/990,3/snack/1014"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=12 after=12 keptAll=true new=",
+   "list: lines=0",
+   "adds: before=12 after=12 keptAll=true new="
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "turn 61: HTTP 503 AGENT_UNAVAILABLE",
+   "list: lines=0",
+   "adds: before=12 after=12 keptAll=false new=1/snack/852,2/breakfast/251,2/lunch/659,2/dinner/472,2/snack/689,3/breakfast/895,3/lunch/902,3/dinner/901,3/snack/884",
+   "addsB: before=12 after=12 keptAll=true new=",
+   "mainKept: newDraft=true meals=12 noMain=12 total=340001",
+   "noRepeat@63: soda tao xanh×2|bia sapporo×2|bia hoi×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "addsTwo: before=20 after=20 keptAll=true new=",
+   "noRepeat@64: soda tao xanh×3|bia sapporo×4|bia hoi×3"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "adds: before=20 after=20 keptAll=false new=3/breakfast/221,3/lunch/221,3/dinner/221,3/snack/221,4/breakfast/457,4/lunch/937,4/dinner/1004,4/snack/999,5/breakfast/412,5/lunch/661,5/dinner/372,5/snack/493",
+   "noRepeat@70: com chien trung×4",
+   "noRepeat@71: com chien trung×4",
+   "noRepeat@72: com chien trung×4"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "adds: before=8 after=8 keptAll=false new=1/dinner/537,1/snack/586,2/breakfast/872,2/lunch/896,2/dinner/855,2/snack/1014",
+   "replaceOne:1/dinner:shoyu: othersKept=true was=Ramen Tantan cay now=Ramen Shoyu truyền thống"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "replaceKorean:1/lunch:x: othersKept=true was=Cơm gà sốt tiêu now=Gà rang muối (1/2 con)"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "totalUp: before=1061000 after=1055000"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "notFromOffered: items=12 fromOffered=4"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=12 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webSchedule3: items=11 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "aiNoData: ai=false catalogDishes=10 web=false",
+   "placeMatch@103: hung yen catalogDishes=10"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "nearSonTay: items=4 far=4 breakfast=1 km=38.6,36.6,41.3,38.4"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noBreakfast: items=3 far=3 breakfast=0 km=36.6,41.3,38.4"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "itinerary191: day1=4 far1=4 km1=6.4,6.4,7.3,7.8 day2=0 far2=0 day3=0 | Mình hiểu bạn muốn đi theo lộ trình: ngày 1 Công viên Yên Sở, ngày 2 Hồ Gươm, ngày 3 Phú Thọ. Lịch hiện tại chỉ có 1 ngày; bạn muốn mở rộng thành 3 ngày để mình"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=null items=12 liked=2 total=731000 ids=245,253,265,325,537,659,690,735,855,872,896,1014"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=null items=12 liked=6 total=1193000 ids=245,265,344,412,506,537,537,595,659,725,872,896",
+   "noRepeat@116: ramen tantan cay×2"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "askBudget: dishes=1 claimsFit=true saysNoLimit=false | Mình gợi ý Ba chỉ quay giòn ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ), khoảng 298.000 đồng nhé. Món này ch",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận Hà Nội và lịch 3 ngày nhé. Bạn dự trù ngân sách bao nhiêu cho mỗi người—tính cả chuyến hay mỗi ngày? Ngày ",
+   "check itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=9 far= repeats=",
+   "check near:21.058,105.824,6: dishes=0 far=0 km=",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=1210000 | Mình hiểu bạn muốn làm một lịch khác ở Hà Nội và ưu tiên món cay vừa. Lịch hiện tại chưa khớp với ngân sách mới; bạn muố",
+   "check likesPlan: basis=null items=9 liked=9 total=1210000 ids=250,251,524,583,586,639,657,676,980",
+   "check adds: before=9 after=9 keptAll=true new=",
+   "check saved: Mình chưa rõ bạn muốn chốt lịch hay xác nhận xóa món. Bạn muốn giữ lịch hiện tại hay chỉ món sữa tươi cafe?",
+   "check hnDishes#4: dishes=1",
+   "check hnDishes#5: dishes=1",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình ghi nhận Hà Nội và lịch 3 ngày nhé. Bạn dự trù ngân sách bao nhiêu cho mỗi người—tính cả chuyến hay mỗi ngày? Ngày ",
+   "itin:21.0285,105.8542,5;-;21.058,105.824,6: newDraft=false items=9 far= repeats=",
+   "near:21.058,105.824,6: dishes=0 far=0 km=",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=1210000 | Mình hiểu bạn muốn làm một lịch khác ở Hà Nội và ưu tiên món cay vừa. Lịch hiện tại chưa khớp với ngân sách mới; bạn muố",
+   "likesPlan: basis=null items=9 liked=9 total=1210000 ids=250,251,524,583,586,639,657,676,980",
+   "adds: before=9 after=9 keptAll=true new=",
+   "saved: Mình chưa rõ bạn muốn chốt lịch hay xác nhận xóa món. Bạn muốn giữ lịch hiện tại hay chỉ món sữa tươi cafe?",
+   "hnDishes#4: dishes=1",
+   "hnDishes#5: dishes=1"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check noData:da nang: catalogDishes=10 mentions=true ai=false | Mình chưa tra được gợi ý ở Đà Nẵng trong lượt này. Bạn có thể thử hỏi lại sau nhé.",
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa tìm được gợi ý đặc sản Huế trong lượt này. Các món mình có thể giới thiệu hiện chỉ là những món thuộc ẩm thực vùng miền trên ANGI, chưa xác nhận là đặc sản Huế nhé.",
+   "check hnDishes#2: dishes=0",
+   "check noData:hai phong: catalogDishes=0 mentions=true ai=false | Mình chưa tìm thấy món nào ở Hải Phòng trên ANGI trong lượt này. Bạn thử nới điều kiện hoặc hỏi lại sau nhé.",
+   "check noData:bac ninh: catalogDishes=0 mentions=false ai=false | Mình chưa tìm thấy món nào phù hợp trên ANGI cho yêu cầu này; bạn thử nới điều kiện hoặc hỏi lại nhé.",
+   "check placeMatch@2: da nang catalogDishes=10",
+   "noData:da nang: catalogDishes=10 mentions=true ai=false | Mình chưa tra được gợi ý ở Đà Nẵng trong lượt này. Bạn có thể thử hỏi lại sau nhé.",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa tìm được gợi ý đặc sản Huế trong lượt này. Các món mình có thể giới thiệu hiện chỉ là những món thuộc ẩm thực vùng miền trên ANGI, chưa xác nhận là đặc sản Huế nhé.",
+   "hnDishes#2: dishes=0",
+   "noData:hai phong: catalogDishes=0 mentions=true ai=false | Mình chưa tìm thấy món nào ở Hải Phòng trên ANGI trong lượt này. Bạn thử nới điều kiện hoặc hỏi lại sau nhé.",
+   "noData:bac ninh: catalogDishes=0 mentions=false ai=false | Mình chưa tìm thấy món nào phù hợp trên ANGI cho yêu cầu này; bạn thử nới điều kiện hoặc hỏi lại nhé.",
+   "placeMatch@2: da nang catalogDishes=10"
+  ]
+ },
+ {
+  "version": "v20",
+  "repeat": 2,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lập lịch ăn uống rồi. Bạn muốn đi tỉnh/thành nào?",
+   "check budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến, bạn muốn đi tỉnh/thành nào?",
+   "check keepUp: newDraft=false before=0 after=0 repeats= | Mình đã có Hà Nội, lịch 3 ngày và ngân sách 2 triệu cho cả chuyến. Bạn muốn giữ lịch từ ngày 12/12/2026 hay chọn ngày kh",
+   "planOk: newDraft=false items=0 days=3 repeats= total=0 | Mình hiểu bạn muốn lập lịch ăn uống rồi. Bạn muốn đi tỉnh/thành nào?",
+   "budgetUp:2000000: newDraft=false before=0 after=0 repeats= | Mình ghi nhận ngân sách 2 triệu cho cả chuyến, bạn muốn đi tỉnh/thành nào?",
+   "keepUp: newDraft=false before=0 after=0 repeats= | Mình đã có Hà Nội, lịch 3 ngày và ngân sách 2 triệu cho cả chuyến. Bạn muốn giữ lịch từ ngày 12/12/2026 hay chọn ngày kh"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@11: bun bo hue×2|com tho bo×2",
+   "noRepeat@12: bun bo hue×2|com tho bo×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@74: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "notFromOffered: items=7 fromOffered=0",
+   "noRepeat@76: oc huong hap sa×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "itinerary191: day1=2 far1=0 km1=2.1,1.7 day2=0 far2=0 day3=2 | Mình cập nhật lịch theo lộ trình bạn nêu nhé, tổng khoảng 245.000 đồng/người. Riêng Phú Thọ chưa xác định được điểm dừng nên ngày 3 dùng phạm vi Hà Nội. Bạn xem"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=community items=6 liked=5 total=431000 ids=251,255,537,554,735,741"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "likesPlan: basis=community items=6 liked=1 total=390000 ids=181,312,446,463,537,567"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=0",
+   "hnDishes#2: dishes=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "chain-provinces-newuser",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 2,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check budgetUp:2000000: newDraft=true before=855000 after=1500000 repeats=oc huong hap sa×2 | Mình cập nhật lịch theo ngân sách mới nhé; tổng khoảng 1.500.000 đồng/người. Hai bữa sáng ngày 2 và ngày 3 đang để trống",
+   "check keepUp: newDraft=false before=1500000 after=1500000 repeats=oc huong hap sa×2 | Mình chưa thể làm lại bữa sáng ngày 2 vì các lựa chọn hiện có đều quá xa những bữa khác; gần nhất cách 33,1 km. Bạn muốn",
+   "check noRepeat@2: oc huong hap sa×2",
+   "budgetUp:2000000: newDraft=true before=855000 after=1500000 repeats=oc huong hap sa×2 | Mình cập nhật lịch theo ngân sách mới nhé; tổng khoảng 1.500.000 đồng/người. Hai bữa sáng ngày 2 và ngày 3 đang để trống",
+   "keepUp: newDraft=false before=1500000 after=1500000 repeats=oc huong hap sa×2 | Mình chưa thể làm lại bữa sáng ngày 2 vì các lựa chọn hiện có đều quá xa những bữa khác; gần nhất cách 33,1 km. Bạn muốn",
+   "noRepeat@2: oc huong hap sa×2"
+  ]
+ }
+]

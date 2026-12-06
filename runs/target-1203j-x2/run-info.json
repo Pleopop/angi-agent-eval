@@ -1,0 +1,25 @@
+﻿{
+    "runId":  "target-1203j-x2",
+    "startedAt":  "2026-12-03T22:11:19.5433580+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v40":  "16efd35"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "edit-remove",
+                      "save-refuse",
+                      "c13-add-named-dish",
+                      "c17-drink-and-budget",
+                      "c109-spicy-after-specialty",
+                      "c178-hoguom-dinner",
+                      "c192-replay",
+                      "c193-replay"
+                  ],
+    "repeats":  2,
+    "tokenCap":  12000000,
+    "build":  "build\\web-1203j"
+}

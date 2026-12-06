@@ -1,0 +1,30 @@
+{
+  "runId": "web-1202j-low-smoke",
+  "startedAt": "2026-12-03T11:12:45.1720733+07:00",
+  "model": "gpt-6-luna",
+  "mode": "live",
+  "versions": {
+    "web-1202j-low": "angi-backend @ 2836329 + 31 uncommitted files (2026-12-03: same code as web-1202j-none, appsettings Agent:ReadReasoningEffort=low: the read step reasons at low effort)"
+  },
+  "seedDump": "angi-prod-sync-20261123.dump",
+  "dataAdjustments": "none",
+  "seedDumpSha256": "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+  "scenarios": [
+    "chat-greet",
+    "c174-hungyen-nodata"
+  ],
+  "repeats": 1,
+  "tokenCap": 2000000,
+  "build": "build\\web-1202j-low",
+  "slots": {
+    "web-1202j-low": {
+      "slot": "v40",
+      "build": "build\\web-1202j-low",
+      "database": "angi_eval_v40",
+      "recoContainer": "angi-eval-reco-v40",
+      "backendPort": 5205,
+      "proxyRoute": "/run/v40/v1/"
+    }
+  },
+  "slotsNote": "Label web-1202j-low names the build (build\\web-1202j-low, see BUILD.txt). v40 is only the database, reco container and port the run used."
+}

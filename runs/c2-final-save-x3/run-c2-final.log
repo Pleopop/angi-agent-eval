@@ -1,0 +1,6 @@
+r1 c2-final save-confirm       PASS turns=4 
+r1 c2-final save-interjection  PASS turns=2 
+r2 c2-final save-confirm       FAIL turns=4 committed should be true
+r2 c2-final save-interjection  PASS turns=2 
+r3 c2-final save-confirm       PASS turns=4 
+r3 c2-final save-interjection  PASS turns=2 

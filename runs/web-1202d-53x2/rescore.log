@@ -1,0 +1,34 @@
+{
+ "web-1202d": {
+  "scenarios": 106,
+  "passed": 101,
+  "checks": 124,
+  "checksPassed": 119,
+  "setupFailed": 0,
+  "turns": 204,
+  "formatOkTurns": 204,
+  "faithfulTurns": 204,
+  "dishClaims": 479,
+  "dishClaimsVerified": 479,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 1044,
+  "proposalItemsMismatched": 0,
+  "calls": 639,
+  "inputTokens": 10211976,
+  "cachedTokens": 6879468,
+  "outputTokens": 183705,
+  "totalTokens": 10395681,
+  "outputTokensPerScenario": 1733.066037735849,
+  "tokensPerScenario": 98072.46226415095,
+  "turnMsMedian": 8764,
+  "turnMsP95": 20755,
+  "costUsd": 0.493898,
+  "costPerScenarioUsd": 0.004659
+ }
+}
+web-1202d c20-kind-on-a-day: check addsB: before=17 after=17 keptAll=true new=
+web-1202d c180-hungyen-web: check webNoData: ai=true catalogDishes=10 web=true
+web-1202d c179-web-plan-3days: check webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=true
+web-1202d c180-hungyen-web: check webNoData: ai=true catalogDishes=10 web=true
+web-1202d c168-sontay-plan: check nearSonTay: items=0 far=0 breakfast=0 km=

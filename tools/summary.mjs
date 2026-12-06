@@ -6,7 +6,7 @@ const rows = fs.readFileSync(`${dir}/scored.jsonl`, 'utf8').split('\n').filter(B
 const metrics = JSON.parse(fs.readFileSync(`${dir}/metrics.json`, 'utf8').replace(/^\uFEFF/, ''));
 const cfg = JSON.parse(fs.readFileSync('E:/ANGI-Agent-Eval/tools/scenarios.json', 'utf8'));
 const versions = [...new Set(rows.map(r => r.version))].sort();
-const name = { v11: 'V1.1', v20: 'V2.0', v30: 'V3.0', v31: 'V3.1', v40: 'V4.0' };
+const name = { v11: 'V1.1', v20: 'V2.0', v30: 'V3.0', v31: 'V3.1', v40: 'V4.0', v50: 'V5.0' };
 const kinds = ['chat', 'scope', 'suggest', 'plan', 'edit', 'save', 'area', 'conversation'];
 const cell = (rs) => `${rs.filter(r => r.passed).length}/${rs.length}`;
 const out = [`# Summary: ${runId}`, ''];

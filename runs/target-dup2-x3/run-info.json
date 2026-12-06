@@ -1,0 +1,20 @@
+﻿{
+    "runId":  "target-dup2-x3",
+    "startedAt":  "2026-11-28T11:04:28.9314373+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v30":  "3214648"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "c-extend-then-budget",
+                      "c14-add-kind",
+                      "c17-drink-and-budget",
+                      "c131-budget-more"
+                  ],
+    "repeats":  3,
+    "tokenCap":  8000000
+}

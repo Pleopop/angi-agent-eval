@@ -18,7 +18,7 @@ end \$\$;
 S
 docker exec angi-eval-pg mkdir -p /seed; docker cp "$DUMP" angi-eval-pg:/seed/base.dump >/dev/null
 $P -c "alter role angi_backend set search_path=core,public" -c "alter role angi_reco set search_path=recommendation,public"
-VS="${VERSIONS:-v11 v20 v30 v31 v40}"
+VS="${VERSIONS:-v11 v20 v30 v31 v40 v50}"
 for v in $VS; do
   db=angi_eval_$v
   docker exec angi-eval-pg psql -U postgres -c "drop database if exists $db with (force)" -q
@@ -27,7 +27,15 @@ for v in $VS; do
   echo "$v restore_errors=$(grep -c 'error:' $R/runs/_setup/restore-$v.log || true)"
   docker exec angi-eval-pg psql -U postgres -d $db -q -c 'truncate table core.agent_proposals, core.agent_messages, core.agent_conversations restart identity'
 done
-for v in $VS; do case $v in v11) i=1;; v20) i=2;; v30) i=3;; v31) i=4;; v40) i=5;; esac; n=angi-eval-reco-$v; docker rm -f $n >/dev/null 2>&1 || true
-  docker run -d --name $n --network angi-eval -p 127.0.0.1:1811$i:8000 -e DATABASE_URL="postgresql://angi_reco:$PG_RECO@angi-eval-pg:5432/angi_eval_$v" -e RECO_API_KEY="$RECO_KEY" -e LLM_BASE_URL=http://127.0.0.1:9/v1/ -e LLM_TIMEOUT_SECONDS=1 -e ENVIRONMENT=development -e LOG_LEVEL=INFO -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/srv/angi-source -v E:/ANGI-Agent-Eval/src/reco:/srv/angi-source:ro angi-reco-runtime:local >/dev/null
+# Reco source = released angi-reco (src/reco/EVAL-SOURCE.txt, e179510 since 2026-12-05): bring each restored database to its migration head.
+for v in $VS; do docker run --rm --network angi-eval -e DATABASE_URL="postgresql://angi_reco:$PG_RECO@angi-eval-pg:5432/angi_eval_$v" -e RECO_API_KEY="$RECO_KEY" -e ENVIRONMENT=development -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/srv/angi-source -v E:/ANGI-Agent-Eval/src/reco:/srv/angi-source:ro -w /srv/angi-source --entrypoint alembic angi-reco-runtime:local upgrade head > $R/runs/_setup/alembic-$v.log 2>&1 && echo "$v reco_migration=$(docker exec angi-eval-pg psql -U postgres -d angi_eval_$v -At -c "select version_num from recommendation.alembic_version")" || { echo "$v reco migration FAILED"; tail -5 $R/runs/_setup/alembic-$v.log; exit 1; }; done
+# The image only sleeps by default: reco must be started with the uvicorn entrypoint (until 2026-12-03 it was not, so every run ranked by rating fallback).
+for v in $VS; do case $v in v11) i=1;; v20) i=2;; v30) i=3;; v31) i=4;; v40) i=5;; v50) i=6;; esac; n=angi-eval-reco-$v; docker rm -f $n >/dev/null 2>&1 || true
+  docker run -d --name $n --network angi-eval -p 127.0.0.1:1811$i:8000 -e DATABASE_URL="postgresql://angi_reco:$PG_RECO@angi-eval-pg:5432/angi_eval_$v" -e RECO_API_KEY="$RECO_KEY" -e LLM_BASE_URL=http://127.0.0.1:9/v1/ -e LLM_TIMEOUT_SECONDS=1 -e ENVIRONMENT=development -e LOG_LEVEL=INFO -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/srv/angi-source -v E:/ANGI-Agent-Eval/src/reco:/srv/angi-source:ro -w /tmp --entrypoint uvicorn angi-reco-runtime:local app.main:app --host 0.0.0.0 --port 8000 >/dev/null
 done
-sleep 6; docker ps --filter name=angi-eval --format '{{.Names}} {{.Status}} {{.Ports}}'
+# Wait until every reco answers its health check, so the first scenario is not ranked by the fallback.
+for v in $VS; do case $v in v11) i=1;; v20) i=2;; v30) i=3;; v31) i=4;; v40) i=5;; v50) i=6;; esac
+  for t in $(seq 1 30); do curl -s -m 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:1811$i/health | grep -q 200 && break; sleep 2; done
+  echo "reco $v health=$(curl -s -m 2 -o /dev/null -w '%{http_code}' http://127.0.0.1:1811$i/health)"
+done
+docker ps --filter name=angi-eval --format '{{.Names}} {{.Status}} {{.Ports}}'

@@ -1,0 +1,21 @@
+﻿{
+    "runId":  "c194-base-x2",
+    "startedAt":  "2026-12-04T09:04:48.2318361+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v40":  "16efd35"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "c194-replay",
+                      "chain-provinces",
+                      "chain-itinerary",
+                      "chain-budget"
+                  ],
+    "repeats":  2,
+    "tokenCap":  12000000,
+    "build":  "build\\head-1204"
+}
