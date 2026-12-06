@@ -9,8 +9,11 @@ const norm = s => (s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').
 
 // Catalog is identical in the three databases (same dump, checked by md5); read it once.
 // Read from the newest version's database: it keeps every tag type (V1.1 and V2.0 copies lost three) and the restaurant coordinates.
-const catalogDb = [...new Set(R.map(r => r.version))].sort().map(v => `angi_eval_${v}`).at(-1);
-const catalog = JSON.parse(sql(catalogDb, "select coalesce(json_agg(json_build_object('id',d.id,'name',d.name,'price',d.price,'restaurant',r.name,'lat',r.latitude,'lng',r.longitude,'ward',r.ward,'tags',(select coalesce(json_agg(t.code),'[]') from core.dish_tags x join core.tags t on t.id=x.tag_id where x.dish_id=d.id))),'[]') from core.dishes d join core.restaurants r on r.id=d.restaurant_id"));
+// A relabelled run names builds (web-1202g), not slots: its slots are in run-info.json, and the database is the slot's.
+const info = fs.existsSync(`${dir}/run-info.json`) ? JSON.parse(fs.readFileSync(`${dir}/run-info.json`, 'utf8').replace(/^﻿/, '')) : {};
+const slotOf = v => info.slots?.[v]?.slot ?? v;
+const catalogDb = [...new Set(R.map(r => slotOf(r.version)))].sort().map(v => `angi_eval_${v}`).at(-1);
+const catalog = JSON.parse(sql(catalogDb, "select coalesce(json_agg(json_build_object('id',d.id,'name',d.name,'price',d.price,'restaurant',r.name,'lat',r.latitude,'lng',r.longitude,'ward',r.ward,'likes',d.like_count-d.dislike_count,'tags',(select coalesce(json_agg(t.code),'[]') from core.dish_tags x join core.tags t on t.id=x.tag_id where x.dish_id=d.id))),'[]') from core.dishes d join core.restaurants r on r.id=d.restaurant_id"));
 const dataChecks = makeChecks(catalog);
 const byName = new Map(); for (const d of catalog) { const k = norm(d.name); byName.set(k, [...(byName.get(k) || []), d]); }
 const byId = new Map(catalog.map(d => [d.id, d]));
@@ -43,9 +46,11 @@ function addProblem(r) {
 // 2. Claims inside replies: "<dish> ở|tại <restaurant> ..., khoảng <price> đồng" must match one catalog dish.
 // V4.0 lists "- <dish> (hợp bữa trưa, bữa tối) ở <restaurant> (<address>), khoảng <price>": the meal note is not part of the name,
 // and a restaurant name may itself end in brackets ("Vị Quảng (Nhà hàng 13 năm tuổi) (Phố Ngô Quyền)").
-const claimRe = /([A-ZÀ-Ỹ][^;:.\n{}]*?) (?:ở|tại) ([^,(;\n]+?)(?: \([^)]*\))*, khoảng ([\d.]+) đồng/gu;
+// A list line whose dish name starts in lower case ("- bò bắp ướp lạnh…") is upper-cased first: the class À-Ỹ also holds "ò", so the name lost its first letter (2026-12-05).
+// A dot right before a capital letter belongs to the name ("Sản X.O" was read as a dish named "o", 2026-12-03).
+const claimRe = /([A-ZÀ-Ỹ](?:[^;:.\n{}]|\.(?=[A-ZÀ-Ỹ]))*?) (?:ở|tại) ([^,(;\n]+?)(?: \([^)]*\))*, khoảng ([\d.]+) đồng/gu;
 function claims(text) {
-  const out = []; for (const m of (text || '').normalize('NFC').replace(/ hoặc /giu, '; ').matchAll(claimRe)) {
+  const out = []; for (const m of (text || '').normalize('NFC').replace(/^- (\p{Ll})/gmu, (_, c) => '- ' + c.toUpperCase()).replace(/ hoặc /giu, '; ').matchAll(claimRe)) {
     const name = norm(m[1].replace(/^(bạn (có thể )?thử|mình gợi ý|- )\s*/i, '').replace(/^.*(?:thử|nhé:|nè:|nè|:)\s*/i, '').replace(/\s*\(hợp [^)]*\)$/u, ''));
     const price = Number(m[3].replace(/\./g, '')), rest = norm(m[2]);
     // A lead-in the prefix rules miss ("bạn có thể tham khảo …", "có nhé, quanh bạch mai có …") stays in front of the name:

@@ -1,0 +1,34 @@
+{
+  "runId": "web-1202e-target-x3",
+  "startedAt": "2026-12-03T02:58:23.2322694+07:00",
+  "model": "gpt-6-luna",
+  "mode": "live",
+  "versions": {
+    "web-1202e": "angi-backend @ 2836329 + 29 uncommitted files (2026-12-03: web-1202d + locate result keeps the duration the read heard; a trip question after only locating forces the ranking)"
+  },
+  "seedDump": "angi-prod-sync-20261123.dump",
+  "dataAdjustments": "none",
+  "seedDumpSha256": "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+  "scenarios": [
+    "c168-sontay-plan",
+    "c168-sontay-drop-breakfast",
+    "c-province-hanoi",
+    "c182-community-plan",
+    "c187-suggest-then-plan",
+    "plan-intake"
+  ],
+  "repeats": 3,
+  "tokenCap": 11088000,
+  "build": "build\\web-1202e",
+  "slots": {
+    "web-1202e": {
+      "slot": "v40",
+      "build": "build\\web-1202e",
+      "database": "angi_eval_v40",
+      "recoContainer": "angi-eval-reco-v40",
+      "backendPort": 5205,
+      "proxyRoute": "/run/v40/v1/"
+    }
+  },
+  "slotsNote": "Label web-1202e names the build (buildweb-1202e, see BUILD.txt). v40 is only the database, reco container and port the run used."
+}

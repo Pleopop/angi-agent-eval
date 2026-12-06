@@ -1,0 +1,22 @@
+﻿{
+    "runId":  "long5-dev7894ffa-x2",
+    "startedAt":  "2026-12-06T13:01:07.6015239+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "c193-replay",
+                      "c133-replay",
+                      "c195-replay",
+                      "c196-replay",
+                      "c227-replay"
+                  ],
+    "repeats":  2,
+    "tokenCap":  40000000,
+    "build":  "build\\dev-7894ffa"
+}

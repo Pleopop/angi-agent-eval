@@ -16,16 +16,18 @@ version missing the same last scenarios. Pass -TokenCap to set your own.
 param(
   [Parameter(Mandatory)][string]$RunId,
   [int]$Repeats = 1,
-  [string[]]$Versions = @('v11','v20','v30','v31','v40'),
+  [string[]]$Versions = @('v11','v20','v30','v31','v40','v50'),
   [string[]]$Only = @(),
   [long]$TokenCap = 0,
-  [switch]$Yes
+  [switch]$Yes,
+  # Runs every slot on build\<name> instead of its own build (a slot is a runner, not a version); recorded in run-info.json.
+  [string]$Build = ''
 )
 $ErrorActionPreference = 'Stop'
 $R = 'E:\ANGI-Agent-Eval'; $run = "$R\runs\$RunId"; $bash = 'C:\Program Files\Git\bin\bash.exe'
-$slot = @{ v11 = 1; v20 = 2; v30 = 3; v31 = 4; v40 = 5 }
+$slot = @{ v11 = 1; v20 = 2; v30 = 3; v31 = 4; v40 = 5; v50 = 6 }
 $vs = ($Versions -join ',').Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
-foreach ($v in $vs) { if (-not $slot.ContainsKey($v)) { throw "Unknown version '$v'. Use v11, v20, v30, v31 or v40." } }
+foreach ($v in $vs) { if (-not $slot.ContainsKey($v)) { throw "Unknown version '$v'. Use v11, v20, v30, v31, v40 or v50." } }
 if (Test-Path $run) { throw "runs\$RunId already exists. Choose another -RunId so earlier results are never overwritten." }
 
 # Estimate from the earlier rounds, per scenario kind: single requests about 60k tokens, area scenarios about 110k,
@@ -66,7 +68,7 @@ try {
   New-Item -ItemType Directory -Force $run | Out-Null
   [ordered]@{ runId = $RunId; startedAt = (Get-Date).ToString('o'); model = 'gpt-6-luna'; mode = 'live'; versions = $commits
     seedDump = (Split-Path $dump -Leaf); dataAdjustments = $(if ($vs -contains 'v11' -or $vs -contains 'v20') { 'V1.1 and V2.0 databases: tags of types meal_role, cooking_method and ingredient removed (tools/legacy-tags.sh)' } else { 'none' }); seedDumpSha256 = (Get-FileHash $dump -Algorithm SHA256).Hash.ToLower()
-    scenarios = $ids; repeats = $Repeats; tokenCap = $TokenCap } | ConvertTo-Json -Depth 4 | Set-Content "$run\run-info.json" -Encoding UTF8
+    scenarios = $ids; repeats = $Repeats; tokenCap = $TokenCap; build = $(if ($Build) { "build\$Build" } else { $null }) } | ConvertTo-Json -Depth 4 | Set-Content "$run\run-info.json" -Encoding UTF8
 
   "`n== Start backends against the real model"
   $csproj = [xml](Get-Content 'E:\CapStone\angi-backend\ANGI.WebApi\ANGI.WebApi.csproj')
@@ -76,7 +78,7 @@ try {
   $secrets = Get-Content "$env:APPDATA\Microsoft\UserSecrets\$secretsId\secrets.json" -Raw -Encoding UTF8 | ConvertFrom-Json
   if ($secrets.'Mapbox:AccessToken') { $env:EVAL_MAPBOX_TOKEN = $secrets.'Mapbox:AccessToken' }; $secrets = $null
   $env:EVAL_ALLOW_PAID = 'yes'; $env:EVAL_OPENAI_KEY = $key; $key = $null
-  & "$R\tools\services-start.ps1" -RunId $RunId -Mode live -TokenCap $TokenCap -Versions $vs
+  & "$R\tools\services-start.ps1" -RunId $RunId -Mode live -TokenCap $TokenCap -Versions $vs -Build $Build
   $started = $true
   Remove-Item Env:EVAL_OPENAI_KEY, Env:EVAL_MAPBOX_TOKEN -ErrorAction SilentlyContinue
   foreach ($v in $vs) {

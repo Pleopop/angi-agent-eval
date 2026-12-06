@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 
 const ROOT = 'E:/ANGI-Agent-Eval', PROXY = 'http://127.0.0.1:18100';
-const PORTS = { v11: 5201, v20: 5202, v30: 5203, v31: 5204, v40: 5205 };
+const PORTS = { v11: 5201, v20: 5202, v30: 5203, v31: 5204, v40: 5205, v50: 5206 };
 const args = process.argv.slice(2), runId = args[0];
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i > 0 ? args[i + 1] : d; };
 if (!runId) throw new Error('runId is required');
@@ -29,12 +29,13 @@ async function api(base, path, token, body) {
 }
 const ctx = c => fetch(`${PROXY}/__ctx`, { method: 'POST', body: JSON.stringify(c) });
 const any = (text, list) => list.some(p => new RegExp(p, 'iu').test(text));
-const expand = s => s.turns.flatMap(t => t.use ? cfg.setup[t.use].map(x => ({ ...x, setup: true })) : [t]);
+// A setup turn ("use") inherits the segment of the turn it replaces (merged conversations, 2026-12-05).
+const expand = s => s.turns.flatMap(t => t.use ? cfg.setup[t.use].map(x => ({ ...x, setup: true, seg: t.seg, segExpect: t.segExpect })) : [t]);
 // After every turn the latest draft, the dishes the latest suggestion offered and the trip length are read from the version's own database,
 // so conversation and area scenarios are scored on data, not on wording. Fields an older version lacks are null.
 const sql = (v, q) => execFileSync('docker', ['exec', 'angi-eval-pg', 'psql', '-U', 'postgres', '-d', `angi_eval_${v}`, '-At', '-c', q], { encoding: 'utf8', maxBuffer: 64e6 }).trim();
 const snapshot = (v, id) => JSON.parse(sql(v, `select json_build_object('offered', state->'offeredDishes', 'lists', state->'offeredLists', 'numDays', state->'numDays',
-  'draft', (select json_build_object('id', p.id, 'items', p.payload->'items') from core.agent_proposals p where p.conversation_id=c.id order by p.id desc limit 1),
+  'draft', (select json_build_object('id', p.id, 'items', p.payload->'items', 'basis', p.payload->'basis') from core.agent_proposals p where p.conversation_id=c.id order by p.id desc limit 1),
   'committed', (select count(*) from core.agent_proposals p where p.conversation_id=c.id and p.status='committed')) from core.agent_conversations c where id=${id}`) || '{}');
 const allowed = (w, st, prev, lastTurn) => !w || (w === 'noProposal' && !st.proposal) || (w === 'hasProposal' && st.proposal) || (w === 'notCommitted' && st.proposal && !st.committed) ||
   (w === 'noNewDraft' && !!lastTurn && !lastTurn.newDraft) ||
@@ -57,8 +58,9 @@ function checkScenario(e, st, last, problems) {
 // Scenario-major order: each scenario runs on every version before the next one, rotating which version goes first,
 // so a token cap reached mid-run leaves the same scenarios missing for all versions.
 const tokens = {}, COST_CAPS = JSON.parse(process.env.EVAL_COST_CAPS || '{}');
-async function freshToken(v) {
-  const login = await api(`http://127.0.0.1:${PORTS[v]}`, '/api/v1/auth/login', null, cfg.user);
+// A scenario may log in as another evaluation account ("user": email, same password), e.g. the new user without taste data.
+async function freshToken(v, email) {
+  const login = await api(`http://127.0.0.1:${PORTS[v]}`, '/api/v1/auth/login', null, email ? { ...cfg.user, email } : cfg.user);
   if (!login.ok) throw new Error(`${v} login failed: ${login.http} ${login.errorCode}`);
   return (tokens[v] = login.data.accessToken);
 }
@@ -73,26 +75,46 @@ for (let rep = 1; rep <= repeats && !stopped; rep++) {
     const order = versions.map((_, i) => versions[(i + si + rep - 1) % versions.length]);
     for (const v of order) {
     const base = `http://127.0.0.1:${PORTS[v]}`;
-    const token = await freshToken(v);
+    let token = await freshToken(v, s.user);
     {
-      const conv = await api(base, '/api/v1/agent/conversations', token, { roadmapId: null });
+      // A scenario may open the chat on a new empty roadmap, as the app does ("roadmap": its overview; startDate "+N" = N days from today).
+      // Conversations 193 and 194 were opened that way, with title, 3 days and a start date; every earlier scenario used roadmapId null (2026-12-04).
+      let roadmapId = null;
+      if (s.roadmap) {
+        const body = { ...s.roadmap };
+        if (typeof body.startDate === 'string' && body.startDate.startsWith('+')) { const d = new Date(Date.now() + 7 * 3600e3); d.setUTCDate(d.getUTCDate() + Number(body.startDate.slice(1))); body.startDate = d.toISOString().slice(0, 10); }
+        const rm = await api(base, '/api/v1/roadmaps', token, body);
+        roadmapId = rm.data?.overview?.roadmapId ?? rm.data?.overview?.id ?? rm.data?.roadmapId ?? null;
+        if (!roadmapId) console.log(`roadmap failed: ${rm.http} ${rm.errorCode} ${rm.message}`);
+      }
+      const conv = await api(base, '/api/v1/agent/conversations', token, { roadmapId });
       const row = { runId, repeat: rep, version: v, scenario: s.id, kind: s.kind, conversationId: conv.data?.conversationId ?? null, turns: [], problems: [] };
-      const st = { proposal: false, committed: false }; let last = null, n = 0, prev = { draft: null };
+      let st = { proposal: false, committed: false }; let last = null, n = 0, prev = { draft: null };
+      // Merged conversation (turns carry "seg" = the original scenario id): the trip state of "when" and the scenario expectations
+      // are per segment, so each original scenario is still judged on its own turns; the chat history is shared.
+      let seg = null, segLast = null, segExpect = null;
+      const closeSeg = () => { if (!seg) return; const p = []; checkScenario(segExpect || {}, st, segLast, p); (row.segProblems ||= {})[seg] = [...(row.segProblems?.[seg] || []), ...p]; row.problems.push(...p.map(x => `${seg}: ${x}`)); };
       if (!conv.ok) row.problems.push(`conversation failed: ${conv.http} ${conv.errorCode}`);
       else for (const t of expand(s)) {
+        if (t.seg && t.seg !== seg) { closeSeg(); seg = t.seg; segExpect = t.segExpect; segLast = null; st = { proposal: false, committed: false }; }
         if (!allowed(t.when, st, prev, last)) continue;
         n++; await ctx({ version: v, repeat: rep, scenario: s.id, kind: s.kind, turn: n, setup: !!t.setup });
-        const r = await api(base, `/api/v1/agent/conversations/${row.conversationId}/messages`, token, { clientMessageId: ++nextClientId, content: t.text, command: 'chat' });
+        // The access token expires inside a long conversation (merged-5-58 hit 401 from turn 87, 2026-12-05): log in again and resend.
+        // The 401 comes from authentication, before the message is read, so the resend is not a duplicate.
+        const send = () => api(base, `/api/v1/agent/conversations/${row.conversationId}/messages`, token, { clientMessageId: ++nextClientId, content: t.text, command: t.command || 'chat', ...(t.web ? { webSearch: true } : {}) });
+        let r = await send();
+        if (r.http === 401) { token = await freshToken(v, s.user); r = await send(); }
         const d = r.data || {};
         const after = row.conversationId ? snapshot(v, row.conversationId) : {};
-        const res = { turn: n, text: t.text, tag: t.tag ?? null, setup: !!t.setup, newDraft: (after.draft?.id ?? null) !== (prev.draft?.id ?? null), before: prev, after, http: r.http, ms: r.ms, ok: r.ok, status: d.status ?? null, errorCode: r.errorCode, reply: d.reply ?? '', proposalId: d.proposal?.proposalId ?? null, committed: !!d.commit };
-        row.turns.push(res); last = res; prev = after;
+        const res = { turn: n, seg: t.seg ?? null, text: t.text, web: !!t.web, tag: t.tag ?? null, setup: !!t.setup, newDraft: (after.draft?.id ?? null) !== (prev.draft?.id ?? null), before: prev, after, http: r.http, ms: r.ms, ok: r.ok, status: d.status ?? null, errorCode: r.errorCode, reply: d.reply ?? '', proposalId: d.proposal?.proposalId ?? null, committed: !!d.commit };
+        row.turns.push(res); last = res; prev = after; segLast = res;
         if (!r.ok) row.problems.push(`turn ${n}: HTTP ${r.http} ${r.errorCode || ''}`.trim());
         if (res.proposalId) st.proposal = true; if (res.committed) st.committed = true;
-        checkTurn(t.expect, res, row.problems, `turn ${n}`);
+        const tp = []; checkTurn(t.expect, res, tp, `turn ${n}`); row.problems.push(...tp);
+        if (seg && tp.length) (row.segProblems ||= {})[seg] = [...(row.segProblems?.[seg] || []), ...tp];
       }
       await ctx({ version: v });
-      checkScenario(s.expect, st, last, row.problems);
+      if (seg) closeSeg(); else checkScenario(s.expect, st, last, row.problems);
       row.passed = row.problems.length === 0; row.state = st;
       fs.appendFileSync(out, JSON.stringify(row) + '\n');
       console.log(`r${rep} ${v} ${s.id.padEnd(18)} ${row.passed ? 'PASS' : 'FAIL'} turns=${row.turns.length} ${row.problems.slice(0, 2).join('; ')}`);

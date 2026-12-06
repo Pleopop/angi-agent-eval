@@ -44,7 +44,7 @@ http.createServer((req, res) => {
     const raw = Buffer.concat(chunks);
     if (req.url === '/__ctx' && req.method === 'POST') { const c = JSON.parse(raw.toString('utf8') || '{}'); if (c.version) ctxs[c.version] = c.scenario ? c : {}; return send(res, 200, { ok: true }); }
     if (req.url === '/__stats') return send(res, 200, { mode: MODE, calls, used, cap: CAP, spent });
-    const m = req.url.match(/^\/run\/(v11|v20|v30|v31|v40)\/v1\/(chat\/completions)$/);
+    const m = req.url.match(/^\/run\/(v11|v20|v30|v31|v40|v50)\/v1\/(chat\/completions|responses)$/);
     if (!m || req.method !== 'POST') return send(res, 404, { error: { message: 'unknown eval route' } });
     if (CAP > 0 && used >= CAP) return send(res, 429, { error: { code: 'eval_token_cap', message: 'Evaluation token cap reached' } });
     if (COST_CAPS[m[1]] && (spent[m[1]] || 0) >= COST_CAPS[m[1]]) return send(res, 429, { error: { code: 'eval_cost_cap', message: 'Evaluation cost cap reached' } });
@@ -54,10 +54,13 @@ http.createServer((req, res) => {
       status = r.status; text = await r.text();
     } catch (e) { status = 502; text = JSON.stringify({ error: { message: 'upstream failed' } }); }
     let j = {}; try { j = JSON.parse(text); } catch {}
-    const u = j.usage || {}, total = u.total_tokens || 0; used += total; calls++; spent[m[1]] = (spent[m[1]] || 0) + (u.cost || 0);
+    // The web search (Responses API) names its usage input_tokens/output_tokens; its fee per web search is not in the tokens.
+    const u0 = j.usage || {}, u = { ...u0, prompt_tokens: u0.prompt_tokens ?? u0.input_tokens, completion_tokens: u0.completion_tokens ?? u0.output_tokens,
+      prompt_tokens_details: u0.prompt_tokens_details ?? u0.input_tokens_details }, total = u.total_tokens || 0; used += total; calls++; spent[m[1]] = (spent[m[1]] || 0) + (u.cost || 0);
     fs.appendFileSync(OUT, JSON.stringify({ at: new Date().toISOString(), route: m[1], ...(ctxs[m[1]] || {}), status, ms: Date.now() - started, requestChars: raw.length,
       promptTokens: u.prompt_tokens || 0, cachedTokens: u.prompt_tokens_details?.cached_tokens || 0, completionTokens: u.completion_tokens || 0,
-      reasoningTokens: u.completion_tokens_details?.reasoning_tokens || 0, totalTokens: total, finishReason: j.choices?.[0]?.finish_reason || null, model: j.model || null,
+      reasoningTokens: u.completion_tokens_details?.reasoning_tokens || 0, totalTokens: total, finishReason: j.choices?.[0]?.finish_reason || null, endpoint: m[2],
+      webSearches: Array.isArray(j.output) ? j.output.filter(o => o.type === 'web_search_call').length : undefined, model: j.model || null,
       ...(UP === 'openrouter' ? { provider: j.provider || null, costUsd: u.cost || 0, cacheWriteTokens: u.prompt_tokens_details?.cache_write_tokens || 0, error: j.error ? (String(j.error.message || '') + ' ' + String(j.error.metadata?.raw || '')).slice(0, 1200) : undefined } : {}) }) + '\n');
     res.writeHead(status, { 'content-type': 'application/json' }); res.end(text);
   });

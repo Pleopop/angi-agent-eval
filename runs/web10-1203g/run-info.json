@@ -1,0 +1,27 @@
+﻿{
+    "runId":  "web10-1203g",
+    "startedAt":  "2026-12-03T18:57:06.5842030+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v40":  "16efd35"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "web10-01-michelin-text",
+                      "web10-02-michelin-chip",
+                      "web10-03-pho-chip",
+                      "web10-04-cafe-text",
+                      "web10-05-hue-chip",
+                      "web10-06-danang-text",
+                      "web10-07-schedule2-chip",
+                      "web10-08-likes-chip",
+                      "web10-09-street-text",
+                      "web10-10-after-plan-text"
+                  ],
+    "repeats":  1,
+    "tokenCap":  1500000,
+    "build":  "build\\web-1203g"
+}

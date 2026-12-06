@@ -1,0 +1,26 @@
+﻿{
+    "runId":  "fix1205b-x2",
+    "startedAt":  "2026-12-05T21:15:16.5845722+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "merged-5-58",
+                      "c192-replay",
+                      "c193-replay",
+                      "chain-provinces",
+                      "chain-itinerary",
+                      "chain-budget",
+                      "c193-replay-newuser",
+                      "chain-provinces-newuser",
+                      "chain-budget-newuser"
+                  ],
+    "repeats":  2,
+    "tokenCap":  60000000,
+    "build":  "build\\fix-1205b"
+}

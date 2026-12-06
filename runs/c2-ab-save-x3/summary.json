@@ -1,0 +1,30 @@
+[
+  {
+    "version": "before-c2",
+    "scenarios": 3,
+    "passed": 3,
+    "turns": 12,
+    "failedTurns": 0,
+    "calls": 19,
+    "input": 291249,
+    "cached": 243303,
+    "output": 5436,
+    "total": 296685,
+    "medianMs": 2419,
+    "p90Ms": 14205
+  },
+  {
+    "version": "c2-try1",
+    "scenarios": 3,
+    "passed": 1,
+    "turns": 12,
+    "failedTurns": 0,
+    "calls": 19,
+    "input": 229621,
+    "cached": 198513,
+    "output": 5674,
+    "total": 235295,
+    "medianMs": 2074,
+    "p90Ms": 13346
+  }
+]

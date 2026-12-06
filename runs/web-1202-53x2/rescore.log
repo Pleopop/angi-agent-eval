@@ -1,0 +1,37 @@
+{
+ "web-1202": {
+  "scenarios": 106,
+  "passed": 98,
+  "checks": 124,
+  "checksPassed": 118,
+  "setupFailed": 0,
+  "turns": 210,
+  "formatOkTurns": 210,
+  "faithfulTurns": 209,
+  "dishClaims": 481,
+  "dishClaimsVerified": 480,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 1027,
+  "proposalItemsMismatched": 0,
+  "calls": 654,
+  "inputTokens": 10592202,
+  "cachedTokens": 7082520,
+  "outputTokens": 187399,
+  "totalTokens": 10779601,
+  "outputTokensPerScenario": 1767.9150943396226,
+  "tokensPerScenario": 101694.34905660378,
+  "turnMsMedian": 8172,
+  "turnMsP95": 19384,
+  "costUsd": 0.515493,
+  "costPerScenarioUsd": 0.004863
+ }
+}
+web-1202 save-confirm: committed should be true
+web-1202 c168-sontay-plan: check nearSonTay: items=3 far=3 breakfast=1 km=26.0,15.5,15.5
+web-1202 save-confirm: committed should be true
+web-1202 noithanh-suggest: check insideZone: dishes=0 outer=0
+web-1202 c20-kind-on-a-day: check addsB: before=17 after=17 keptAll=true new=
+web-1202 c131-korean: turn 2: unverified dish claim "ả cá hàn quốc" 95000; check replaceKorean:1/lunch:x: othersKept=true was=Sushi tổng hợp now=Sushi tổng hợp
+web-1202 c109-spicy-after-specialty: check notFromOffered: items=0 fromOffered=0
+web-1202 c168-sontay-plan: check nearSonTay: items=3 far=3 breakfast=1 km=26.0,29.7,29.7

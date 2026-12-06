@@ -1,0 +1,12 @@
+﻿Run:            runs\final-v50-79x3
+Versions:       v11, v20, v30, v31, v40, v50
+Scenarios:      79 x 3 run(s) = 1422 conversations
+Expected:       about 442,620,000 tokens, about USD 26.56
+Token cap:      250,000,000 tokens, at most about USD 15.00
+
+== Fresh databases and reco containers
+v11 restore_errors=0
+v20 restore_errors=0
+v30 restore_errors=0
+v31 restore_errors=0
+v40 restore_errors=0

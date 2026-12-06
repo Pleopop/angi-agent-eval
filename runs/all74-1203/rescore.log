@@ -1,0 +1,43 @@
+{
+ "v40": {
+  "scenarios": 74,
+  "passed": 60,
+  "checks": 73,
+  "checksPassed": 69,
+  "setupFailed": 1,
+  "turns": 153,
+  "formatOkTurns": 153,
+  "faithfulTurns": 152,
+  "dishClaims": 349,
+  "dishClaimsVerified": 348,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 641,
+  "proposalItemsMismatched": 0,
+  "calls": 438,
+  "inputTokens": 7995005,
+  "cachedTokens": 3681932,
+  "outputTokens": 155240,
+  "totalTokens": 8150245,
+  "outputTokensPerScenario": 2097.837837837838,
+  "tokensPerScenario": 110138.44594594595,
+  "turnMsMedian": 10190,
+  "turnMsP95": 20339,
+  "costUsd": 0.545747,
+  "costPerScenarioUsd": 0.007375
+ }
+}
+v40 c14-add-kind: check list: lines=0
+v40 c189-web-plan-edit: check replace:1/lunch: othersKept=true was= now=; check remove:2/dinner: othersKept=true was= now=
+v40 c168-sontay-plan: check nearSonTay: items=0 far=0 breakfast=0 km=
+v40 c192-replay: turn 19: unverified dish claim "ả cá hàn quốc" 95000; no data check could be made
+v40 web10-01-michelin-text: no data check could be made
+v40 web10-02-michelin-chip: no data check could be made
+v40 web10-03-pho-chip: no data check could be made
+v40 web10-04-cafe-text: no data check could be made
+v40 web10-05-hue-chip: no data check could be made
+v40 web10-06-danang-text: no data check could be made
+v40 web10-07-schedule2-chip: no data check could be made
+v40 web10-08-likes-chip: no data check could be made
+v40 web10-09-street-text: no data check could be made
+v40 web10-10-after-plan-text: no data check could be made

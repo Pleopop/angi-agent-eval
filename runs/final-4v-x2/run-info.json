@@ -1,0 +1,29 @@
+﻿{
+    "runId":  "final-4v-x2",
+    "startedAt":  "2026-12-05T18:40:34.6170686+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v11":  "9106735",
+                     "v20":  "0706765",
+                     "v40":  "16efd35",
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "V1.1 and V2.0 databases: tags of types meal_role, cooking_method and ingredient removed (tools/legacy-tags.sh)",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "merged-5-58",
+                      "c192-replay",
+                      "c193-replay",
+                      "chain-provinces",
+                      "chain-itinerary",
+                      "chain-budget",
+                      "c193-replay-newuser",
+                      "chain-provinces-newuser",
+                      "chain-budget-newuser"
+                  ],
+    "repeats":  2,
+    "tokenCap":  150000000,
+    "build":  null
+}

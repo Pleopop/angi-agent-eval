@@ -1,0 +1,29 @@
+Run:            runs\fix1205c-x2
+Versions:       v50
+Scenarios:      9 x 2 run(s) = 18 conversations
+Expected:       about 8,100,000 tokens, about USD 0.49
+Token cap:      60,000,000 tokens, at most about USD 3.60
+
+== Fresh databases and reco containers
+v50 restore_errors=0
+v50 reco_migration=0007
+reco v50 health=200
+angi-eval-reco-v50 Up About a minute 127.0.0.1:18116->8000/tcp
+angi-eval-reco-v40 Up 4 hours 127.0.0.1:18115->8000/tcp
+angi-eval-reco-v20 Up 4 hours 127.0.0.1:18112->8000/tcp
+angi-eval-reco-v11 Up 4 hours 127.0.0.1:18111->8000/tcp
+angi-eval-reco-v31 Up 7 hours 127.0.0.1:18114->8000/tcp
+angi-eval-reco-v30 Up 7 hours 127.0.0.1:18113->8000/tcp
+angi-eval-pg Up 2 days 127.0.0.1:55432->5432/tcp
+
+== Clear Agent conversations
+v50 conversations=0
+
+== Add the evaluation test account
+v50 test user id=511
+
+== Start backends against the real model
+started pids=29328,19852
+v50 healthy
+
+== Run scenarios (one process per version)

@@ -1,0 +1,37 @@
+{
+  "runId": "web-1202f-c191x2",
+  "startedAt": "2026-12-03T09:12:09.1551246+07:00",
+  "model": "gpt-6-luna",
+  "mode": "live",
+  "versions": {
+    "web-1202f": "angi-backend @ 2836329 + 29 uncommitted files (2026-12-03: web-1202e + conversation 191 fixes: park/area names, province without data keeps the plan, sortBy likes, mixed groups for kinds and tastes, no AI group with a price limit, roadmap-changed sentence, short web block)"
+  },
+  "seedDump": "angi-prod-sync-20261123.dump",
+  "dataAdjustments": "none",
+  "seedDumpSha256": "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+  "scenarios": [
+    "c191-itinerary",
+    "c191-hungyen-plan",
+    "c191-community",
+    "c191-people",
+    "c191-budget-suggest",
+    "c191-spicy-list",
+    "new-user-suggest",
+    "new-user-spicy",
+    "new-user-plan"
+  ],
+  "repeats": 2,
+  "tokenCap": 12960000,
+  "build": "build\\web-1202f",
+  "slots": {
+    "web-1202f": {
+      "slot": "v40",
+      "build": "build\\web-1202f",
+      "database": "angi_eval_v40",
+      "recoContainer": "angi-eval-reco-v40",
+      "backendPort": 5205,
+      "proxyRoute": "/run/v40/v1/"
+    }
+  },
+  "slotsNote": "Label web-1202f names the build (buildweb-1202f, see BUILD.txt). v40 is only the database, reco container and port the run used."
+}

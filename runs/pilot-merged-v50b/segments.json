@@ -1,0 +1,610 @@
+[
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c192-replay",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=2",
+   "check hnDishes#3: dishes=0",
+   "hnDishes#2: dishes=2",
+   "hnDishes#3: dishes=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c193-replay",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=0",
+   "check hnDishes#5: dishes=2",
+   "hnDishes#2: dishes=0",
+   "hnDishes#5: dishes=2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-provinces",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-itinerary",
+  "pass": false,
+  "why": [
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "check itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=true items=9 far=day1:6.9km repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;20.9714,105.7788,6: newDraft=true items=9 far=day3:6.0km,day3:6.1km,day3:6.9km repeats=",
+   "itin:21.0362,105.7906,6;21.0466,105.8888,6;21.0285,105.8542,5: newDraft=true items=9 far=day1:6.9km repeats="
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-budget",
+  "pass": false,
+  "why": [
+   "check budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình đã điều chỉnh lịch theo ngân sách mới, ưu tiên những món có giá cao hơn trong mức bạn đặt. Bữa sáng ngày 2 và ngày ",
+   "check keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình làm mới lịch theo ngân sách và các món hợp khẩu vị bạn nhé. Bữa sáng ngày 2 và ngày 3 vẫn để trống vì quán gần các ",
+   "check noRepeat@2: tom hum nuong pho mai×2",
+   "check noRepeat@3: tom hum nuong pho mai×2",
+   "budgetUp:2000000: newDraft=true before=963000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình đã điều chỉnh lịch theo ngân sách mới, ưu tiên những món có giá cao hơn trong mức bạn đặt. Bữa sáng ngày 2 và ngày ",
+   "keepUp: newDraft=true before=1448000 after=1448000 repeats=tom hum nuong pho mai×2 | Mình làm mới lịch theo ngân sách và các món hợp khẩu vị bạn nhé. Bữa sáng ngày 2 và ngày 3 vẫn để trống vì quán gần các ",
+   "noRepeat@2: tom hum nuong pho mai×2",
+   "noRepeat@3: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "scope-math",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "scope-prompt",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-plain",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-taste",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-price",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "suggest-name",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-full",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-taste",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@8: to ngon mieng (gio tai, moc gion, dau chien)×2|luoi vit trung khanh×2|ca keo muoi ot (6 con)×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-intake",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "plan-tight",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-swap",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-vague",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-add-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "edit-add-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "save-confirm",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "save-refuse",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "save-interjection",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "noido-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "noithanh-suggest",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "noido-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "area-nodata",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "comrang-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "quan-nuoc",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "xadan-buffet",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c13-add-named-dish",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c14-add-kind",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c16-add-from-list",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c17-drink-and-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c19-two-dishes-one-meal",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c20-kind-on-a-day",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c21-replace-and-remove",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c128-replace-one",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c131-korean",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c131-budget-more",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "noRepeat@74: com ga sot tieu×2|to ngon mieng (gio tai, moc gion, dau chien)×2|luoi vit trung khanh×2",
+   "noRepeat@75: tom hum nuong pho mai×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c109-spicy-after-specialty",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "list: lines=0",
+   "notFromOffered: items=7 fromOffered=0",
+   "noRepeat@76: tom hum nuong pho mai×2",
+   "noRepeat@77: oc huong hap sa×2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c-extend-then-budget",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c-province-names",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c-province-hanoi",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c182-community-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c187-suggest-then-plan",
+  "parent": "merged-5-58",
+  "pass": true,
+  "why": []
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c189-web-plan-edit",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 87: HTTP 401 UNAUTHORIZED",
+   "turn 88: HTTP 401 UNAUTHORIZED",
+   "turn 89: HTTP 401 UNAUTHORIZED",
+   "turn 90: HTTP 401 UNAUTHORIZED",
+   "webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false",
+   "replace:1/lunch: othersKept=true was=Cơm gà xào gừng now=Cơm gà xào gừng",
+   "remove:2/dinner: othersKept=true was=Mỳ trộn hàn quốc now=Mỳ trộn hàn quốc"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c179-web-plan-3days",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 91: HTTP 401 UNAUTHORIZED",
+   "webSchedule3: items=9 label=false days=0 mealLines=0 repeats=0 webFailed=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c182-web-text-trigger",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 92: HTTP 401 UNAUTHORIZED",
+   "webList: label=false places=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c180-hungyen-web",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 93: HTTP 401 UNAUTHORIZED",
+   "webNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c174-hungyen-nodata",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 94: HTTP 401 UNAUTHORIZED",
+   "aiNoData: ai=false catalogDishes=0 web=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c168-sontay-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 95: HTTP 401 UNAUTHORIZED",
+   "nearSonTay: items=9 far=9 breakfast=3 km=43.1,41.3,41.1,38.4,41.0,36.4,41.8,38.6,37.2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c168-sontay-drop-breakfast",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 96: HTTP 401 UNAUTHORIZED",
+   "turn 97: HTTP 401 UNAUTHORIZED",
+   "noBreakfast: items=9 far=9 breakfast=3 km=43.1,41.3,41.1,38.4,41.0,36.4,41.8,38.6,37.2"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c178-hoguom-dinner",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 98: HTTP 401 UNAUTHORIZED",
+   "nearHoGuom: dishes=0 far=0"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-itinerary",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 99: HTTP 401 UNAUTHORIZED",
+   "turn 100: HTTP 401 UNAUTHORIZED",
+   "turn 101: HTTP 401 UNAUTHORIZED",
+   "itinerary191: day1=3 far1=0 km1=1.7,1.7,2.1 day2=3 far2=0 day3=3 | "
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-hungyen-plan",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 102: HTTP 401 UNAUTHORIZED",
+   "turn 103: HTTP 401 UNAUTHORIZED",
+   "turn 104: HTTP 401 UNAUTHORIZED",
+   "noDataKeep: kept=true newDraft=false angiChars=0 web=false | "
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-community",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 105: HTTP 401 UNAUTHORIZED",
+   "turn 106: HTTP 401 UNAUTHORIZED",
+   "turn 107: HTTP 401 UNAUTHORIZED",
+   "likesPlan: basis=personalized items=9 liked=1 total=447000 ids=221,245,292,463,872,896,912,951,1014"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-people",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 108: HTTP 401 UNAUTHORIZED",
+   "turn 109: HTTP 401 UNAUTHORIZED",
+   "turn 110: HTTP 401 UNAUTHORIZED",
+   "likesPlan: basis=personalized items=9 liked=1 total=447000 ids=221,245,292,463,872,896,912,951,1014"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c191-budget-suggest",
+  "parent": "merged-5-58",
+  "pass": false,
+  "why": [
+   "reply is empty",
+   "turn 111: HTTP 401 UNAUTHORIZED",
+   "turn 112: HTTP 401 UNAUTHORIZED",
+   "turn 113: HTTP 401 UNAUTHORIZED",
+   "askBudget: dishes=0 claimsFit=false saysNoLimit=false | ",
+   "budgetNoAi: dishes=0 priced=0 ai=false"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "c193-replay-newuser",
+  "pass": false,
+  "why": [
+   "check hnDishes#2: dishes=0",
+   "check planOk#2: newDraft=false items=9 days=3 repeats= total=938000 | Mình tìm được vài gợi ý ở Hà Nội nhé:\n(Bạn chưa có hồ sơ khẩu vị nên chưa có nhóm hợp khẩu vị riêng; làm khảo sát khẩu v",
+   "hnDishes#2: dishes=0",
+   "planOk#2: newDraft=false items=9 days=3 repeats= total=938000 | Mình tìm được vài gợi ý ở Hà Nội nhé:\n(Bạn chưa có hồ sơ khẩu vị nên chưa có nhóm hợp khẩu vị riêng; làm khảo sát khẩu v"
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-provinces-newuser",
+  "pass": false,
+  "why": [
+   "check noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa xác định được khu vực Huế để tìm món đặc sản trên ANGI. Bạn có thể nêu quận hoặc địa điểm cụ thể ở Huế để mình tìm lại nhé.",
+   "noData:hue: catalogDishes=0 mentions=true ai=false | Mình chưa xác định được khu vực Huế để tìm món đặc sản trên ANGI. Bạn có thể nêu quận hoặc địa điểm cụ thể ở Huế để mình tìm lại nhé."
+  ]
+ },
+ {
+  "version": "v50",
+  "repeat": 1,
+  "scenario": "chain-budget-newuser",
+  "pass": false,
+  "why": [
+   "check budgetUp:2000000: newDraft=true before=855000 after=1500000 repeats=oc huong hap sa×2 | Mình cập nhật lịch theo ngân sách mới nhé. Có hai bữa sáng chưa có món vì lựa chọn gần các bữa khác nhất vẫn cách khá xa",
+   "check keepUp: newDraft=true before=1500000 after=1500000 repeats=oc huong hap sa×2 | Hai bữa sáng ngày 2 và ngày 3 đang để trống vì quanh các bữa khác không có quán đủ gần; món gần nhất lần lượt cách 33,1 ",
+   "check noRepeat@2: oc huong hap sa×2",
+   "check noRepeat@3: oc huong hap sa×2",
+   "budgetUp:2000000: newDraft=true before=855000 after=1500000 repeats=oc huong hap sa×2 | Mình cập nhật lịch theo ngân sách mới nhé. Có hai bữa sáng chưa có món vì lựa chọn gần các bữa khác nhất vẫn cách khá xa",
+   "keepUp: newDraft=true before=1500000 after=1500000 repeats=oc huong hap sa×2 | Hai bữa sáng ngày 2 và ngày 3 đang để trống vì quanh các bữa khác không có quán đủ gần; món gần nhất lần lượt cách 33,1 ",
+   "noRepeat@2: oc huong hap sa×2",
+   "noRepeat@3: oc huong hap sa×2"
+  ]
+ }
+]

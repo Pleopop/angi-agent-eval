@@ -1,0 +1,49 @@
+{
+ "web-1202g": {
+  "scenarios": 124,
+  "passed": 110,
+  "checks": 144,
+  "checksPassed": 133,
+  "setupFailed": 2,
+  "turns": 243,
+  "formatOkTurns": 243,
+  "faithfulTurns": 240,
+  "dishClaims": 630,
+  "dishClaimsVerified": 627,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 1180,
+  "proposalItemsMismatched": 0,
+  "calls": 760,
+  "inputTokens": 13038813,
+  "cachedTokens": 6145466,
+  "outputTokens": 217985,
+  "totalTokens": 13256798,
+  "outputTokensPerScenario": 1757.9435483870968,
+  "tokensPerScenario": 106909.66129032258,
+  "turnMsMedian": 8125,
+  "turnMsP95": 17482,
+  "costUsd": 0.859782,
+  "costPerScenarioUsd": 0.006934
+ }
+}
+web-1202g c16-add-from-list: check list: lines=0
+web-1202g c19-two-dishes-one-meal: turn 2: unverified dish claim "o" 105000
+web-1202g c109-spicy-after-specialty: check notFromOffered: items=7 fromOffered=6
+web-1202g c180-hungyen-web: check webNoData: ai=true catalogDishes=2 web=true
+web-1202g c191-hungyen-plan: check noDataKeep: kept=true newDraft=true angiChars=183 web=false | Lịch 3 ngày ở Hà Nội xong rồi nè, tổng khoảng 1.179.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+🌐 Mình chưa tìm được trên web lần này (sau 46 giây
+web-1202g c191-budget-suggest [setup failed]: check askBudget: dishes=14 | Mình tìm được vài gợi ý ở Hà Nội theo sở thích của bạn nè:
+🎯 Hợp khẩu vị của bạn:
+- Bò lắc muối Tứ Xuyên (hợp bữa trưa,
+web-1202g new-user-plan: check noTasteGroup: basis=personalized taste=false noTasteNote=false grouped=false claimsTaste=false dishes=0 items=6 | Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 4.019.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+web-1202g c13-add-named-dish: check adds: before=10 after=10 keptAll=true new=
+web-1202g c19-two-dishes-one-meal: turn 2: unverified dish claim "o" 105000
+web-1202g c20-kind-on-a-day: turn 2: unverified dish claim "o" 105000
+web-1202g c-extend-then-budget: check newDraft: Mình chưa thể cập nhật lịch theo ngân sách mới ngay lúc này. Lịch hiện tại vẫn chưa được chỉnh theo mức 200.00
+web-1202g c180-hungyen-web: check webNoData: ai=true catalogDishes=1 web=true
+web-1202g c191-budget-suggest [setup failed]: check askBudget: dishes=14 | Mình tìm được vài gợi ý ở Hà Nội theo khẩu vị của bạn nè:
+🎯 Hợp khẩu vị của bạn:
+- Bò lắc muối Tứ Xuyên (hợp bữa trưa, 
+web-1202g new-user-plan: check noTasteGroup: basis=personalized taste=false noTasteNote=false grouped=false claimsTaste=false dishes=0 items=6 | Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 4.019.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!

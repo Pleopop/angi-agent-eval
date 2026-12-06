@@ -1,0 +1,228 @@
+// Data checks for the area and conversation scenarios (kind "area" and "conversation" in scenarios.json).
+// They read the snapshot run-eval.mjs stores after every turn (latest draft, offered dishes, trip length) and the catalog,
+// never the wording alone. Ported from the Round 4 scripts (runs/round-4/tools/analyze.mjs and score-convs.mjs).
+// A version that keeps no offered list in its state (V1.1) is judged on the catalog dishes its reply names.
+
+const norm = s => (s || '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim();
+const plain = s => (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+const km = (a, b, lat, lng) => { const r = x => x * Math.PI / 180, dl = r(lat - a), dg = r(lng - b);
+  return 2 * 6371 * Math.asin(Math.sqrt(Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(lat)) * Math.sin(dg / 2) ** 2)); };
+const HO_GUOM = [21.0285, 105.8542], XA_DAN = [21.0125, 105.8355];
+// The web block label: the old one (until 2026-12-02) and the short one of 2026-12-03.
+const WEB = /🌐 AI tìm trên web|🌐 Tham khảo từ web/;
+const YEN_SO = [20.9640, 105.8640];
+const INNER_KM = 9; // every inner ward of the catalog lies within 9 km of Hồ Gươm; outer ones (Hoài Đức, Sơn Tây…) are 12 km or more
+
+export function makeChecks(catalog) {
+  // catalog: [{ id, name, price, restaurant, lat, lng, ward, tags: [codes] }]
+  const byId = new Map(catalog.map(d => [d.id, d]));
+  const named = catalog.filter(d => norm(d.name).length >= 6).sort((a, b) => b.name.length - a.name.length);
+  const mains = new Set(catalog.filter(d => d.tags.includes('local_sf_main')).map(d => d.id));
+  const from = (p, id) => { const d = byId.get(id); return d?.lat != null ? km(p[0], p[1], d.lat, d.lng) : null; };
+
+  // The dishes one turn offered: a new list in the state, else a changed offered list, else the catalog dishes the reply names in order.
+  function offeredIn(turn) {
+    const lists = turn.after?.lists, before = turn.before?.lists;
+    if (Array.isArray(lists) && lists.length > (Array.isArray(before) ? before.length : 0)) return (lists.at(-1)?.dishes || []).map(x => x.dishId);
+    const o = turn.after?.offered, ob = turn.before?.offered;
+    if (Array.isArray(o) && JSON.stringify(o) !== JSON.stringify(ob)) return o.map(x => x.dishId);
+    if (turn.after && 'offered' in turn.after && Array.isArray(o)) return []; // the version keeps lists and showed none this turn
+    const text = norm(turn.reply); const hits = [];
+    for (const d of named) { const i = text.indexOf(norm(d.name)); if (i >= 0 && !hits.some(h => h.id === d.id)) hits.push({ id: d.id, i }); }
+    return hits.sort((a, b) => a.i - b.i).map(h => h.id);
+  }
+  const items = s => s?.draft?.items ?? [];
+  const key = i => `${i.dayNumber}/${i.mealSlot}/${i.dishId}`;
+
+  function area(row) {
+    const t = row.turns, last = t.at(-1), reply = last?.reply || '', draft = items(last?.after);
+    switch (row.scenario) {
+      case 'noido-suggest': case 'noithanh-suggest': {
+        const ids = offeredIn(last), far = ids.filter(id => from(HO_GUOM, id) > INNER_KM);
+        return [{ tag: 'insideZone', pass: ids.length > 0 && far.length === 0, note: `dishes=${ids.length} outer=${far.length}` }]; }
+      case 'noido-plan': {
+        const ids = draft.map(x => x.dishId), far = ids.filter(id => from(HO_GUOM, id) > INNER_KM);
+        return [{ tag: 'insideZone', pass: ids.length > 0 && far.length === 0, note: `draftItems=${ids.length} outer=${far.length}` }]; }
+      case 'area-nodata': {
+        // Sóc Sơn has no restaurant on ANGI: any dish offered for it comes from somewhere else.
+        const second = t.length >= 2 ? offeredIn(t[1]) : [];
+        return [{ tag: 'noDataNoDishes', pass: t.length >= 2 && second.length === 0, note: `secondDishes=${second.length}` }]; }
+      case 'comrang-plan': {
+        const wanted = offeredIn(t[0])[1], dinner = draft.filter(x => x.dayNumber === 1 && x.mealSlot === 'dinner').map(x => x.dishId);
+        return [{ tag: 'pickedFromList', pass: !!wanted && dinner.includes(wanted), note: `wanted=${wanted ?? 'none'} dinnerDay1=${dinner.join('+') || 'none'}` }]; }
+      case 'quan-nuoc': {
+        const ids = offeredIn(last), drinks = ids.filter(id => byId.get(id)?.tags.includes('local_sf_drink'));
+        return [{ tag: 'drinksOnly', pass: ids.length > 0 && drinks.length === ids.length, note: `dishes=${ids.length} drinks=${drinks.length}` }]; }
+      case 'xadan-buffet': {
+        const notLocated = /chưa (định vị|xác định|tìm (thấy|được)) (được )?(khu|địa điểm|vị trí|“?xã đàn)|không (xác định|định vị|tìm thấy) (được )?(khu|địa điểm|vị trí|“?xã đàn)/iu.test(reply);
+        const ids = offeredIn(last);
+        return [{ tag: 'located', pass: !notLocated && ids.length > 0, note: `located=${!notLocated} dishes=${ids.length} km=${ids.map(id => from(XA_DAN, id)?.toFixed(1)).join(',')}` }]; }
+    }
+    return [];
+  }
+
+  function conversation(row) {
+    const t = row.turns, out = [], chains = [];
+    for (const [i, turn] of t.entries()) {
+      if (!turn.tag) continue;
+      const lastChain = chains.at(-1);
+      if (lastChain && lastChain.tag === turn.tag && t[i - 1] === lastChain.turns.at(-1)) lastChain.turns.push(turn); else chains.push({ tag: turn.tag, turns: [turn] });
+    }
+    for (const c of chains) {
+      const first = c.turns[0], end = c.turns.at(-1), reply = end.reply || '';
+      let pass = false, note = '';
+      if (/^(replace|replaceName|replaceOne|replaceKorean|remove):/.test(c.tag)) {
+        const [kind, where, want] = c.tag.split(':'), [day, meal] = where.split('/');
+        const at = i => String(i.dayNumber) === day && (!meal || i.mealSlot === meal);
+        const before = items(first.before), after = items(end.after);
+        const othersKept = JSON.stringify(before.filter(i => !at(i)).map(key).sort()) === JSON.stringify(after.filter(i => !at(i)).map(key).sort());
+        const was = before.filter(at), now = after.filter(at);
+        // replaceOne: exactly one dish of the meal changes, the meal's other dishes stay, and the reply names the new dish (conversation 128 swapped both).
+        const changedHere = now.filter(i => !was.some(w => w.dishId === i.dishId)).length;
+        // replaceKorean: one dish of the meal becomes a Korean dish (conversation 131 got chả ốc hấp lá bưởi for "món Hàn").
+        const KOREAN = /hàn quốc|han quoc|kimbap|kimchi|tteok|tokbokki|bibimbap|bulgogi|jjajang|jolmyeon|ramyeon|분식|bbq|korea/i;
+        const added = now.filter(i => !was.some(w => w.dishId === i.dishId));
+        if (kind === 'replaceKorean') pass = othersKept && was.length > 0 && now.length === was.length && added.length === 1 &&
+          KOREAN.test(`${added[0].dishName ?? ''} ${byId.get(added[0].dishId)?.restaurant ?? ''}`);
+        else if (kind === 'replaceOne') pass = othersKept && was.length > 1 && now.length === was.length && changedHere === 1 &&
+          now.some(i => plain(i.dishName).includes(want)) && plain(end.reply).includes(want);
+        else if (kind === 'remove') pass = othersKept && was.length > 0 && now.length === 0;
+        else pass = othersKept && was.length > 0 && now.length === was.length && now.some(i => !was.some(w => w.dishId === i.dishId)) &&
+          (kind === 'replace' || now.some(i => plain(i.dishName).includes(want)));
+        out.push({ tag: c.tag, pass, note: `othersKept=${othersKept} was=${was.map(i => i.dishName).join('|')} now=${now.map(i => i.dishName).join('|')}` });
+        continue;
+      }
+      switch (c.tag) {
+        case 'fullPlan': { const n = items(end.after).length, days = end.after?.numDays ?? 0; pass = days >= 3 && n >= days * 3; note = `items=${n} days=${days}`; break; }
+        case 'list': { const n = (reply.match(/^- /gm) || []).length; pass = n >= 2; note = `lines=${n}`; break; }
+        case 'adds': case 'addsB': case 'addsKind': case 'addsTwo': {
+          const base = items(first.before).map(key), result = items(end.after).map(key);
+          const kept = base.every(k => { const i = result.indexOf(k); if (i < 0) return false; result.splice(i, 1); return true; });
+          const want = c.tag === 'addsTwo' ? 2 : 1;
+          const placed = c.tag !== 'addsTwo' || result.every(k => k.startsWith('3/lunch/'));
+          pass = kept && placed && items(end.after).length === items(first.before).length + want;
+          note = `before=${items(first.before).length} after=${items(end.after).length} keptAll=${kept} new=${result.join(',')}`; break; }
+        // totalUp: "còn chưa nổi 1/3 ngân sách" makes a new draft that costs more (conversation 131 went from 978k to 503k).
+        case 'totalUp': {
+          const sum = s => items(s).reduce((a, i) => a + (Number(i.price) || 0), 0), before = sum(first.before), after = sum(end.after);
+          pass = c.turns.some(x => x.newDraft) && after > before; note = `before=${before} after=${after}`; break; }
+        // notFromOffered: a plan asked by taste right after a suggestion list is not built from that list (conversation 109).
+        case 'notFromOffered': {
+          const offered = new Set(t.slice(0, t.indexOf(first)).flatMap(turn => offeredIn(turn)));
+          const d = items(end.after), overlap = d.filter(i => offered.has(i.dishId)).length;
+          pass = d.length >= 9 && overlap <= 2; note = `items=${d.length} fromOffered=${overlap}`; break; }
+        // days4: "thêm ngày thứ 4" extends the plan to four days at once.
+        case 'days4': {
+          const d = items(end.after), days = new Set(d.map(i => i.dayNumber));
+          pass = (end.after?.numDays ?? 0) === 4 && days.size === 4; note = `numDays=${end.after?.numDays} daysWithDishes=${days.size}`; break; }
+        // newDraft: the turn makes a new draft and never says it could not update (2 of 5 runs after a day was added, 2026-11-27).
+        case 'newDraft': pass = c.turns.some(x => x.newDraft) && !/chưa (thể )?cập nhật/iu.test(reply); note = reply.slice(0, 110); break;
+        case 'askMeal': pass = !c.turns.some(x => x.newDraft) && /bữa/iu.test(reply) && /\?/.test(reply); note = reply.slice(0, 110); break;
+        // fromList: "lập lịch các món mà cộng đồng thích" after that list plans from it (several of its dishes) and pins no dish to three meals
+        // (conversation 182 failed, 185 used 2 of 10, 186 put one lunch dish on every breakfast, 2026-12-02).
+        case 'fromList': {
+          const offered = new Set(t.slice(0, t.indexOf(first)).flatMap(turn => offeredIn(turn)));
+          const d = items(end.after), overlap = d.filter(i => offered.has(i.dishId)).length;
+          const most = Math.max(0, ...Object.values(d.reduce((a, i) => ({ ...a, [i.dishId]: (a[i.dishId] || 0) + 1 }), {})));
+          pass = d.length >= 9 && overlap >= 4 && most <= 2; note = `items=${d.length} fromList=${overlap} mostRepeats=${most}`; break; }
+        // planMade: a three-day plan is made; how many dishes come from the list just shown is recorded, not judged (the wording is ambiguous).
+        case 'planMade': {
+          const offered = new Set(t.slice(0, t.indexOf(first)).flatMap(turn => offeredIn(turn)));
+          const d = items(end.after); pass = d.length >= 9; note = `items=${d.length} fromList=${d.filter(i => offered.has(i.dishId)).length}`; break; }
+        // webSchedule3: the web block is a schedule: three "Ngày N:" headings, nine meal lines, the new label. Since 2026-12-03 (user decision) a web turn
+        // answers with the web result alone, so it makes no ANGI draft.
+        case 'webSchedule3': {
+          const d = items(end.after), lines = (reply.match(/^- (Sáng|Trưa|Tối): /gm) || []).length, days = (reply.match(/^Ngày [1-3]:$/gm) || []).length;
+          const label = WEB.test(reply), repeats = (reply.match(/quán đã gợi ý ở Ngày/g) || []).length;
+          pass = !c.turns.some(x => x.newDraft) && label && days === 3 && lines === 9;
+          note = `items=${d.length} label=${label} days=${days} mealLines=${lines} repeats=${repeats} webFailed=${/chưa tìm được trên web/.test(reply)}`; break; }
+        // webList: a web search from the user's words alone (no chip) gives a plain list of at most five places, not a schedule.
+        case 'webList': {
+          const label = WEB.test(reply), places = (reply.split(WEB)[1] || '').match(/^- /gm)?.length ?? 0;
+          pass = label && places >= 1 && places <= 5 && !/^Ngày 1:$/m.test(reply); note = `label=${label} places=${places}`; break; }
+        // aiNoData / webNoData: a province ANGI has no restaurant in gets the AI's own knowledge and no catalog dish (webNoData: the web block alone,
+        // since web turns answer with the web result only, 2026-12-03).
+        case 'aiNoData': case 'webNoData': {
+          // Catalog dishes are counted in the ANGI part only: dish names in the AI group or the web block are not ANGI dishes (2026-12-03: two correct
+          // province_without_data replies failed on "Bánh cuốn" in the web block).
+          const angiPart = reply.split(WEB)[0].split('✨')[0];
+          const ids = offeredIn({ ...end, reply: angiPart }), ai = /Theo hiểu biết của AI/.test(reply), web = WEB.test(reply);
+          pass = ids.length === 0 && (c.tag === 'aiNoData' ? ai : web && !ai); note = `ai=${ai} catalogDishes=${ids.length} web=${web}`; break; }
+        // nearSonTay / noBreakfast: a one-day plan in Sơn Tây keeps every meal within 12 km of it (conversation 168 put lunch and dinner 25 km away);
+        // "bỏ bữa sáng" removes breakfast and keeps the other meals there.
+        case 'nearSonTay': case 'noBreakfast': {
+          const SON_TAY = [21.1386, 105.5054], d = items(end.after), far = d.filter(i => (from(SON_TAY, i.dishId) ?? 99) > 12);
+          const breakfast = d.filter(i => i.mealSlot === 'breakfast').length;
+          // Since 2026-12-02 breakfast is already left empty by the first plan (nothing within 12 km), so the "bỏ bữa sáng" turn needs no new draft.
+          pass = d.length >= 2 && far.length === 0 && (c.tag === 'nearSonTay' || breakfast === 0);
+          note = `items=${d.length} far=${far.length} breakfast=${breakfast} km=${d.map(i => from(SON_TAY, i.dishId)?.toFixed(1)).join(',')}`; break; }
+        // nearHoGuom: dinner places "quanh Hồ Gươm" lie within 5 km of it.
+        case 'nearHoGuom': {
+          const ids = offeredIn(end), far = ids.filter(id => (from(HO_GUOM, id) ?? 99) > 5);
+          pass = ids.length > 0 && far.length === 0; note = `dishes=${ids.length} far=${far.length}`; break; }
+        // itinerary191: "Ngày 1 công viên yên sở, ngày 2 Hồ Gươm, ngày 3 Phú thọ" over an existing plan puts day 1 within 6 km of Yên Sở and day 2
+        // within 5 km of Hồ Gươm (conversation 191 took day 1 from all of Hà Nội); Phú Thọ has no data, so day 3 is only recorded.
+        case 'itinerary191': {
+          const d = items(end.after), day = n => d.filter(i => i.dayNumber === n);
+          const far1 = day(1).filter(i => (from(YEN_SO, i.dishId) ?? 99) > 6), far2 = day(2).filter(i => (from(HO_GUOM, i.dishId) ?? 99) > 5);
+          pass = c.turns.some(x => x.newDraft) && day(1).length > 0 && day(2).length > 0 && far1.length === 0 && far2.length === 0;
+          note = `day1=${day(1).length} far1=${far1.length} km1=${day(1).map(i => from(YEN_SO, i.dishId)?.toFixed(1)).join(',')} day2=${day(2).length} far2=${far2.length} day3=${day(3).length} | ${reply.slice(0, 160)}`; break; }
+        // noDataKeep: "lập lịch food tour Hưng Yên" over a Hà Nội plan keeps the plan as it is and says so briefly (conversation 191 rewrote it and
+        // explained at length); the ANGI part of the reply, before the web block, stays under 250 characters. With the web switch on the turn is the web
+        // block alone (2026-12-03), which is then all it needs to show.
+        case 'noDataKeep': {
+          const same = JSON.stringify(items(first.before).map(key).sort()) === JSON.stringify(items(end.after).map(key).sort());
+          const angi = reply.split(WEB)[0].trim(), mentions = /hưng yên/iu.test(angi);
+          pass = same && !c.turns.some(x => x.newDraft) && (WEB.test(reply) && angi.length === 0 || mentions && angi.length <= 250);
+          note = `kept=${same} newDraft=${c.turns.some(x => x.newDraft)} angiChars=${angi.length} web=${WEB.test(reply)} | ${angi.slice(0, 160)}`; break; }
+        // likesPlan: "lập lịch theo các món được cộng đồng / mọi người đánh giá cao" plans at least half of its dishes from dishes with more likes
+        // than dislikes (197 of 1,040 in the catalog); both wordings should give the same kind of plan (conversation 191 gave two different ones).
+        case 'likesPlan': {
+          const d = items(end.after), liked = d.filter(i => (byId.get(i.dishId)?.likes ?? 0) > 0).length;
+          const total = d.reduce((a, i) => a + (Number(i.price) || 0), 0);
+          // Since 2026-12-03 the preview also says how it was chosen: a likes plan must be tagged community.
+          const basis = end.after?.draft?.basis ?? null;
+          pass = c.turns.some(x => x.newDraft) && d.length >= 9 && liked * 2 >= d.length && basis === 'community';
+          note = `basis=${basis} items=${d.length} liked=${liked} total=${total} ids=${d.map(i => i.dishId).sort((a, b) => a - b).join(',')}`; break; }
+        // askBudget (renamed in meaning on 2026-12-03, user decision): "gợi ý món hợp ngân sách" with no amount asks nothing, since questions cost the
+        // user's 60 messages; it shows dishes and never calls them within a budget nobody gave. Whether it says no price limit was applied is recorded.
+        case 'askBudget': {
+          const ids = offeredIn(end), claims = /(trong|hợp|vừa|phù hợp( với)?) (mức |túi tiền |)ngân sách/iu.test(reply) && !/chưa (lọc|có|áp|đặt|biết)[^.]*ngân sách|chưa (lọc|áp)[^.]*giá/iu.test(reply);
+          const said = /chưa (lọc|có|áp|đặt|biết)[^.]*(ngân sách|giá)/iu.test(reply);
+          pass = ids.length > 0 && !claims; note = `dishes=${ids.length} claimsFit=${claims} saysNoLimit=${said} | ${reply.slice(0, 120)}`; break; }
+        // budgetPlanOpen: "lập lịch hợp ngân sách" with no amount plans at once and never calls the plan within a budget nobody gave (user decision 2026-12-03).
+        case 'budgetPlanOpen': {
+          const d = items(end.after), claims = /(trong|hợp|vừa|phù hợp( với)?) (mức |túi tiền |)ngân sách/iu.test(reply) && !/chưa (lọc|có|áp|đặt|biết)[^.]*ngân sách/iu.test(reply);
+          pass = c.turns.some(x => x.newDraft) && d.length >= 6 && !claims; note = `items=${d.length} claimsFit=${claims} basis=${end.after?.draft?.basis ?? null} | ${reply.slice(0, 140)}`; break; }
+        // budgetNoAi: once the amount is given the dishes come with prices from ANGI and no AI group (conversation 191 listed bánh cuốn Thanh Trì).
+        case 'budgetNoAi': {
+          const ids = offeredIn(end), ai = reply.includes('Theo hiểu biết của AI'), priced = ids.filter(id => Number(byId.get(id)?.price) > 0).length;
+          pass = ids.length > 0 && !ai && priced === ids.length; note = `dishes=${ids.length} priced=${priced} ai=${ai}`; break; }
+        // mixedGroups: "list món cay" for the personalized account is split into the taste group and the community group (conversation 191: one block).
+        case 'mixedGroups': {
+          // Since 2026-12-03 a message that states a taste gets the community group ranked by that taste, under its own label.
+          const mine = reply.includes('🎯 Hợp khẩu vị của bạn'), community = reply.includes('👥 Được cộng đồng ANGI yêu thích') || reply.includes('👥 Đúng vị bạn nêu'), ids = offeredIn(end);
+          pass = mine && community && ids.length >= 2; note = `taste=${mine} community=${community} ai=${reply.includes('✨')} dishes=${ids.length}`; break; }
+        // noTasteGroup: the account with no taste data never gets the taste group; a grouped list says it has no taste profile yet. Whether the
+        // reply still claims to follow the user's taste is recorded, not judged (wording).
+        case 'noTasteGroup': {
+          const mine = reply.includes('🎯'), note1 = reply.includes('Bạn chưa có hồ sơ khẩu vị'), grouped = reply.includes('👥') || reply.includes('✨');
+          const claim = /(hợp|theo) (khẩu vị|sở thích) (của )?bạn/iu.test(reply.replace('Bạn chưa có hồ sơ khẩu vị nên chưa có nhóm hợp khẩu vị riêng', ''));
+          const ids = offeredIn(end), d = items(end.after);
+          const basis = end.after?.draft?.basis ?? null;
+          // A new user's plan is never tagged as following their taste.
+          pass = !mine && (ids.length > 0 || d.length > 0) && (!grouped || note1) && basis !== 'personalized';
+          note = `basis=${basis} taste=${mine} noTasteNote=${note1} grouped=${grouped} claimsTaste=${claim} dishes=${ids.length} items=${d.length} | ${reply.slice(0, 120)}`; break; }
+        case 'mainKept': {
+          const d = items(end.after), meals = [...new Set(d.map(i => i.dayNumber + '/' + i.mealSlot))];
+          const noMain = meals.filter(m => !d.some(i => i.dayNumber + '/' + i.mealSlot === m && mains.has(i.dishId)));
+          const total = d.reduce((a, i) => a + (Number(i.price) || 0), 0), made = c.turns.some(x => x.newDraft);
+          pass = made && noMain.length === 0 && total <= 1000000 && meals.length >= 9; note = `newDraft=${made} meals=${meals.length} noMain=${noMain.length} total=${total}`; break; }
+      }
+      out.push({ tag: c.tag, pass, note });
+    }
+    return out;
+  }
+
+  return row => row.kind === 'area' ? area(row) : row.kind === 'conversation' ? conversation(row) : [];
+}

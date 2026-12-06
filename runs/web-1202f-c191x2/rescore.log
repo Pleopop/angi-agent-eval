@@ -1,0 +1,33 @@
+{
+ "web-1202f": {
+  "scenarios": 18,
+  "passed": 14,
+  "checks": 20,
+  "checksPassed": 15,
+  "setupFailed": 0,
+  "turns": 36,
+  "formatOkTurns": 36,
+  "faithfulTurns": 36,
+  "dishClaims": 74,
+  "dishClaimsVerified": 74,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 138,
+  "proposalItemsMismatched": 0,
+  "calls": 97,
+  "inputTokens": 1571239,
+  "cachedTokens": 1048291,
+  "outputTokens": 34544,
+  "totalTokens": 1605783,
+  "outputTokensPerScenario": 1919.111111111111,
+  "tokensPerScenario": 89210.16666666667,
+  "turnMsMedian": 8508,
+  "turnMsP95": 18707,
+  "costUsd": 0.08005,
+  "costPerScenarioUsd": 0.004447
+ }
+}
+web-1202f c191-budget-suggest: check askBudget: dishes=0 | Bạn muốn mình gợi ý món ở khu vực nào?; check budgetNoAi: dishes=0 priced=0 ai=false
+web-1202f c191-spicy-list: check mixedGroups: taste=false community=true ai=true dishes=11
+web-1202f c191-budget-suggest: check budgetNoAi: dishes=0 priced=0 ai=false
+web-1202f c191-spicy-list: check mixedGroups: taste=false community=true ai=true dishes=12

@@ -1,0 +1,34 @@
+{
+ "web-1202f": {
+  "scenarios": 18,
+  "passed": 15,
+  "checks": 20,
+  "checksPassed": 17,
+  "setupFailed": 2,
+  "turns": 38,
+  "formatOkTurns": 38,
+  "faithfulTurns": 38,
+  "dishClaims": 145,
+  "dishClaimsVerified": 145,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 138,
+  "proposalItemsMismatched": 0,
+  "calls": 119,
+  "inputTokens": 2020123,
+  "cachedTokens": 1110993,
+  "outputTokens": 40356,
+  "totalTokens": 2060479,
+  "outputTokensPerScenario": 2242,
+  "tokensPerScenario": 114471.05555555556,
+  "turnMsMedian": 8327,
+  "turnMsP95": 17657,
+  "costUsd": 0.122201,
+  "costPerScenarioUsd": 0.006789
+ }
+}
+web-1202f c191-budget-suggest [setup failed]: check askBudget: dishes=10 | Mình tìm được vài món đặc trưng Hà Thành hợp khẩu vị của bạn trong mức ngân sách tham khảo nè:
+- Ếch Om Chuối Đậu (hợp b
+web-1202f c191-budget-suggest [setup failed]: check askBudget: dishes=13 | Mình chưa biết bạn muốn giới hạn ở mức giá nào, nên danh sách này chưa được lọc theo ngân sách nhé.
+🎯 Hợp khẩu vị của b
+web-1202f c191-spicy-list: check mixedGroups: taste=false community=true ai=true dishes=14

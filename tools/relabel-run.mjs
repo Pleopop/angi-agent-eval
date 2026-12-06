@@ -7,7 +7,7 @@ import fs from 'node:fs';
 const [runId, spec = 'v30=luna,v31=haiku,v40=gemini'] = process.argv.slice(2);
 const dir = `E:/ANGI-Agent-Eval/runs/${runId}`;
 const map = Object.fromEntries(spec.split(',').map(p => p.split('=')));
-const ports = { v11: 5201, v20: 5202, v30: 5203, v31: 5204, v40: 5205 };
+const ports = { v11: 5201, v20: 5202, v30: 5203, v31: 5204, v40: 5205, v50: 5206 };
 const info0 = JSON.parse(fs.readFileSync(`${dir}/run-info.json`, 'utf8').replace(/^\uFEFF/, ''));
 if (info0.slots) { console.log(`${runId}: already relabelled`); process.exit(0); }
 
