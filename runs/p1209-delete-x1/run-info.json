@@ -1,0 +1,19 @@
+﻿{
+    "runId":  "p1209-delete-x1",
+    "startedAt":  "2026-12-09T22:53:15.9263701+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "p1209-delete-day",
+                      "p1209-delete-day2"
+                  ],
+    "repeats":  1,
+    "tokenCap":  1500000,
+    "build":  "build\\wt-1209-place-b"
+}

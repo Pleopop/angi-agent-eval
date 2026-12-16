@@ -1,0 +1,23 @@
+﻿{
+    "runId":  "c247-1210-x1",
+    "startedAt":  "2026-12-10T23:01:55.3287925+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "c247-spicy-takeback",
+                      "c247-swap-lunch-dinner",
+                      "c247-replace-all",
+                      "c247-hue",
+                      "c247-danang",
+                      "c247-saigon-title"
+                  ],
+    "repeats":  1,
+    "tokenCap":  2000000,
+    "build":  "build\\wt-1210-c247"
+}

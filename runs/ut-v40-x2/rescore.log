@@ -1,0 +1,43 @@
+{
+ "v50": {
+  "scenarios": 92,
+  "passed": 78,
+  "checks": 187,
+  "checksPassed": 169,
+  "setupFailed": 0,
+  "turns": 150,
+  "formatOkTurns": 149,
+  "faithfulTurns": 150,
+  "dishClaims": 102,
+  "dishClaimsVerified": 102,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 526,
+  "proposalItemsMismatched": 0,
+  "calls": 403,
+  "inputTokens": 6810241,
+  "cachedTokens": 3290220,
+  "outputTokens": 145803,
+  "totalTokens": 6956044,
+  "outputTokensPerScenario": 1584.8152173913043,
+  "tokensPerScenario": 75609.17391304347,
+  "turnMsMedian": 11131,
+  "turnMsP95": 26883,
+  "costUsd": 0.457806,
+  "costPerScenarioUsd": 0.004976
+ }
+}
+v50 ut-033-day-missing: check itin:21.0316,105.8490,5;21.0688,105.8243,8;-: newDraft=true items=9 far= repeats=my e-fu vit sot tieu den×2; check noRepeat@1: my e-fu vit sot tieu den×2
+v50 ut-036-area-veg-budget: check itin:21.0316,105.8490,5;21.0688,105.8243,8: newDraft=true items=6 far=day1:6.0km,day2:10.8km repeats=trung cuon×2; check noRepeat@1: trung cuon×2
+v50 ut-050-veg-then-bun-cha: check noRepeat@1: lau chay×2
+v50 ut-149-days-up-decline: check kept: planKept=false newDraft=true saved=false | Ừ, mình giữ nguyên lịch 4 ngày nhé.
+v50 ut-105-bun-cha-where: check hnDishes: dishes=1
+v50 ut-134-mixed-math: check replace:1/dinner: othersKept=true was=Rạm cháy tiêu xanh now=Rạm cháy tiêu xanh
+v50 ut-033-day-missing: check itin:21.0316,105.8490,5;21.0688,105.8243,8;-: newDraft=true items=9 far= repeats=my e-fu vit sot tieu den×2; check noRepeat@1: my e-fu vit sot tieu den×2
+v50 ut-036-area-veg-budget: check itin:21.0316,105.8490,5;21.0688,105.8243,8: newDraft=true items=6 far=day1:6.0km,day2:10.8km repeats=trung cuon×2; check noRepeat@1: trung cuon×2
+v50 ut-050-veg-then-bun-cha: check noRepeat@1: lau chay×2
+v50 ut-053-gluten: check refuse: newDraft=false planKept=true dishes=10 | Mình tìm được vài gợi ý bữa trưa ở Hà Nội nhé: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng ở Nhà hàng May Mắn (Fortuna Hotel, Láng H
+v50 ut-069-day2-veg: turn 2: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check replace:2: othersKept=true was=Bánh mỳ bít tết|Sụn gà lắc muối Hồng Kông|Cá kèo muối ớt (6 con) now=Bánh mỳ bít tết|Sụn gà lắc muối Hồng Kông|Cá kèo muối ớt (6 con)
+v50 ut-149-days-up-decline: check kept: planKept=false newDraft=true saved=false | Ừ, mình giữ nguyên lịch này nhé.
+v50 ut-105-bun-cha-where: check hnDishes: dishes=1
+v50 ut-134-mixed-math: check replace:1/dinner: othersKept=true was=Rạm cháy tiêu xanh now=Rạm cháy tiêu xanh

@@ -1,0 +1,49 @@
+﻿Run:            runs\p1209-anchor-x1
+Versions:       v50
+Scenarios:      5 x 1 run(s) = 5 conversations
+Expected:       about 300,000 tokens, about USD 0.02
+Token cap:      1,500,000 tokens, at most about USD 0.09
+
+== Fresh databases and reco containers
+v50 restore_errors=0
+v50 reco_migration=0009
+v50 reco_config=7
+reco v50 health=200
+angi-eval-reco-v50 Up About a minute 127.0.0.1:18116->8000/tcp
+angi-eval-pg Up 6 hours 127.0.0.1:55432->5432/tcp
+
+== Clear Agent conversations
+v50 conversations=0
+
+== Add the evaluation test account
+v50 test user id=511
+
+== Start backends against the real model
+started pids=16708,4520
+v50 healthy
+
+== Run scenarios (one process per version)
+r1 v50 p1209-day2-free    PASS turns=1 
+r1 v50 p1209-banhcuon     PASS turns=1 
+r1 v50 p1209-banhcuon-nong PASS turns=1 
+
+== Rescore against the catalog and the stored drafts
+
+== Report
+# Evaluation report: p1209-anchor-x1
+
+Scenario runs: 5. Model calls: 18. Calls without a scenario: 0. Calls with mismatched route: 0.
+
+| Version | Passed | Pass rate | Turns | Failed turns | Model calls | Input tokens | Cached | Output tokens | Total tokens | Tokens per scenario | Tokens per passed scenario | Median turn s | P90 turn s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v50 | 5/5 | 100.0% | 5 | 0 | 18 | 304,867 | 146,966 | 5,729 | 310,596 | 62,119 | 62,119 | 19.1 | 23.0 |
+
+## By scenario kind
+
+== Stop services
+stopped
+
+Done. Results: E:\ANGI-Agent-Eval\runs\p1209-anchor-x1
+  report.md     pass rate, tokens and latency per version
+  metrics.json  numbers for the summary tables (format, faithfulness, catalog checks)
+  rescore.log   scenarios that failed and why

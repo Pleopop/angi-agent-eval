@@ -1,0 +1,44 @@
+﻿{
+ "v50": {
+  "scenarios": 80,
+  "passed": 65,
+  "checks": 124,
+  "checksPassed": 114,
+  "setupFailed": 6,
+  "turns": 131,
+  "formatOkTurns": 101,
+  "faithfulTurns": 131,
+  "dishClaims": 154,
+  "dishClaimsVerified": 154,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 294,
+  "proposalItemsMismatched": 0,
+  "calls": 356,
+  "inputTokens": 4354016,
+  "cachedTokens": 1872889,
+  "outputTokens": 93590,
+  "totalTokens": 4447606,
+  "outputTokensPerScenario": 1169.875,
+  "tokensPerScenario": 55595.075,
+  "turnMsMedian": 7474,
+  "turnMsP95": 29570,
+  "costUsd": 0.313637,
+  "costPerScenarioUsd": 0.00392
+ }
+}
+v50 tc-011-route-landmarks: turn 1: HTTP 0 TimeoutError; turn 2: HTTP 0 TimeoutError; turn 3: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check itin:21.0287,105.8524,5;21.0368,105.8347,5;21.0688,105.8243,8: newDraft=false items=0 far=day1:empty,day2:empty,day3:empty repeats=
+v50 tc-012-route-day-missing: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; turn 3: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check itin:21.0316,105.8490,5;21.0688,105.8243,8;-: newDraft=false items=0 far=day1:empty,day2:empty repeats=
+v50 tc-021-plan-spicy: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; turn 3: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check planOk: newDraft=false items=0 days=0 repeats= total=0 | 
+v50 tc-022-plan-vegetarian: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; turn 3: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check planOk: newDraft=false items=0 days=0 repeats= total=0 | 
+v50 tc-029-plan-community: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; turn 3: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check basis:community: basis=null items=0 repeats=
+v50 tc-136-budget-5-xi: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; turn 3: HTTP 503 AGENT_UNAVAILABLE; turn 4: HTTP 503 AGENT_UNAVAILABLE; reply is empty; check budgetCap:500000: newDraft=false items=0 total=0 repeats=
+v50 tc-033-add-snack [setup failed]: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; reply is empty; no data check could be made
+v50 tc-225-remove-meal [setup failed]: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; reply is empty; no data check could be made
+v50 tc-039-remove-day [setup failed]: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; reply is empty; no data check could be made
+v50 tc-161-replace-seafood [setup failed]: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; reply is empty; no data check could be made
+v50 tc-171-swap-meals [setup failed]: turn 1: HTTP 503 AGENT_UNAVAILABLE; turn 2: HTTP 503 AGENT_UNAVAILABLE; reply is empty; no data check could be made
+v50 tc-163-vague-change [setup failed]: turn 1: HTTP 503 AGENT_UNAVAILABLE; no data check could be made
+v50 tc-098-take-back-spicy: check newDraft: Đau dạ dày thì lời khuyên của bác sĩ nên được ưu tiên nhé. Mình không thể điều chỉnh lịch dựa trên tình trạng 
+v50 tc-012-route-day-missing: check itin:21.0316,105.8490,5;21.0688,105.8243,8;-: newDraft=true items=9 far= repeats=my e-fu vit sot tieu den×2; check noRepeat@1: my e-fu vit sot tieu den×2
+v50 tc-098-take-back-spicy: check newDraft: Đau dạ dày thì bạn ưu tiên làm theo lời khuyên của bác sĩ nhé. Mình không thể chỉnh lịch dựa trên tình trạng s

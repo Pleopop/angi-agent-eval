@@ -27,8 +27,18 @@ for v in $VS; do
   echo "$v restore_errors=$(grep -c 'error:' $R/runs/_setup/restore-$v.log || true)"
   docker exec angi-eval-pg psql -U postgres -d $db -q -c 'truncate table core.agent_proposals, core.agent_messages, core.agent_conversations restart identity'
 done
-# Reco source = released angi-reco (src/reco/EVAL-SOURCE.txt, e179510 since 2026-12-05): bring each restored database to its migration head.
+# Reco source = released angi-reco (src/reco/EVAL-SOURCE.txt, 16951e6 since 2026-12-09): bring each restored database to its migration head.
 for v in $VS; do docker run --rm --network angi-eval -e DATABASE_URL="postgresql://angi_reco:$PG_RECO@angi-eval-pg:5432/angi_eval_$v" -e RECO_API_KEY="$RECO_KEY" -e ENVIRONMENT=development -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/srv/angi-source -v E:/ANGI-Agent-Eval/src/reco:/srv/angi-source:ro -w /srv/angi-source --entrypoint alembic angi-reco-runtime:local upgrade head > $R/runs/_setup/alembic-$v.log 2>&1 && echo "$v reco_migration=$(docker exec angi-eval-pg psql -U postgres -d angi_eval_$v -At -c "select version_num from recommendation.alembic_version")" || { echo "$v reco migration FAILED"; tail -5 $R/runs/_setup/alembic-$v.log; exit 1; }; done
+# The backend reads reco dish vectors (nhẹ/vừa taste levels): read-only on that one table, as in angi-backend docker/postgres/grant-backend-read-dish-vectors.sql.
+for v in $VS; do docker exec angi-eval-pg psql -U postgres -d angi_eval_$v -q -c "grant usage on schema recommendation to angi_backend" -c "grant select on recommendation.dish_vectors to angi_backend"; done
+# Migrations add every new config_version inactive, and the dump keeps the one production had active, so switch each database to
+# the newest version and rebuild the learned state (Implicit, user vectors) with its rules. RECO_CONFIG pins another version.
+for v in $VS; do db=angi_eval_$v
+  cv="${RECO_CONFIG:-$(docker exec angi-eval-pg psql -U postgres -d $db -At -c "select max(config_version) from recommendation.algorithm_configs")}"
+  docker run --rm --network angi-eval -e DATABASE_URL="postgresql://angi_reco:$PG_RECO@angi-eval-pg:5432/$db" -e RECO_API_KEY="$RECO_KEY" -e ENVIRONMENT=development -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/srv/angi-source -v E:/ANGI-Agent-Eval/src/reco:/srv/angi-source:ro -w /srv/angi-source --entrypoint python angi-reco-runtime:local -m scripts.rebuild_learned_state --activate "$cv" > $R/runs/_setup/reco-config-$v.log 2>&1 \
+    && echo "$v reco_config=$(docker exec angi-eval-pg psql -U postgres -d $db -At -c "select config_version from recommendation.algorithm_configs where is_active")" \
+    || { echo "$v reco config switch FAILED"; tail -5 $R/runs/_setup/reco-config-$v.log; exit 1; }
+done
 # The image only sleeps by default: reco must be started with the uvicorn entrypoint (until 2026-12-03 it was not, so every run ranked by rating fallback).
 for v in $VS; do case $v in v11) i=1;; v20) i=2;; v30) i=3;; v31) i=4;; v40) i=5;; v50) i=6;; esac; n=angi-eval-reco-$v; docker rm -f $n >/dev/null 2>&1 || true
   docker run -d --name $n --network angi-eval -p 127.0.0.1:1811$i:8000 -e DATABASE_URL="postgresql://angi_reco:$PG_RECO@angi-eval-pg:5432/angi_eval_$v" -e RECO_API_KEY="$RECO_KEY" -e LLM_BASE_URL=http://127.0.0.1:9/v1/ -e LLM_TIMEOUT_SECONDS=1 -e ENVIRONMENT=development -e LOG_LEVEL=INFO -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH=/srv/angi-source -v E:/ANGI-Agent-Eval/src/reco:/srv/angi-source:ro -w /tmp --entrypoint uvicorn angi-reco-runtime:local app.main:app --host 0.0.0.0 --port 8000 >/dev/null

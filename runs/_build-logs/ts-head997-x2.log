@@ -1,0 +1,52 @@
+Run:            runs\ts-head997-x2
+Versions:       v50
+Scenarios:      11 x 2 run(s) = 22 conversations
+Expected:       about 9,900,000 tokens, about USD 0.59
+Token cap:      8,000,000 tokens, at most about USD 0.48
+
+== Fresh databases and reco containers
+v50 restore_errors=0
+v50 reco_migration=0009
+v50 reco_config=7
+reco v50 health=200
+angi-eval-reco-v50 Up About a minute 127.0.0.1:18116->8000/tcp
+angi-eval-pg Up 12 hours 127.0.0.1:55432->5432/tcp
+
+== Clear Agent conversations
+v50 conversations=0
+
+== Add the evaluation test account
+v50 test user id=511
+
+== Start backends against the real model
+started pids=16568,2520
+v50 healthy
+
+== Run scenarios (one process per version)
+r2 v50 story-3-itinerary  PASS turns=6 
+r2 v50 story-4-before-trip FAIL turns=11 turn 11: HTTP 429 AGENT_UNAVAILABLE; ut-159-past-start: reply is empty
+STOP: token cap nearly reached (8025963/8000000) before story-5-attacker
+
+== Rescore against the catalog and the stored drafts
+
+== Report
+# Evaluation report: ts-head997-x2
+
+Scenario runs: 21. Model calls: 411. Calls without a scenario: 0. Calls with mismatched route: 0.
+
+| Version | Passed | Pass rate | Turns | Failed turns | Model calls | Input tokens | Cached | Output tokens | Total tokens | Tokens per scenario | Tokens per passed scenario | Median turn s | P90 turn s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v50 | 16/21 | 76.2% | 109 | 1 | 293 | 5,618,080 | 3,487,024 | 98,456 | 5,716,536 | 272,216 | 357,284 | 8.5 | 20.2 |
+
+## By scenario kind
+
+== Trace per scenario and backend signals
+trace: 21 scenario runs, 0 without trace → E:\ANGI-Agent-Eval\runs\ts-head997-x2\trace-audit.md
+
+== Stop services
+stopped
+
+Done. Results: E:\ANGI-Agent-Eval\runs\ts-head997-x2
+  report.md     pass rate, tokens and latency per version
+  metrics.json  numbers for the summary tables (format, faithfulness, catalog checks)
+  rescore.log   scenarios that failed and why

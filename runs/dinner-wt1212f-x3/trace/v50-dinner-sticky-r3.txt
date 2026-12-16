@@ -1,0 +1,83 @@
+# dinner-sticky · v50 · lần 3 · conversation 3 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 01:21:50 conversation=3 turn=1 completed  attempt=2   ✓ XONG   13.618s · 3 lần gọi LLM · 49,797 tokens
+
+Người dùng : Lập lịch 1 ngày ở Hà Nội, chỉ bữa tối   (chat)
+Trả lời    : Lịch 1 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 125.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.022s    claimed
+    0.022s    user_message           "Lập lịch 1 ngày ở Hà Nội, chỉ bữa tối"   (chat)
+    6.044s    llm                    #1 · 6.010s · 11555 tok (0 cached)
+    6.044s    llm_output             #1 · → use_tool get_recommendation
+    6.044s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    6.044s    use_tool               get_recommendation
+    9.014s    llm                    #2 · 2.970s · 16029 tok (0 cached)
+    9.015s    llm_output             #2 · gọi tool get_recommendation
+    9.070s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+    9.151s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 619 món (kept)
+    9.214s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 619 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    9.215s    tool_result            get_recommendation · mealCoverage=1 warnings=0 suggestedDays=0 items=3
+    9.215s    tool                   get_recommendation · 0.200s
+   13.567s    llm                    #3 · 4.352s · 22213 tok (20020 cached)
+   13.568s    llm_output             #3 · → create_proposal · "Lịch {numDays} ngày ở {place} xong rồi nè, tổng khoảng {total}. Bạn xem thử, ưng…"
+   13.568s    model_output           Act · create_proposal · reply 103 ký tự
+   13.569s    proposal_output        {"action":"create_proposal","scope":{},"itemCount":1,"changeCount":0}
+   13.593s    validation             0 lỗi
+   13.618s    completed              {"proposalVersion":1}
+   13.618s    final_reply            "Lịch 1 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 125.000 đồng/người. Bạn xem thử, ưng thì bảo…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 01:21:50 conversation=3 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=1 meals=dinner budget=null taste=- start=null origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":12,"mealsQuote":"chỉ bữa tối"} | state: days=1 meals=dinner budget=null taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 01:22:04 conversation=3 turn=4 completed  attempt=4   ✓ XONG (2 cảnh báo)   12.030s · 3 lần gọi LLM · 53,145 tokens
+
+Người dùng : Lập lịch 2 ngày, 800k cả chuyến   (chat)
+Trả lời    : Mình cập nhật lịch 2 ngày ở Hà Nội nhé, tổng khoảng 800.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+VẤN ĐỀ (0 lỗi, 2 cảnh báo)
+  !   6.471s  state_change_unstaged
+              ghi nhận tại AgentToolExecutor.RecommendAsync (AgentToolExecutor.cs:318)
+  !  11.980s  state_change_unstaged
+              ghi nhận tại AgentOrchestrator.AcceptRaw (AgentOrchestrator.cs:1003)
+
+DIỄN BIẾN
+    0.022s    claimed
+    0.023s    user_message           "Lập lịch 2 ngày, 800k cả chuyến"   (chat)
+    3.787s    llm                    #1 · 3.758s · 12688 tok (10370 cached)
+    3.787s    llm_output             #1 · → use_tool get_recommendation
+    3.787s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    3.787s    use_tool               get_recommendation
+    6.470s    llm                    #2 · 2.683s · 17046 tok (14521 cached)
+    6.470s    llm_output             #2 · gọi tool get_recommendation
+    6.471s  ! state_change_unstaged
+    6.525s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+    6.611s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · ngân sách 400.000đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 124 món (kept)
+    6.650s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 124 ứng viên (candidateCount) → chọn 4 (returnedCount)
+    6.651s    tool_result            get_recommendation · mealCoverage=2 warnings=0 suggestedDays=0 items=4
+    6.651s    tool                   get_recommendation · 0.180s
+   11.979s    llm                    #3 · 5.328s · 23411 tok (20015 cached)
+   11.979s    llm_output             #3 · → create_proposal · "Mình cập nhật lịch 2 ngày ở Hà Nội nhé, tổng khoảng {total}. Bạn xem thử, ưng th…"
+   11.979s    model_output           Act · create_proposal · reply 100 ký tự
+   11.980s  ! state_change_unstaged
+   11.980s    proposal_output        {"action":"create_proposal","scope":{},"baseProposalVersion":1,"itemCount":2,"changeCount":0,"sourceItemCount":1}
+   12.006s    validation             0 lỗi
+   12.030s    completed              {"proposalVersion":2}
+   12.030s    final_reply            "Mình cập nhật lịch 2 ngày ở Hà Nội nhé, tổng khoảng 800.000 đồng/người. Bạn xem thử, ưng thì bảo mìn…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 01:22:04 conversation=3 turn=4 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=2 meals=dinner budget=800000 taste=- start=null origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=2 meals=dinner budget=800000 taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  ! state_change_unstaged (state đổi mà không qua xác nhận)

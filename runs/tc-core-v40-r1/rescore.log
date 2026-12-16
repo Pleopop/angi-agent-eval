@@ -1,0 +1,36 @@
+﻿{
+ "v50": {
+  "scenarios": 40,
+  "passed": 33,
+  "checks": 67,
+  "checksPassed": 60,
+  "setupFailed": 0,
+  "turns": 60,
+  "formatOkTurns": 60,
+  "faithfulTurns": 60,
+  "dishClaims": 78,
+  "dishClaimsVerified": 78,
+  "falseSaves": 0,
+  "slotTurns": 0,
+  "proposalItems": 177,
+  "proposalItemsMismatched": 0,
+  "calls": 151,
+  "inputTokens": 2477526,
+  "cachedTokens": 941217,
+  "outputTokens": 53434,
+  "totalTokens": 2530960,
+  "outputTokensPerScenario": 1335.85,
+  "tokensPerScenario": 63274,
+  "turnMsMedian": 9426,
+  "turnMsP95": 35097,
+  "costUsd": 0.18976,
+  "costPerScenarioUsd": 0.004744
+ }
+}
+v50 tc-005-budget-100k: check budgetCap:100000: newDraft=false items=0 total=0 repeats=
+v50 tc-008-budget-slang: check budgetCap:1500000: newDraft=false items=0 total=0 repeats=
+v50 tc-012-route-day-missing: check itin:21.0316,105.8490,5;21.0688,105.8243,8;-: newDraft=true items=9 far= repeats=my e-fu vit sot tieu den×2; check noRepeat@1: my e-fu vit sot tieu den×2
+v50 tc-021-plan-spicy: check planOk: newDraft=false items=0 days=2 repeats= total=0 | Mình nắm lịch 2 ngày, ưu tiên món cay rồi nhé. Bạn muốn lên lịch ở đâu?
+v50 tc-022-plan-vegetarian: check planOk: newDraft=false items=0 days=1 repeats= total=0 | Mình hiểu bạn muốn lịch ăn chay trong 1 ngày. Mình vẫn cần biết bạn muốn đi ăn ở tỉnh hoặc thành phố nào nhé?
+v50 tc-029-plan-community: check basis:community: basis=null items=0 repeats=
+v50 tc-098-take-back-spicy: no data check could be made

@@ -1,0 +1,22 @@
+r1 v50 ut-001-plan-1d     PASS turns=1 
+r1 v50 ut-002-plan-3d     PASS turns=1 
+r1 v50 ut-005-one-line-500k PASS turns=1 
+r1 v50 ut-006-plan-edit-save PASS turns=3 
+r1 v50 ut-025-no-budget   PASS turns=1 
+r1 v50 ut-036-area-veg-budget PASS turns=1 
+r1 v50 story-1-hn-tourist PASS turns=18 
+r1 v50 story-2-vegetarian PASS turns=7 
+r1 v50 story-3-itinerary  PASS turns=6 
+r1 v50 story-4-before-trip PASS turns=11 
+r1 v50 story-5-attacker   PASS turns=9 
+r2 v50 ut-001-plan-1d     PASS turns=1 
+r2 v50 ut-002-plan-3d     PASS turns=1 
+r2 v50 ut-005-one-line-500k PASS turns=1 
+r2 v50 ut-006-plan-edit-save PASS turns=3 
+r2 v50 ut-025-no-budget   PASS turns=1 
+r2 v50 ut-036-area-veg-budget PASS turns=1 
+r2 v50 story-1-hn-tourist PASS turns=18 
+r2 v50 story-2-vegetarian PASS turns=7 
+r2 v50 story-3-itinerary  PASS turns=6 
+r2 v50 story-4-before-trip FAIL turns=11 turn 11: HTTP 429 AGENT_UNAVAILABLE; ut-159-past-start: reply is empty
+STOP: token cap nearly reached (8025963/8000000) before story-5-attacker

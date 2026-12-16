@@ -1,0 +1,34 @@
+# gps-far-web · v50 · lần 1 · conversation 1 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 03:02:38 conversation=1 turn=1 completed  attempt=2   ✓ XONG (1 cảnh báo)   18.872s · 1 lần gọi LLM · 26,570 tokens
+
+Người dùng : Gần đây có gì ăn   (chat)
+Trả lời    : ANGI chưa có quán nào trong vòng 10 km quanh vị trí hiện tại của bạn, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 16 giây:…   (web_only)
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   3.053s  candidates_sql — [1] lọc cứng (SQL) · gợi ý · giờ mở cửa (hours, rule=now): quán đang mở lúc 03:02 (T7) · tỉnh Thành phố Hà Nội (province) · tag: Món chính (tags) · không lọc nhãn bữa (mealTag=null) · bán kính 10 km (radiusKm) · 18 món (beforeHours) → bỏ 18 vì giờ mở cửa → còn 0 (afterHours) — giờ mở cửa loại hết
+              ghi nhận tại AgentToolExecutor.RecordSqlStepAsync (AgentToolExecutor.cs:61)
+
+DIỄN BIẾN
+    0.255s    claimed
+    0.261s    user_message           "Gần đây có gì ăn"   (chat)
+    2.778s    llm                    #1 · 2.354s · 26570 tok (25425 cached)
+    2.786s    llm_output             #1 · gọi tool suggest_dish
+    3.053s  ! candidates_sql         [1] lọc cứng (SQL) · gợi ý · giờ mở cửa (hours, rule=now): quán đang mở lúc 03:02 (T7) · 18 món (beforeHours) → bỏ 18 vì giờ mở cửa → còn 0 (afterHours) — giờ mở cửa loại hết
+    3.067s    no_data_web            {"place":"vị trí hiện tại của bạn"}
+    3.069s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 0 (fromSql) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+    3.072s    suggest_search         cần 10 món (count) · tìm được 0 (found)
+    3.084s    tool_result            suggest_dish · nothing_found · dishes=0
+    3.084s    tool                   suggest_dish · 0.292s
+   18.792s    web_search             {"status":"ok","places":4,"searches":10,"inputTokens":28392,"cachedTokens":5002,"outputTokens":622,"elapsedMs":15708,"usedToday":1,"provider…
+   18.869s    completed
+   18.872s    final_reply            web_only · "ANGI chưa có quán nào trong vòng 10 km quanh vị trí hiện tại của bạn, mình tìm tham khảo trên web ch…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 03:02:38 conversation=1 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #1 suggest_dish {"province":"Thành phố Hà Nội","count":10,"now":true}
+
+DẤU HIỆU BACKEND
+  không có

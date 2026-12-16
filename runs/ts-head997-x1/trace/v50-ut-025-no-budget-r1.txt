@@ -1,0 +1,45 @@
+# ut-025-no-budget · v50 · lần 1 · conversation 5 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 13:30:42 conversation=5 turn=1 completed  attempt=2   ✓ XONG   13.303s · 3 lần gọi LLM · 52,401 tokens
+
+Người dùng : Lập lịch ăn uống 2 ngày ở Hà Nội giúp mình, chưa chốt ngân sách   (chat)
+Trả lời    : Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 978.000 đồng/người. Lịch chưa có ngân sách; bạn có thể cho mình biết ngân sách sau để mình điều chỉnh nhé. Bạn xem thử, ưng thì bảo mình chốt nh…
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.018s    claimed
+    0.018s    user_message           "Lập lịch ăn uống 2 ngày ở Hà Nội giúp mình, chưa chốt ngân sách"   (chat)
+    2.709s    llm                    #1 · 2.680s · 11549 tok (0 cached)
+    2.709s    llm_output             #1 · → use_tool get_recommendation
+    2.709s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    2.710s    use_tool               get_recommendation
+    5.776s    llm                    #2 · 3.066s · 16033 tok (0 cached)
+    5.776s    llm_output             #2 · gọi tool get_recommendation
+    5.832s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 100 món (beforeHours) → bỏ 6 vì giờ mở cửa → còn 94 (afterHours)
+    5.850s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 94 (fromSql) · kiểm tag/bữa 94 (checked) · gộp chi nhánh cùng tên 82 (distinct) · bỏ món đã đổi đi 82 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 82 món (kept)
+    5.886s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 82 ứng viên (candidateCount) → chọn 4 (returnedCount)
+    5.943s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    6.017s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã đổi đi 620 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 620 món (kept)
+    6.080s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 620 ứng viên (candidateCount) → chọn 4 (returnedCount)
+    6.131s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+    6.237s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 619 món (kept)
+    6.311s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 619 ứng viên (candidateCount) → chọn 4 (returnedCount)
+    6.312s    tool_result            get_recommendation · mealCoverage=6 warnings=0 suggestedDays=2 items=13
+    6.312s    tool                   get_recommendation · 0.536s
+   13.053s    llm                    #3 · 6.740s · 24819 tok (20020 cached)
+   13.053s    llm_output             #3 · → create_proposal · "Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng {total}. Lịch chưa có ng…"
+   13.053s    model_output           Act · create_proposal · reply 191 ký tự
+   13.054s    proposal_output        {"action":"create_proposal","scope":{},"itemCount":6,"changeCount":0}
+   13.273s    validation             0 lỗi
+   13.302s    completed              {"proposalVersion":1}
+   13.303s    final_reply            "Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 978.000 đồng/người. Lịch chưa có ngân sách; …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 13:30:42 conversation=5 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=2 meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=2 meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  không có

@@ -1,0 +1,53 @@
+# ut-002-plan-3d · v50 · lần 1 · conversation 2 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:32:44 conversation=2 turn=1 completed  attempt=2   ✓ XONG (1 cảnh báo)   11.269s · 4 lần gọi LLM · 80,687 tokens
+
+Người dùng : Mình ở Hà Nội 3 ngày, lập lịch ăn uống giúp mình   (chat)
+Trả lời    : Lịch 3 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 1.333.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   8.705s  duplicate_tool — {"name":"get_recommendation"}
+              ghi nhận tại AgentOrchestrator.RunAsync (AgentOrchestrator.cs:236)
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "Mình ở Hà Nội 3 ngày, lập lịch ăn uống giúp mình"   (chat)
+    2.902s    llm                    #1 · 2.869s · 11533 tok (0 cached)
+    2.902s    llm_output             #1 · → use_tool get_recommendation
+    2.902s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    2.903s    use_tool               get_recommendation
+    5.294s    llm                    #2 · 2.391s · 16029 tok (0 cached)
+    5.294s    llm_output             #2 · gọi tool get_recommendation
+    5.352s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 100 món (beforeHours) → bỏ 6 vì giờ mở cửa → còn 94 (afterHours)
+    5.375s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 94 (fromSql) · kiểm tag/bữa 94 (checked) · gộp chi nhánh cùng tên 82 (distinct) · bỏ món đã đổi đi 82 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 82 món (kept)
+    5.414s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 82 ứng viên (candidateCount) → chọn 5 (returnedCount)
+    5.472s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    5.585s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã đổi đi 620 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 620 món (kept)
+    5.665s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 620 ứng viên (candidateCount) → chọn 5 (returnedCount)
+    5.733s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+    5.849s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 619 món (kept)
+    5.922s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 619 ứng viên (candidateCount) → chọn 5 (returnedCount)
+    5.932s    tool_result            get_recommendation · mealCoverage=9 warnings=0 suggestedDays=3 items=16
+    5.932s    tool                   get_recommendation · 0.638s
+    8.672s    llm                    #3 · 2.739s · 24839 tok (20020 cached)
+    8.672s    llm_output             #3 · gọi tool get_recommendation
+    8.705s  ! duplicate_tool         {"name":"get_recommendation"}
+    8.708s    arranged_draft         {"days":3,"items":9}
+   10.984s    llm                    #4 · 2.275s · 28286 tok (19948 cached)
+   10.984s    llm_output             #4 · → create_proposal · "Lịch {numDays} ngày ở {place} xong rồi nè, tổng khoảng {total}. Bạn xem thử, ưng…"
+   10.987s    model_worded           {"draft":true,"worded":true}
+   10.987s    model_output           Act · create_proposal · reply 103 ký tự
+   10.989s    proposal_output        {"action":"create_proposal","scope":{},"itemCount":9,"changeCount":0}
+   11.224s    validation             0 lỗi
+   11.268s    completed              {"proposalVersion":1}
+   11.269s    final_reply            "Lịch 3 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 1.333.000 đồng/người. Bạn xem thử, ưng thì b…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:32:44 conversation=2 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=3 meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=3 meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+  gọi #3 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=3 meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  ! duplicate_tool (model gọi lại cùng tool)

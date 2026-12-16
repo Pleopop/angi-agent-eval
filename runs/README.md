@@ -210,3 +210,40 @@ Fixed after the run in build/web-1203b (not yet run): empty draft after its repa
 - get_recommendation called >=2 times in 25 of 44 turns that call it (3 times in 7). "500k" -> 1,500,000 2/2; "2 củ" after "150k 1 ngày" -> 6,000,000 2/2.
 - Plan request for Đà Nẵng/Huế (no data, no web) -> 3 calls, "chưa tìm được món phù hợp", trip stuck in that province 4/4.
 - 0 of 56 drafts repeat a dish. Error list with input/output/cause: Claude Doc "Lỗi đã biết của AI Assistant (V4.0)".
+
+### p1209-place-x1 + p1209-delete-x1 (2026-12-09, build/wt-1209-place and wt-1209-place-b = angi-backend 178ca54 + uncommitted working tree; ran in the v50 runner; reco config 7; about USD 0.07, 1.2M tokens)
+- 16 new scenarios p1209-* (scenarios.json backup: scenarios.before-p1209.json): landmark lookup without the fixed coordinate list (Lăng Bác, Hồ Tây, Bờ Hồ, Văn Miếu/Hồ Gươm, Nhà tù Hỏa Lò, Hoàn Kiếm/Tây Hồ/Ba Đình itinerary, free day 2), dish names (bánh cuốn, phở khô, bánh cuốn nóng), delete day 3 / day 2, save by chat, complaint, "gần đây có gì ăn", sweet taste.
+- Every place located; plan dishes 1.2–2.1 km from Lăng Bác, Hồ Gươm at the lake. "Hồ Tây" placed by the Tây Hồ area (radius 8 km). Free day 2 went to Gamuda/Vĩnh Tuy (8.7 km south), no far suburb.
+- First run: "Xóa ngày 3" → 503 (builder dropped the removed day's dishes before applying the remove changes). Fixed in AgentProposalBuilder; rerun 2/2 (day 3 and day 2 removed, later day moved up).
+- Catalog has no bánh cuốn: near names offered were bánh canh/bánh mỳ/bánh bao (weak).
+
+### p1209-anchor-x1 (2026-12-09, build/wt-1209-place-c = previous + road factor 1.3 on leg limits + itinerary day without place anchored to the nearest named day + near-name same-dish check; v50 runner; ~USD 0.02, 0.31M tokens)
+- 5/5 HTTP 200. Free day 2 now stays around Hoàn Kiếm (Giang Dung, Fungha Cửa Bắc) instead of Gamuda 8.7 km away.
+- "Gợi ý bánh cuốn" / "bánh cuốn nóng": "ANGI chưa có…" with no other dish listed (model declined itself; the backend same-dish check was not needed).
+
+### c244-1210-x1 (2026-12-10, build/wt-1210-c244 = angi-backend 178ca54 + uncommitted conv-244 fixes; ran in the v50 runner; reco config 7; USD 0.11, 1.6M tokens)
+- 22 new scenarios c244-* (scenarios.json backup: scenarios.before-c244.json) from conversation 244: complaint/insult, taste wording, five itineraries, bánh cuốn/chả giò, gap day 4, clear all, Long Biên lunch, cheap, "tối nay ăn gì".
+- 19/22 by the scorer. plan-spicy and add-dishes gave no province (scenario gap); sour-spicy flag is a scorer parse of the meal list.
+- Open: bánh cuốn retried as "nem rán" (no web), taste over a plan rebuilt the plan, Fungha 3–4× in Hồ Tây plans, Long Biên lunch changed the whole day.
+
+### c244-1210b-x1 + c244-1210c-x1 (2026-12-10, build/wt-1210-c244b and wt-1210-c244c = previous + dessert wording, read-step taste rule, no dish example in near-name instructions, other-name and nameless-call guards; v50 runner; USD 0.05 + 0.01)
+- New scenario c244-replace-buncha. Replace flows ok (bún chả, món khác, món Hàn; c131-korean scorer flag only). Sweet over a plan → suggestion; "list đồ ngọt" → desserts.
+- b: bánh cuốn fell back to a generic list (nameless call); guard added in c: "chưa có" + web. Chả giò: "chưa có" + web (nem rán places); ANGI's Nem rán not reached without a prompt example (model limit, noted).
+
+### c244-1210d-x1 (2026-12-10, build/wt-1210-c244d = previous + empty-place notice and web, web province rule; v50 runner; USD 0.025)
+- Tây Hồ and "ven Hồ Tây" days: reply says ANGI has no restaurant there and the nearest is ~4.9 km, plus a web list of Tây Hồ places. Bánh cuốn: web searched in Hà Nội only.
+
+### c246-sour-x2 (2026-12-10, build/wt-1210-c244d; v50 runner; ~USD 0.02, 0.27M tokens)
+- New scenario c246-rethink-sour (scenarios.json backup: scenarios.before-c246.json): 3-day spicy plan, then "Tôi nghĩ lại tôi muốn ăn chua" (conversation 246 turn 26 without the "tối" typo).
+- 2/2: the model gave a sour suggestion list (same dishes as conv 246 turn 18, so sour only, not sour + spicy); the spicy plan stayed unchanged (no new draft).
+
+### c246-meal-pho-x2 (2026-12-10, build/wt-1210-c246 = wt-1210-c244d + read-step rule "a taste for one meal with no day = that meal on every day, all in editMeals"; v50 runner; ~USD 0.05, 0.84M tokens)
+- New scenarios (backup scenarios.before-c246.json): c246-dinner-sour ("Tôi nghĩ lại tối muốn ăn chua" over a spicy 3-day plan), c246-want-pho-over-plan ("tôi muốn ăn phở" over plan3), c246-like-pho-over-plan ("tôi thích món phở" over plan3).
+- dinner-sour: read step named all 3 dinners in editMeals 2/2. r2 changed only the 3 dinners. r1 also changed day 3 breakfast and lunch: the final tool-step output sent editMeals=[] and scope={}, and the builder only follows the final output's editMeals (read-step scopes are used only to cut long plans).
+- want-pho: r1 asked which day/meal to replace, r2 gave a phở suggestion list. like-pho: suggestion list 2/2 (never added to the plan, unlike prompt line 165).
+
+### c246b-dinner-x3 + c246b-pho-add-x2 (2026-12-10, build/wt-1210-c246b = wt-1210-c246 + backend bound "a full draft naming no meals takes the read step's meals" (AgentProposalBuilder.WithReadScopes) + read-step rule "a dish wanted/liked with no day or meal over a plan = suggest_dish"; v50 runner; ~USD 0.03 + 0.05)
+- New scenario c246-add-first: plan3, "tôi muốn ăn phở", "thêm món 1 vào lịch".
+- dinner-sour x3: no meal other than dinners changed in any run (r1, r2: all 3 dinners sour). r3 changed only day-1 dinner: the read step named all 3 dinners, but the tool step called get_recommendation scope=day dayNumber=1 and its draft named editMeals=[day-1 dinner], so days 2-3 dinners had no new candidates (stale-taste errors ignored as warnings).
+- want-pho 2/2 and like-pho 2/2: suggestion list ending with an invitation to add a dish by day and meal; plan unchanged. add-first 2/2: "thêm món 1" added Phở xào bò (first listed) next to day-1 lunch's dish.
+- First attempt of c246b-pho-add-x2 failed before any model call (second rerun.ps1 in the same PowerShell session: APPDATA left pointing to empty-appdata); empty folder removed and rerun in a new session.

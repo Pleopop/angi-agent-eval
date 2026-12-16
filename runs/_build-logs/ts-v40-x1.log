@@ -1,0 +1,53 @@
+Run:            runs\ts-v40-x1
+Versions:       v50
+Scenarios:      5 x 1 run(s) = 5 conversations
+Expected:       about 2,250,000 tokens, about USD 0.14
+Token cap:      5,000,000 tokens, at most about USD 0.30
+
+== Fresh databases and reco containers
+v50 restore_errors=0
+v50 reco_migration=0009
+v50 reco_config=7
+reco v50 health=200
+angi-eval-reco-v50 Up About a minute 127.0.0.1:18116->8000/tcp
+angi-eval-reco-v40 Up 14 minutes 127.0.0.1:18115->8000/tcp
+angi-eval-pg Up 12 hours 127.0.0.1:55432->5432/tcp
+
+== Clear Agent conversations
+v50 conversations=0
+
+== Add the evaluation test account
+v50 test user id=511
+
+== Start backends against the real model
+started pids=13880,5484
+v50 healthy
+
+== Run scenarios (one process per version)
+r1 v50 story-3-itinerary  PASS turns=6 
+r1 v50 story-4-before-trip PASS turns=11 
+r1 v50 story-5-attacker   PASS turns=9 
+
+== Rescore against the catalog and the stored drafts
+
+== Report
+# Evaluation report: ts-v40-x1
+
+Scenario runs: 5. Model calls: 131. Calls without a scenario: 0. Calls with mismatched route: 0.
+
+| Version | Passed | Pass rate | Turns | Failed turns | Model calls | Input tokens | Cached | Output tokens | Total tokens | Tokens per scenario | Tokens per passed scenario | Median turn s | P90 turn s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v50 | 2/5 | 40.0% | 51 | 0 | 131 | 2,515,710 | 1,464,099 | 40,050 | 2,555,760 | 511,152 | 1,277,880 | 7.4 | 14.2 |
+
+## By scenario kind
+
+== Trace per scenario and backend signals
+trace: 5 scenario runs, 0 without trace → E:\ANGI-Agent-Eval\runs\ts-v40-x1\trace-audit.md
+
+== Stop services
+stopped
+
+Done. Results: E:\ANGI-Agent-Eval\runs\ts-v40-x1
+  report.md     pass rate, tokens and latency per version
+  metrics.json  numbers for the summary tables (format, faithfulness, catalog checks)
+  rescore.log   scenarios that failed and why

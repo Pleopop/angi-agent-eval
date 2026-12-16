@@ -40,6 +40,10 @@ foreach($v in $Versions){
     Agent__MessagesPerMinute='1000'
     Agent__MessagesPerDay='100000'
     Agent__WebSearchesPerDay='100000'
+    # Each run keeps its own Agent trace (readable per-turn log), one folder per slot, so runs and slots never mix.
+    AgentTrace__Enabled='true'
+    AgentTrace__Directory="$run\trace-raw\$v"
+    AgentTrace__RetentionDays='365'
     Agent__ReasoningEffort='none'
     RateLimit__GeneralPermitLimit='100000'
     RateLimit__ReadPermitLimit='100000'

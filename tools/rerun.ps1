@@ -98,6 +98,7 @@ try {
   foreach ($v in $vs) { Get-Content "$run\run-$v.log" -Tail 3 }
   Step 'Rescore against the catalog and the stored drafts' { & node "$R\tools\rescore.mjs" $RunId > "$run\rescore.log" }
   Step 'Report' { & node "$R\tools\report.mjs" $RunId }
+  Step 'Trace per scenario and backend signals' { & node "$R\tools\trace-run.mjs" $RunId }
 }
 finally {
   Remove-Item Env:EVAL_OPENAI_KEY, Env:EVAL_MAPBOX_TOKEN, Env:EVAL_ALLOW_PAID, Env:VERSIONS -ErrorAction SilentlyContinue

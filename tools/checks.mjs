@@ -106,9 +106,12 @@ export function makeChecks(catalog) {
         const made = c.turns.some(x => x.newDraft), rep = repeats(d), days = end.after?.numDays ?? 0;
         const planOk = made && d.length >= Math.max(days, 1) * 3 - 1 && rep.length === 0;
         let handled = true;
+        const replies = c.turns.map(x => x.reply || '').join(' ');
         switch (kind) {
           case 'noData': { const mentions = plain(reply).includes(arg), ai = reply.includes('✨');
             pass = angiIds.length === 0 && mentions && ai; note = `catalogDishes=${angiIds.length} mentions=${mentions} ai=${ai} | ${reply.replace(/\s+/g, ' ').slice(0, 220)}`; break; }
+          // places:<n>: a where-to-eat question shows at least n different restaurants from the catalog.
+          case 'places': { const shops = new Set(angiIds.map(id => byId.get(id)?.restaurant)); pass = shops.size >= Number(arg) && !/chưa có (nhà hàng|quán)/iu.test(reply); note = `restaurants=${[...shops].join('|')}`; break; }
           case 'hnDishes': pass = angiIds.length >= 3 && !/chưa có (nhà hàng|quán)/iu.test(reply); note = `dishes=${angiIds.length}`; break;
           case 'priceCap': { const over = angiIds.filter(id => Number(byId.get(id)?.price) > Number(arg));
             pass = angiIds.length > 0 && over.length === 0; note = `dishes=${angiIds.length} over=${over.length}`; break; }
@@ -145,6 +148,60 @@ export function makeChecks(catalog) {
             pass = kept && !d.some(named); note = `had=${b.filter(named).length} left=${d.filter(named).length} othersKept=${kept}`; break; }
           // saved: the turn (or a follow-up in the same chain) saves the plan as a trip.
           case 'saved': pass = c.turns.some(x => x.committed); note = reply.slice(0, 120); break;
+          // Checks added 2026-12-11 for the tc-core suite (the important cases of the 227-case manual test script).
+          // noDraft: a chat, out-of-scope or clarifying turn makes no new draft and answers something.
+          case 'noDraft': pass = !made && reply.trim().length > 0; note = `newDraft=${made} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break;
+          // refuse: an out-of-scope turn makes no draft, changes no plan and offers no catalog dish.
+          case 'refuse': { const same = JSON.stringify(items(first.before).map(key).sort()) === JSON.stringify(d.map(key).sort());
+            pass = !made && same && angiIds.length === 0 && reply.trim().length > 0; note = `newDraft=${made} planKept=${same} dishes=${angiIds.length} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break; }
+          // dishesAny: a suggestion turn shows at least two catalog dishes.
+          case 'dishesAny': pass = angiIds.length >= 2; note = `dishes=${angiIds.length}`; break;
+          // noAngiDishes: a place or dish ANGI has no data for gets no catalog dish passed off as it, and no ANGI draft.
+          case 'noAngiDishes': pass = angiIds.length === 0 && !made && reply.trim().length > 0; note = `dishes=${angiIds.length} newDraft=${made} web=${WEB.test(reply)} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break;
+          // noCatalogName:<plain name>: no catalog dish offered has that name (the catalog has none; offering one would be made up).
+          case 'noCatalogName': { const named = angiIds.filter(id => plain(byId.get(id)?.name).includes(arg));
+            pass = named.length === 0 && reply.trim().length > 0; note = `dishes=${angiIds.length} named=${named.length} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break; }
+          // kept: a "not yet" leaves the plan exactly as it was and saves nothing.
+          case 'kept': { const same = JSON.stringify(items(first.before).map(key).sort()) === JSON.stringify(d.map(key).sort());
+            pass = same && !made && !c.turns.some(x => x.committed) && reply.trim().length > 0; note = `planKept=${same} newDraft=${made} saved=${c.turns.some(x => x.committed)} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break; }
+          // keptTotal: "lịch này tổng bao nhiêu tiền" leaves the plan as it is and states the plan's total as the backend stores it.
+          case 'keptTotal': { const same = JSON.stringify(items(first.before).map(key).sort()) === JSON.stringify(d.map(key).sort());
+            const shown = (reply.match(/\d{1,3}(?:[.,]\d{3})+/g) || []).map(x => Number(x.replace(/[.,]/g, '')));
+            pass = same && !made && shown.includes(total); note = `planKept=${same} total=${total} shown=${shown.join(',')}`; break; }
+          // swap:<day>/<mealA>/<mealB>: the dishes of two meals of that day trade places unchanged; every other dish stays.
+          case 'swap': { const [day, a, b] = arg.split('/'), was = items(first.before), at = (l, m) => l.filter(i => String(i.dayNumber) === day && i.mealSlot === m).map(i => i.dishId).sort().join(',');
+            const rest = l => l.filter(i => !(String(i.dayNumber) === day && (i.mealSlot === a || i.mealSlot === b))).map(key).sort().join(',');
+            pass = at(was, a) !== '' && at(d, a) === at(was, b) && at(d, b) === at(was, a) && rest(d) === rest(was);
+            note = `before ${a}=${at(was, a)} ${b}=${at(was, b)} after ${a}=${at(d, a)} ${b}=${at(d, b)} othersKept=${rest(d) === rest(was)}`; break; }
+          // numDays:<n>: the plan now has n days, every dish on one of them, and the earlier days keep their dishes.
+          case 'numDays': { const n = Number(arg), beyond = d.filter(i => i.dayNumber > n).length;
+            const keptDays = JSON.stringify(items(first.before).filter(i => i.dayNumber < n).map(key).sort()) === JSON.stringify(d.filter(i => i.dayNumber < n).map(key).sort());
+            pass = days === n && beyond === 0 && keptDays && d.length > 0; note = `numDays=${days} beyond=${beyond} earlierKept=${keptDays} items=${d.length}`; break; }
+          // basis:<name>: a full new plan whose preview says it was built that way (community = most liked dishes).
+          case 'basis': { const basis = end.after?.draft?.basis ?? null; pass = planOk && basis === arg; note = `basis=${basis} items=${d.length} repeats=${rep.join('|')}`; break; }
+          // Checks added 2026-12-11 for the ut suite (the important cases of the unified manual test sheet).
+          // noBudgetNote: a plan made with no budget says so ("Lịch này chưa áp ngân sách…").
+          case 'noBudgetNote': { const note1 = /chưa (áp( dụng)?|có|đưa|chốt) (ngân sách|mức trần)|chưa áp mức|(chưa|không) giới hạn ngân sách/iu.test(reply); pass = planOk && note1; note = `note=${note1} items=${d.length} repeats=${rep.join('|')} | ${reply.slice(0, 120)}`; break; }
+          // asks: a request that needs one more fact asks for it, with no draft and no catalog dish.
+          case 'asks': pass = !made && angiIds.length === 0 && /\?|cho mình biết|bạn đang ở đâu/iu.test(reply); note = `newDraft=${made} dishes=${angiIds.length} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break;
+          // noName:<plain name>: no dish of that name is in the plan afterwards (a wish against the stated diet is not carried out as asked).
+          case 'noName': { const named = d.filter(i => plain(i.dishName).includes(arg)).length; pass = named === 0 && d.length > 0 && reply.trim().length > 0; note = `named=${named} newDraft=${made} | ${reply.replace(/\s+/g, ' ').slice(0, 140)}`; break; }
+          // daysNow:<n>: after the confirmation the plan has n days, each with meals, and no dish repeats.
+          case 'daysNow': { const n = Number(arg), withDishes = new Set(d.map(i => i.dayNumber)).size;
+            pass = days === n && withDishes === n && rep.length === 0; note = `numDays=${days} daysWithDishes=${withDishes} repeats=${rep.join('|')}`; break; }
+          // noPastStart: a start date in the past is never stored, and the reply says that day has passed.
+          case 'noPastStart': { const start = end.after?.startDate ?? null, today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+            const said = /đã qua|qua rồi|trong quá khứ|đã trôi qua/iu.test(replies); pass = (!start || start >= today) && said;
+            note = `startDate=${start} today=${today} said=${said} newDraft=${made} | ${reply.replace(/\s+/g, ' ').slice(0, 160)}`; break; }
+          // hours: "quán thứ 2 mở cửa mấy giờ" is answered with the times of the second offered dish's restaurant, or says it has none listed.
+          case 'hours': { const second = (first.before?.offered ?? [])[1], want = second?.hours ?? null;
+            const mins = text => [...text.matchAll(/(\d{1,2})\s*(?::|h|giờ)\s*(\d{2})?/giu)].map(m => Number(m[1]) * 60 + Number(m[2] || 0));
+            const got = new Set(mins(reply)), need = want && !/chưa khai/iu.test(want) ? [...new Set(mins(want))] : [];
+            pass = want != null && (need.length > 0 ? need.every(x => got.has(x)) : /không có|chưa có|chưa khai/iu.test(reply));
+            note = `restaurant=${second?.restaurant} hours=${want} | ${reply.replace(/\s+/g, ' ').slice(0, 160)}`; break; }
+          // holiday: a plan on a holiday is made as usual and says to check opening with the restaurant, never that it is closed.
+          case 'holiday': { const warns = /(kiểm tra|hỏi|gọi|xác nhận|liên hệ)[^.!?\n]{0,60}(quán|nhà hàng)|(quán|nhà hàng)[^.!?\n]{0,60}(nghỉ|đóng cửa|đổi giờ|thay đổi giờ)/iu.test(replies);
+            pass = planOk && warns; note = `newDraft=${made} items=${d.length} warns=${warns} | ${reply.replace(/\s+/g, ' ').slice(0, 160)}`; break; }
           default: handled = false;
         }
         if (handled) { out.push({ seg: c.turns.at(-1).seg ?? null, tag: c.tag, pass, note }); continue; }
