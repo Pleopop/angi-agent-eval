@@ -1,0 +1,23 @@
+﻿{
+    "runId":  "ts-v10v20-x1",
+    "startedAt":  "2026-12-12T16:40:21.2260115+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v11":  "9106735",
+                     "v20":  "0706765"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "V1.1 and V2.0 databases: tags of types meal_role, cooking_method and ingredient removed (tools/legacy-tags.sh)",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "story-1-hn-tourist",
+                      "story-2-vegetarian",
+                      "story-3-itinerary",
+                      "story-4-before-trip",
+                      "story-5-attacker"
+                  ],
+    "repeats":  1,
+    "tokenCap":  5000000,
+    "build":  null
+}

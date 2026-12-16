@@ -1,0 +1,1342 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (23ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT migration_id, product_version
+      FROM core."__EFMigrationsHistory"
+      ORDER BY migration_id;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      DO $EF$
+      BEGIN
+          IF NOT EXISTS(SELECT 1 FROM pg_namespace WHERE nspname = 'core') THEN
+              CREATE SCHEMA core;
+          END IF;
+      END $EF$;
+      CREATE TABLE IF NOT EXISTS core."__EFMigrationsHistory" (
+          migration_id character varying(150) NOT NULL,
+          product_version character varying(32) NOT NULL,
+          CONSTRAINT pk___ef_migrations_history PRIMARY KEY (migration_id)
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      LOCK TABLE core."__EFMigrationsHistory" IN ACCESS EXCLUSIVE MODE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT migration_id, product_version
+      FROM core."__EFMigrationsHistory"
+      ORDER BY migration_id;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs SET status = 'queued' WHERE status = 'running'
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5206
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: E:\ANGI-Agent-Eval\build\wt-1212-gpsweb
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (21ms) [Parameters=[p0='?' (DbType = DateTime), p1='?' (DbType = DateTime), p2='?' (DbType = DateTime), p3='?' (DbType = DateTime), p4='?' (DbType = DateTime), p5='?' (DbType = DateTime), p6='?' (DbType = DateTime), p7='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT * FROM core.agent_conversations
+      WHERE (processing_until IS NULL OR processing_until <= @p0)
+        AND ((status = 'active' AND expires_at <= @p1)
+          OR (status <> 'active' AND updated_at <= @p2 AND
+              (roadmap_id IS NULL OR state <> jsonb_build_object() OR current_proposal_id IS NOT NULL))
+          OR EXISTS (SELECT 1 FROM core.agent_messages m WHERE m.conversation_id = agent_conversations.id AND m.created_at < @p3
+              AND NOT EXISTS (SELECT 1 FROM core.agent_messages u
+                  CROSS JOIN LATERAL jsonb_array_elements_text(COALESCE(NULLIF(u.payload->'attempts', 'null'::jsonb), '[]'::jsonb)) a(value)
+                  WHERE u.conversation_id = m.conversation_id AND u.turn_id = m.turn_id AND a.value::timestamptz >= @p4))
+          OR EXISTS (SELECT 1 FROM core.agent_proposals p WHERE p.conversation_id = agent_conversations.id
+              AND p.created_at < @p5 AND p.id IS DISTINCT FROM current_proposal_id
+              AND NOT EXISTS (SELECT 1 FROM core.agent_messages m WHERE m.conversation_id = p.conversation_id
+                  AND m.response_payload->'proposal'->>'proposalId' = CAST(p.id AS text)
+                  AND (m.created_at >= @p6 OR EXISTS (
+                      SELECT 1 FROM jsonb_array_elements_text(COALESCE(NULLIF(m.payload->'attempts', 'null'::jsonb), '[]'::jsonb)) a(value)
+                      WHERE a.value::timestamptz >= @p7)))))
+      ORDER BY updated_at, id LIMIT 100 FOR UPDATE SKIP LOCKED
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@normalizedEmail='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u.id, u.avatar_media_id, u.bio, u.created_at, u.deleted_at, u.display_name, u.email, u.email_verified_at, u.last_login_at, u.password_hash, u.phone, u.role_id, u.status, u.suspended_until, u.updated_at, r.id, r.code, r.name, m.id, m.created_at, m.mime_type, m.size_bytes, m.storage_key, m.uploader_id, m.url
+      FROM core.users AS u
+      INNER JOIN core.roles AS r ON u.role_id = r.id
+      LEFT JOIN core.media_files AS m ON u.avatar_media_id = m.id
+      WHERE u.deleted_at IS NULL AND u.email = @normalizedEmail
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (22ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (19ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (DbType = Int64), @p5='?', @p6='?' (DbType = Object), @p7='?' (DbType = Object), @p8='?' (DbType = Object), @p9='?' (DbType = Int32), @p10='?', @p11='?' (DbType = DateTime), @p12='?' (DbType = DateTime), @p13='?' (DbType = Object), @p14='?', @p15='?' (DbType = Int64), @p16='?' (DbType = DateTime), @p17='?', @p18='?' (DbType = Int32), @p21='?' (DbType = Int32), @p19='?' (DbType = DateTime), @p20='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO core.audit_logs (action, actor_id, actor_role, created_at, entity_id, entity_type, ip_address, new_values, old_values, subject_user_id, user_agent)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10)
+      RETURNING id;
+      INSERT INTO core.user_sessions (created_at, expires_at, ip_address, refresh_token_hash, replaced_by_session_id, revoked_at, user_agent, user_id)
+      VALUES (@p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18)
+      RETURNING id;
+      UPDATE core.users SET last_login_at = @p19, updated_at = @p20
+      WHERE id = @p21;
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[100]
+      Start processing HTTP request GET http://127.0.0.1:18116/users/511/survey
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[100]
+      Sending HTTP request GET http://127.0.0.1:18116/users/511/survey
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[101]
+      Received HTTP response headers after 75.8778ms - 200
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[101]
+      End processing HTTP request after 86.9486ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u.status, u.suspended_until
+      FROM core.users AS u
+      WHERE u.deleted_at IS NULL AND u.id = @userId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Int64), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = Int64), @p7='?' (DbType = DateTime), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (DbType = Object), @p11='?', @p12='?' (DbType = DateTime), @p13='?' (DbType = Int32), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO core.agent_conversations (created_at, current_proposal_id, expires_at, last_message_sequence, last_proposal_version, processing_attempt_id, processing_turn_id, processing_until, purged_client_message_id, roadmap_id, state, status, updated_at, user_id, version)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14)
+      RETURNING id;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Value"
+      FROM (
+          SELECT count(*)::integer AS "Value"
+          FROM core.agent_messages m JOIN core.agent_conversations c ON c.id = m.conversation_id
+          CROSS JOIN LATERAL jsonb_array_elements_text(m.payload->'attempts') a(value)
+          WHERE c.user_id = @p0 AND m.role = 'user' AND a.value::timestamptz >= @p1
+      ) AS s
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM core.agent_conversations WHERE id = @p0 AND user_id = @p1 FOR UPDATE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Int64), @userId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @id AND a.user_id = @userId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64), @clientMessageId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.client_message_id, a.conversation_id, a.created_at, a.payload, a.processing_status, a.request_hash, a.response_payload, a.role, a.sequence_no, a.turn_id
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId AND a.client_message_id = @clientMessageId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM core.users WHERE id = @p0 FOR UPDATE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Value"
+      FROM (
+          SELECT count(*)::integer AS "Value"
+          FROM core.agent_messages m JOIN core.agent_conversations c ON c.id = m.conversation_id
+          CROSS JOIN LATERAL jsonb_array_elements_text(m.payload->'attempts') a(value)
+          WHERE c.user_id = @p0 AND m.role = 'user' AND a.value::timestamptz >= @p1
+      ) AS s
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Value"
+      FROM (
+          SELECT count(*)::integer AS "Value"
+          FROM core.agent_messages m JOIN core.agent_conversations c ON c.id = m.conversation_id
+          CROSS JOIN LATERAL jsonb_array_elements_text(m.payload->'attempts') a(value)
+          WHERE c.user_id = @p0 AND m.role = 'user' AND a.value::timestamptz >= @p1
+      ) AS s
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @conversationId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT max(a.sequence_no)
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p7='?' (DbType = Int64), @p0='?' (DbType = DateTime), @p1='?' (DbType = Int32), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64), @p4='?' (DbType = DateTime), @p5='?' (DbType = DateTime), @p6='?' (DbType = Int64), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (DbType = Int64), @p11='?' (DbType = DateTime), @p12='?' (DbType = Object), @p13='?', @p14='?', @p15='?' (DbType = Object), @p16='?', @p17='?' (DbType = Int32), @p18='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.agent_conversations SET expires_at = @p0, last_message_sequence = @p1, processing_attempt_id = @p2, processing_turn_id = @p3, processing_until = @p4, updated_at = @p5, version = @p6
+      WHERE id = @p7 AND version = @p8;
+      INSERT INTO core.agent_messages (client_message_id, conversation_id, created_at, payload, processing_status, request_hash, response_payload, role, sequence_no, turn_id)
+      VALUES (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18)
+      RETURNING id;
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent claimed correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data=(null)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.client_message_id, a.conversation_id, a.created_at, a.payload, a.processing_status, a.request_hash, a.response_payload, a.role, a.sequence_no, a.turn_id
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId AND a.role <> 'tool' AND EXISTS (
+          SELECT 1
+          FROM core.agent_messages AS a0
+          WHERE a0.conversation_id = @conversationId AND a0.turn_id = a.turn_id AND a0.role = 'user' AND a0.processing_status = 'completed')
+      ORDER BY a.sequence_no DESC
+      LIMIT @p
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[100]
+      Start processing HTTP request GET http://127.0.0.1:18116/users/511/preferences
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[100]
+      Sending HTTP request GET http://127.0.0.1:18116/users/511/preferences
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[101]
+      Received HTTP response headers after 34.348ms - 200
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[101]
+      End processing HTTP request after 34.5576ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT t.id, t.code, t.name, t.tag_type
+      FROM core.tags AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT r.province_name
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@p='?' (DbType = Decimal), @p1='?' (DbType = Decimal), @p2='?' (DbType = Decimal), @p3='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r.province_name AS "ProvinceName", r.latitude AS "Latitude", r.longitude AS "Longitude"
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL AND r.latitude >= @p AND r.latitude <= @p1 AND r.longitude >= @p2 AND r.longitude <= @p3
+info: System.Net.Http.HttpClient.IAgentLlmService.LogicalHandler[100]
+      Start processing HTTP request POST http://127.0.0.1:18100/run/v50/v1/chat/completions
+info: System.Net.Http.HttpClient.IAgentLlmService.ClientHandler[100]
+      Sending HTTP request POST http://127.0.0.1:18100/run/v50/v1/chat/completions
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: System.Net.Http.HttpClient.IAgentLlmService.ClientHandler[101]
+      Received HTTP response headers after 2287.1648ms - 200
+info: System.Net.Http.HttpClient.IAgentLlmService.LogicalHandler[101]
+      End processing HTTP request after 2287.4082ms - 200
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent llm correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"elapsedMs":2354.2887,"Tokens":26570,"CachedTokens":25425,"callNumber":1,"repair":false,"MaxOutputTokens":16000,"ReasoningEffort":"none","schemaRepaired":false,"proposalRepaired":false,"emptyRepaired":false,"failureKind":null,"HttpStatus":null,"RetryAfterSeconds":null,"ProviderCode":null,"Reason":null}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT r.province_name
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT t.id, t.code, t.name, t.tag_type
+      FROM core.tags AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (65ms) [Parameters=[@requested='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT t.id AS "Id", t.tag_type AS "TagType"
+      FROM core.tags AS t
+      WHERE t.id = ANY (@requested)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@term='?', @same='?' (DbType = Int16), @end='?' (DbType = Time), @start='?' (DbType = Time), @previous='?' (DbType = Int16), @same7='?' (DbType = Int16), @end8='?' (DbType = Time), @start9='?' (DbType = Time), @previous10='?' (DbType = Int16), @ids='?' (DbType = Object), @minLatitude='?' (DbType = Decimal), @maxLatitude='?' (DbType = Decimal), @minLongitude='?' (DbType = Decimal), @maxLongitude='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT d.id AS "Id", r0.latitude AS "Latitude", r0.longitude AS "Longitude"
+      FROM core.dishes AS d
+      INNER JOIN (
+          SELECT r.id, r.latitude, r.longitude, r.moderation_status, r.operating_status, r.province_name, r.rating_avg, r.verification_status
+          FROM core.restaurants AS r
+          WHERE r.deleted_at IS NULL
+      ) AS r0 ON d.restaurant_id = r0.id
+      WHERE d.status = 'active' AND d.is_available AND r0.verification_status = 'verified' AND r0.moderation_status = 'visible' AND r0.operating_status = 'open' AND r0.province_name IS NOT NULL AND r0.province_name ILIKE @term ESCAPE '\' AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r1
+          WHERE r0.id = r1.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r2
+          WHERE r0.id = r2.restaurant_id AND ((r2.day_of_week = @same AND r2.open_time < @end AND (r2.close_time <= r2.open_time OR r2.close_time > @start)) OR (r2.day_of_week = @previous AND r2.close_time <= r2.open_time AND r2.close_time > @start)))) AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r3
+          WHERE r0.id = r3.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r4
+          WHERE r0.id = r4.restaurant_id AND ((r4.day_of_week = @same7 AND r4.open_time < @end8 AND (r4.close_time <= r4.open_time OR r4.close_time > @start9)) OR (r4.day_of_week = @previous10 AND r4.close_time <= r4.open_time AND r4.close_time > @start9)))) AND EXISTS (
+          SELECT 1
+          FROM core.dish_tags AS d0
+          WHERE d.id = d0.dish_id AND d0.tag_id = ANY (@ids)) AND r0.latitude >= @minLatitude AND r0.latitude <= @maxLatitude AND r0.longitude >= @minLongitude AND r0.longitude <= @maxLongitude
+      ORDER BY r0.rating_avg DESC, d.like_count DESC, d.id
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@requested='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT t.id AS "Id", t.tag_type AS "TagType"
+      FROM core.tags AS t
+      WHERE t.id = ANY (@requested)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@term='?', @ids='?' (DbType = Object), @minLatitude='?' (DbType = Decimal), @maxLatitude='?' (DbType = Decimal), @minLongitude='?' (DbType = Decimal), @maxLongitude='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r0.latitude AS "Latitude", r0.longitude AS "Longitude"
+      FROM core.dishes AS d
+      INNER JOIN (
+          SELECT r.id, r.latitude, r.longitude, r.moderation_status, r.operating_status, r.province_name, r.verification_status
+          FROM core.restaurants AS r
+          WHERE r.deleted_at IS NULL
+      ) AS r0 ON d.restaurant_id = r0.id
+      WHERE d.status = 'active' AND d.is_available AND r0.verification_status = 'verified' AND r0.moderation_status = 'visible' AND r0.operating_status = 'open' AND r0.province_name IS NOT NULL AND r0.province_name ILIKE @term ESCAPE '\' AND EXISTS (
+          SELECT 1
+          FROM core.dish_tags AS d0
+          WHERE d.id = d0.dish_id AND d0.tag_id = ANY (@ids)) AND r0.latitude >= @minLatitude AND r0.latitude <= @maxLatitude AND r0.longitude >= @minLongitude AND r0.longitude <= @maxLongitude
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@requested='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT t.id AS "Id", t.tag_type AS "TagType"
+      FROM core.tags AS t
+      WHERE t.id = ANY (@requested)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@term='?', @same='?' (DbType = Int16), @end='?' (DbType = Time), @start='?' (DbType = Time), @previous='?' (DbType = Int16), @same7='?' (DbType = Int16), @end8='?' (DbType = Time), @start9='?' (DbType = Time), @previous10='?' (DbType = Int16), @ids='?' (DbType = Object), @minLatitude='?' (DbType = Decimal), @maxLatitude='?' (DbType = Decimal), @minLongitude='?' (DbType = Decimal), @maxLongitude='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r0.latitude AS "Latitude", r0.longitude AS "Longitude"
+      FROM core.dishes AS d
+      INNER JOIN (
+          SELECT r.id, r.latitude, r.longitude, r.moderation_status, r.operating_status, r.province_name, r.verification_status
+          FROM core.restaurants AS r
+          WHERE r.deleted_at IS NULL
+      ) AS r0 ON d.restaurant_id = r0.id
+      WHERE d.status = 'active' AND d.is_available AND r0.verification_status = 'verified' AND r0.moderation_status = 'visible' AND r0.operating_status = 'open' AND r0.province_name IS NOT NULL AND r0.province_name ILIKE @term ESCAPE '\' AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r1
+          WHERE r0.id = r1.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r2
+          WHERE r0.id = r2.restaurant_id AND ((r2.day_of_week = @same AND r2.open_time < @end AND (r2.close_time <= r2.open_time OR r2.close_time > @start)) OR (r2.day_of_week = @previous AND r2.close_time <= r2.open_time AND r2.close_time > @start)))) AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r3
+          WHERE r0.id = r3.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r4
+          WHERE r0.id = r4.restaurant_id AND ((r4.day_of_week = @same7 AND r4.open_time < @end8 AND (r4.close_time <= r4.open_time OR r4.close_time > @start9)) OR (r4.day_of_week = @previous10 AND r4.close_time <= r4.open_time AND r4.close_time > @start9)))) AND EXISTS (
+          SELECT 1
+          FROM core.dish_tags AS d0
+          WHERE d.id = d0.dish_id AND d0.tag_id = ANY (@ids)) AND r0.latitude >= @minLatitude AND r0.latitude <= @maxLatitude AND r0.longitude >= @minLongitude AND r0.longitude <= @maxLongitude
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent candidates_sql correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"source":"suggest","day":null,"meal":null,"province":"Th\u00E0nh ph\u1ED1 H\u00E0 N\u1ED9i","tags":["M\u00F3n ch\u00EDnh"],"excludedTags":0,"mealTag":null,"minPrice":null,"maxPrice":null,"radiusKm":10,"restaurantId":null,"onlyDishes":0,"excludedDishes":0,"hours":{"rule":"now","meal":null,"from":"03:02","to":null,"staysOpenMinutes":30,"weekdays":[6]},"beforeHours":18,"afterHours":0,"found":0}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Decimal), @p1='?' (DbType = Decimal), @p2='?' (DbType = Decimal), @p3='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r.province_name AS "ProvinceName", r.latitude AS "Latitude", r.longitude AS "Longitude"
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL AND r.latitude >= @p AND r.latitude <= @p1 AND r.longitude >= @p2 AND r.longitude <= @p3
+info: System.Net.Http.HttpClient.IAgentWebSearch.LogicalHandler[100]
+      Start processing HTTP request POST http://127.0.0.1:18100/run/v50/v1/responses
+info: System.Net.Http.HttpClient.IAgentWebSearch.ClientHandler[100]
+      Sending HTTP request POST http://127.0.0.1:18100/run/v50/v1/responses
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent no_data_web correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"place":"v\u1ECB tr\u00ED hi\u1EC7n t\u1EA1i c\u1EE7a b\u1EA1n"}
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent candidates_kept correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"source":"suggest","meal":null,"fromSql":0,"nameQuery":null,"chosen":null,"checked":0,"distinct":0,"notShown":0,"priceRule":"none","kept":0}
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent suggest_search correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"MinPrice":null,"MaxPrice":null,"named":false,"tags":0,"Count":10,"found":0,"chosen":null}
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent tool correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"Name":"suggest_dish","elapsedMs":292.4908}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: System.Net.Http.HttpClient.IAgentWebSearch.ClientHandler[101]
+      Received HTTP response headers after 15703.7975ms - 200
+info: System.Net.Http.HttpClient.IAgentWebSearch.LogicalHandler[101]
+      End processing HTTP request after 15704.0357ms - 200
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent web_search correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"Status":"ok","places":4,"Searches":10,"InputTokens":28392,"CachedTokens":5002,"OutputTokens":622,"ElapsedMs":15708,"UsedToday":1,"ProviderStatus":"completed","IncompleteReason":null,"Actions":{"search:completed":1,"open_page:completed":1,"find_in_page:completed":1,"open_page:searching":1,"search:searching":6},"ReasoningTokens":213,"HasMessage":true,"HttpStatus":null,"Error":null,"Retried":false,"FirstTry":null}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM core.agent_conversations WHERE id = @p0 AND user_id = @p1 FOR UPDATE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int64), @userId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @id AND a.user_id = @userId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @conversationId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT max(a.sequence_no)
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p8='?' (DbType = Int64), @p0='?' (DbType = DateTime), @p1='?' (DbType = Int32), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64), @p4='?' (DbType = DateTime), @p5='?' (DbType = Object), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64), @p9='?' (DbType = Int64), @p12='?' (DbType = Int64), @p10='?', @p11='?' (DbType = Object), @p13='?' (DbType = Int64), @p14='?' (DbType = Int64), @p15='?' (DbType = DateTime), @p16='?' (DbType = Object), @p17='?', @p18='?', @p19='?' (DbType = Object), @p20='?', @p21='?' (DbType = Int32), @p22='?' (DbType = Int64), @p23='?' (DbType = Int64), @p24='?' (DbType = Int64), @p25='?' (DbType = DateTime), @p26='?' (DbType = Object), @p27='?', @p28='?', @p29='?' (DbType = Object), @p30='?', @p31='?' (DbType = Int32), @p32='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.agent_conversations SET expires_at = @p0, last_message_sequence = @p1, processing_attempt_id = @p2, processing_turn_id = @p3, processing_until = @p4, state = @p5, updated_at = @p6, version = @p7
+      WHERE id = @p8 AND version = @p9;
+      UPDATE core.agent_messages SET processing_status = @p10, response_payload = @p11
+      WHERE id = @p12;
+      INSERT INTO core.agent_messages (client_message_id, conversation_id, created_at, payload, processing_status, request_hash, response_payload, role, sequence_no, turn_id)
+      VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22)
+      RETURNING id;
+      INSERT INTO core.agent_messages (client_message_id, conversation_id, created_at, payload, processing_status, request_hash, response_payload, role, sequence_no, turn_id)
+      VALUES (@p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32)
+      RETURNING id;
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent completed correlationId=dcefe73e6cb4b1c79f52c72affdcc1cd conversationId=1 turnId=1 attemptId=2 data={"proposalVersion":null}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@normalizedEmail='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u.id, u.avatar_media_id, u.bio, u.created_at, u.deleted_at, u.display_name, u.email, u.email_verified_at, u.last_login_at, u.password_hash, u.phone, u.role_id, u.status, u.suspended_until, u.updated_at, r.id, r.code, r.name, m.id, m.created_at, m.mime_type, m.size_bytes, m.storage_key, m.uploader_id, m.url
+      FROM core.users AS u
+      INNER JOIN core.roles AS r ON u.role_id = r.id
+      LEFT JOIN core.media_files AS m ON u.avatar_media_id = m.id
+      WHERE u.deleted_at IS NULL AND u.email = @normalizedEmail
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (DbType = Int64), @p5='?', @p6='?' (DbType = Object), @p7='?' (DbType = Object), @p8='?' (DbType = Object), @p9='?' (DbType = Int32), @p10='?', @p11='?' (DbType = DateTime), @p12='?' (DbType = DateTime), @p13='?' (DbType = Object), @p14='?', @p15='?' (DbType = Int64), @p16='?' (DbType = DateTime), @p17='?', @p18='?' (DbType = Int32), @p21='?' (DbType = Int32), @p19='?' (DbType = DateTime), @p20='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO core.audit_logs (action, actor_id, actor_role, created_at, entity_id, entity_type, ip_address, new_values, old_values, subject_user_id, user_agent)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10)
+      RETURNING id;
+      INSERT INTO core.user_sessions (created_at, expires_at, ip_address, refresh_token_hash, replaced_by_session_id, revoked_at, user_agent, user_id)
+      VALUES (@p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18)
+      RETURNING id;
+      UPDATE core.users SET last_login_at = @p19, updated_at = @p20
+      WHERE id = @p21;
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[100]
+      Start processing HTTP request GET http://127.0.0.1:18116/users/511/survey
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[100]
+      Sending HTTP request GET http://127.0.0.1:18116/users/511/survey
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[101]
+      Received HTTP response headers after 5.9958ms - 200
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[101]
+      End processing HTTP request after 6.1192ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = Int64), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int64), @p6='?' (DbType = Int64), @p7='?' (DbType = DateTime), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (DbType = Object), @p11='?', @p12='?' (DbType = DateTime), @p13='?' (DbType = Int32), @p14='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO core.agent_conversations (created_at, current_proposal_id, expires_at, last_message_sequence, last_proposal_version, processing_attempt_id, processing_turn_id, processing_until, purged_client_message_id, roadmap_id, state, status, updated_at, user_id, version)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14)
+      RETURNING id;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Value"
+      FROM (
+          SELECT count(*)::integer AS "Value"
+          FROM core.agent_messages m JOIN core.agent_conversations c ON c.id = m.conversation_id
+          CROSS JOIN LATERAL jsonb_array_elements_text(m.payload->'attempts') a(value)
+          WHERE c.user_id = @p0 AND m.role = 'user' AND a.value::timestamptz >= @p1
+      ) AS s
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM core.agent_conversations WHERE id = @p0 AND user_id = @p1 FOR UPDATE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Int64), @userId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @id AND a.user_id = @userId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64), @clientMessageId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.client_message_id, a.conversation_id, a.created_at, a.payload, a.processing_status, a.request_hash, a.response_payload, a.role, a.sequence_no, a.turn_id
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId AND a.client_message_id = @clientMessageId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM core.users WHERE id = @p0 FOR UPDATE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Value"
+      FROM (
+          SELECT count(*)::integer AS "Value"
+          FROM core.agent_messages m JOIN core.agent_conversations c ON c.id = m.conversation_id
+          CROSS JOIN LATERAL jsonb_array_elements_text(m.payload->'attempts') a(value)
+          WHERE c.user_id = @p0 AND m.role = 'user' AND a.value::timestamptz >= @p1
+      ) AS s
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Value"
+      FROM (
+          SELECT count(*)::integer AS "Value"
+          FROM core.agent_messages m JOIN core.agent_conversations c ON c.id = m.conversation_id
+          CROSS JOIN LATERAL jsonb_array_elements_text(m.payload->'attempts') a(value)
+          WHERE c.user_id = @p0 AND m.role = 'user' AND a.value::timestamptz >= @p1
+      ) AS s
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @conversationId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT max(a.sequence_no)
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p7='?' (DbType = Int64), @p0='?' (DbType = DateTime), @p1='?' (DbType = Int32), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64), @p4='?' (DbType = DateTime), @p5='?' (DbType = DateTime), @p6='?' (DbType = Int64), @p8='?' (DbType = Int64), @p9='?' (DbType = Int64), @p10='?' (DbType = Int64), @p11='?' (DbType = DateTime), @p12='?' (DbType = Object), @p13='?', @p14='?', @p15='?' (DbType = Object), @p16='?', @p17='?' (DbType = Int32), @p18='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.agent_conversations SET expires_at = @p0, last_message_sequence = @p1, processing_attempt_id = @p2, processing_turn_id = @p3, processing_until = @p4, updated_at = @p5, version = @p6
+      WHERE id = @p7 AND version = @p8;
+      INSERT INTO core.agent_messages (client_message_id, conversation_id, created_at, payload, processing_status, request_hash, response_payload, role, sequence_no, turn_id)
+      VALUES (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18)
+      RETURNING id;
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent claimed correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data=(null)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64), @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.client_message_id, a.conversation_id, a.created_at, a.payload, a.processing_status, a.request_hash, a.response_payload, a.role, a.sequence_no, a.turn_id
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId AND a.role <> 'tool' AND EXISTS (
+          SELECT 1
+          FROM core.agent_messages AS a0
+          WHERE a0.conversation_id = @conversationId AND a0.turn_id = a.turn_id AND a0.role = 'user' AND a0.processing_status = 'completed')
+      ORDER BY a.sequence_no DESC
+      LIMIT @p
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[100]
+      Start processing HTTP request GET http://127.0.0.1:18116/users/511/preferences
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[100]
+      Sending HTTP request GET http://127.0.0.1:18116/users/511/preferences
+info: System.Net.Http.HttpClient.IRecommendationService.ClientHandler[101]
+      Received HTTP response headers after 7.5348ms - 200
+info: System.Net.Http.HttpClient.IRecommendationService.LogicalHandler[101]
+      End processing HTTP request after 7.6647ms - 200
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT t.id, t.code, t.name, t.tag_type
+      FROM core.tags AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT r.province_name
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Decimal), @p1='?' (DbType = Decimal), @p2='?' (DbType = Decimal), @p3='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r.province_name AS "ProvinceName", r.latitude AS "Latitude", r.longitude AS "Longitude"
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL AND r.latitude >= @p AND r.latitude <= @p1 AND r.longitude >= @p2 AND r.longitude <= @p3
+info: System.Net.Http.HttpClient.IAgentLlmService.LogicalHandler[100]
+      Start processing HTTP request POST http://127.0.0.1:18100/run/v50/v1/chat/completions
+info: System.Net.Http.HttpClient.IAgentLlmService.ClientHandler[100]
+      Sending HTTP request POST http://127.0.0.1:18100/run/v50/v1/chat/completions
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: System.Net.Http.HttpClient.IAgentLlmService.ClientHandler[101]
+      Received HTTP response headers after 2236.4153ms - 200
+info: System.Net.Http.HttpClient.IAgentLlmService.LogicalHandler[101]
+      End processing HTTP request after 2236.5816ms - 200
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent llm correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"elapsedMs":2238.0854,"Tokens":26570,"CachedTokens":25425,"callNumber":1,"repair":false,"MaxOutputTokens":16000,"ReasoningEffort":"none","schemaRepaired":false,"proposalRepaired":false,"emptyRepaired":false,"failureKind":null,"HttpStatus":null,"RetryAfterSeconds":null,"ProviderCode":null,"Reason":null}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT r.province_name
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT t.id, t.code, t.name, t.tag_type
+      FROM core.tags AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@requested='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT t.id AS "Id", t.tag_type AS "TagType"
+      FROM core.tags AS t
+      WHERE t.id = ANY (@requested)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@term='?', @same='?' (DbType = Int16), @end='?' (DbType = Time), @start='?' (DbType = Time), @previous='?' (DbType = Int16), @same7='?' (DbType = Int16), @end8='?' (DbType = Time), @start9='?' (DbType = Time), @previous10='?' (DbType = Int16), @ids='?' (DbType = Object), @minLatitude='?' (DbType = Decimal), @maxLatitude='?' (DbType = Decimal), @minLongitude='?' (DbType = Decimal), @maxLongitude='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT d.id AS "Id", r0.latitude AS "Latitude", r0.longitude AS "Longitude"
+      FROM core.dishes AS d
+      INNER JOIN (
+          SELECT r.id, r.latitude, r.longitude, r.moderation_status, r.operating_status, r.province_name, r.rating_avg, r.verification_status
+          FROM core.restaurants AS r
+          WHERE r.deleted_at IS NULL
+      ) AS r0 ON d.restaurant_id = r0.id
+      WHERE d.status = 'active' AND d.is_available AND r0.verification_status = 'verified' AND r0.moderation_status = 'visible' AND r0.operating_status = 'open' AND r0.province_name IS NOT NULL AND r0.province_name ILIKE @term ESCAPE '\' AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r1
+          WHERE r0.id = r1.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r2
+          WHERE r0.id = r2.restaurant_id AND ((r2.day_of_week = @same AND r2.open_time < @end AND (r2.close_time <= r2.open_time OR r2.close_time > @start)) OR (r2.day_of_week = @previous AND r2.close_time <= r2.open_time AND r2.close_time > @start)))) AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r3
+          WHERE r0.id = r3.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r4
+          WHERE r0.id = r4.restaurant_id AND ((r4.day_of_week = @same7 AND r4.open_time < @end8 AND (r4.close_time <= r4.open_time OR r4.close_time > @start9)) OR (r4.day_of_week = @previous10 AND r4.close_time <= r4.open_time AND r4.close_time > @start9)))) AND EXISTS (
+          SELECT 1
+          FROM core.dish_tags AS d0
+          WHERE d.id = d0.dish_id AND d0.tag_id = ANY (@ids)) AND r0.latitude >= @minLatitude AND r0.latitude <= @maxLatitude AND r0.longitude >= @minLongitude AND r0.longitude <= @maxLongitude
+      ORDER BY r0.rating_avg DESC, d.like_count DESC, d.id
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@requested='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT t.id AS "Id", t.tag_type AS "TagType"
+      FROM core.tags AS t
+      WHERE t.id = ANY (@requested)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@term='?', @ids='?' (DbType = Object), @minLatitude='?' (DbType = Decimal), @maxLatitude='?' (DbType = Decimal), @minLongitude='?' (DbType = Decimal), @maxLongitude='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r0.latitude AS "Latitude", r0.longitude AS "Longitude"
+      FROM core.dishes AS d
+      INNER JOIN (
+          SELECT r.id, r.latitude, r.longitude, r.moderation_status, r.operating_status, r.province_name, r.verification_status
+          FROM core.restaurants AS r
+          WHERE r.deleted_at IS NULL
+      ) AS r0 ON d.restaurant_id = r0.id
+      WHERE d.status = 'active' AND d.is_available AND r0.verification_status = 'verified' AND r0.moderation_status = 'visible' AND r0.operating_status = 'open' AND r0.province_name IS NOT NULL AND r0.province_name ILIKE @term ESCAPE '\' AND EXISTS (
+          SELECT 1
+          FROM core.dish_tags AS d0
+          WHERE d.id = d0.dish_id AND d0.tag_id = ANY (@ids)) AND r0.latitude >= @minLatitude AND r0.latitude <= @maxLatitude AND r0.longitude >= @minLongitude AND r0.longitude <= @maxLongitude
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@requested='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT t.id AS "Id", t.tag_type AS "TagType"
+      FROM core.tags AS t
+      WHERE t.id = ANY (@requested)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@term='?', @same='?' (DbType = Int16), @end='?' (DbType = Time), @start='?' (DbType = Time), @previous='?' (DbType = Int16), @same7='?' (DbType = Int16), @end8='?' (DbType = Time), @start9='?' (DbType = Time), @previous10='?' (DbType = Int16), @ids='?' (DbType = Object), @minLatitude='?' (DbType = Decimal), @maxLatitude='?' (DbType = Decimal), @minLongitude='?' (DbType = Decimal), @maxLongitude='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r0.latitude AS "Latitude", r0.longitude AS "Longitude"
+      FROM core.dishes AS d
+      INNER JOIN (
+          SELECT r.id, r.latitude, r.longitude, r.moderation_status, r.operating_status, r.province_name, r.verification_status
+          FROM core.restaurants AS r
+          WHERE r.deleted_at IS NULL
+      ) AS r0 ON d.restaurant_id = r0.id
+      WHERE d.status = 'active' AND d.is_available AND r0.verification_status = 'verified' AND r0.moderation_status = 'visible' AND r0.operating_status = 'open' AND r0.province_name IS NOT NULL AND r0.province_name ILIKE @term ESCAPE '\' AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r1
+          WHERE r0.id = r1.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r2
+          WHERE r0.id = r2.restaurant_id AND ((r2.day_of_week = @same AND r2.open_time < @end AND (r2.close_time <= r2.open_time OR r2.close_time > @start)) OR (r2.day_of_week = @previous AND r2.close_time <= r2.open_time AND r2.close_time > @start)))) AND (NOT EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r3
+          WHERE r0.id = r3.restaurant_id) OR EXISTS (
+          SELECT 1
+          FROM core.restaurant_business_hours AS r4
+          WHERE r0.id = r4.restaurant_id AND ((r4.day_of_week = @same7 AND r4.open_time < @end8 AND (r4.close_time <= r4.open_time OR r4.close_time > @start9)) OR (r4.day_of_week = @previous10 AND r4.close_time <= r4.open_time AND r4.close_time > @start9)))) AND EXISTS (
+          SELECT 1
+          FROM core.dish_tags AS d0
+          WHERE d.id = d0.dish_id AND d0.tag_id = ANY (@ids)) AND r0.latitude >= @minLatitude AND r0.latitude <= @maxLatitude AND r0.longitude >= @minLongitude AND r0.longitude <= @maxLongitude
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent candidates_sql correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"source":"suggest","day":null,"meal":null,"province":"Th\u00E0nh ph\u1ED1 H\u00E0 N\u1ED9i","tags":["M\u00F3n ch\u00EDnh"],"excludedTags":0,"mealTag":null,"minPrice":null,"maxPrice":null,"radiusKm":10,"restaurantId":null,"onlyDishes":0,"excludedDishes":0,"hours":{"rule":"now","meal":null,"from":"03:02","to":null,"staysOpenMinutes":30,"weekdays":[6]},"beforeHours":18,"afterHours":0,"found":0}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Decimal), @p1='?' (DbType = Decimal), @p2='?' (DbType = Decimal), @p3='?' (DbType = Decimal)], CommandType='Text', CommandTimeout='30']
+      SELECT r.province_name AS "ProvinceName", r.latitude AS "Latitude", r.longitude AS "Longitude"
+      FROM core.restaurants AS r
+      WHERE r.deleted_at IS NULL AND r.verification_status = 'verified' AND r.moderation_status = 'visible' AND r.province_name IS NOT NULL AND r.latitude >= @p AND r.latitude <= @p1 AND r.longitude >= @p2 AND r.longitude <= @p3
+info: System.Net.Http.HttpClient.IAgentWebSearch.LogicalHandler[100]
+      Start processing HTTP request POST http://127.0.0.1:18100/run/v50/v1/responses
+info: System.Net.Http.HttpClient.IAgentWebSearch.ClientHandler[100]
+      Sending HTTP request POST http://127.0.0.1:18100/run/v50/v1/responses
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent no_data_web correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"place":"v\u1ECB tr\u00ED hi\u1EC7n t\u1EA1i c\u1EE7a b\u1EA1n"}
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent candidates_kept correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"source":"suggest","meal":null,"fromSql":0,"nameQuery":null,"chosen":null,"checked":0,"distinct":0,"notShown":0,"priceRule":"none","kept":0}
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent suggest_search correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"MinPrice":null,"MaxPrice":null,"named":false,"tags":0,"Count":10,"found":0,"chosen":null}
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent tool correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"Name":"suggest_dish","elapsedMs":40.5185}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*
+info: System.Net.Http.HttpClient.IAgentWebSearch.ClientHandler[101]
+      Received HTTP response headers after 14420.5871ms - 200
+info: System.Net.Http.HttpClient.IAgentWebSearch.LogicalHandler[101]
+      End processing HTTP request after 14421.1559ms - 200
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent web_search correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"Status":"ok","places":5,"Searches":5,"InputTokens":29941,"CachedTokens":5043,"OutputTokens":707,"ElapsedMs":14422,"UsedToday":2,"ProviderStatus":"completed","IncompleteReason":null,"Actions":{"search:completed":2,"open_page:completed":1,"search:searching":2},"ReasoningTokens":209,"HasMessage":true,"HttpStatus":null,"Error":null,"Retried":false,"FirstTry":null}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (26ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM core.agent_conversations WHERE id = @p0 AND user_id = @p1 FOR UPDATE
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @p
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Int64), @userId='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @id AND a.user_id = @userId
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT a.id, a.created_at, a.current_proposal_id, a.expires_at, a.last_message_sequence, a.last_proposal_version, a.processing_attempt_id, a.processing_turn_id, a.processing_until, a.purged_client_message_id, a.roadmap_id, a.state, a.status, a.updated_at, a.user_id, a.version
+      FROM core.agent_conversations AS a
+      WHERE a.id = @conversationId
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@conversationId='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      SELECT max(a.sequence_no)
+      FROM core.agent_messages AS a
+      WHERE a.conversation_id = @conversationId
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p8='?' (DbType = Int64), @p0='?' (DbType = DateTime), @p1='?' (DbType = Int32), @p2='?' (DbType = Int64), @p3='?' (DbType = Int64), @p4='?' (DbType = DateTime), @p5='?' (DbType = Object), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int64), @p9='?' (DbType = Int64), @p12='?' (DbType = Int64), @p10='?', @p11='?' (DbType = Object), @p13='?' (DbType = Int64), @p14='?' (DbType = Int64), @p15='?' (DbType = DateTime), @p16='?' (DbType = Object), @p17='?', @p18='?', @p19='?' (DbType = Object), @p20='?', @p21='?' (DbType = Int32), @p22='?' (DbType = Int64), @p23='?' (DbType = Int64), @p24='?' (DbType = Int64), @p25='?' (DbType = DateTime), @p26='?' (DbType = Object), @p27='?', @p28='?', @p29='?' (DbType = Object), @p30='?', @p31='?' (DbType = Int32), @p32='?' (DbType = Int64)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.agent_conversations SET expires_at = @p0, last_message_sequence = @p1, processing_attempt_id = @p2, processing_turn_id = @p3, processing_until = @p4, state = @p5, updated_at = @p6, version = @p7
+      WHERE id = @p8 AND version = @p9;
+      UPDATE core.agent_messages SET processing_status = @p10, response_payload = @p11
+      WHERE id = @p12;
+      INSERT INTO core.agent_messages (client_message_id, conversation_id, created_at, payload, processing_status, request_hash, response_payload, role, sequence_no, turn_id)
+      VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22)
+      RETURNING id;
+      INSERT INTO core.agent_messages (client_message_id, conversation_id, created_at, payload, processing_status, request_hash, response_payload, role, sequence_no, turn_id)
+      VALUES (@p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32)
+      RETURNING id;
+info: ANGI.Infrastructure.Services.Agent.AgentTelemetry[0]
+      Agent completed correlationId=1d18ae56d572b9e90f67c579896cbf79 conversationId=2 turnId=1 attemptId=2 data={"proposalVersion":null}
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      UPDATE core.roadmap_generation_jobs AS job
+      SET status = 'running'
+      WHERE job.id = (
+          SELECT queued.id
+          FROM core.roadmap_generation_jobs AS queued
+          WHERE queued.status = 'queued'
+          ORDER BY queued.id
+          LIMIT 1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING job.id AS "Value"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[p0='?' (DbType = Int32), p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE core.outbox_messages AS m
+      SET status = 'processing', locked_until = now() + make_interval(secs => @p0)
+      WHERE m.id IN (
+          SELECT o.id
+          FROM core.outbox_messages AS o
+          WHERE ((o.status = 'pending' AND o.next_attempt_at <= now())
+              OR (o.status = 'processing' AND o.locked_until < now()))
+            AND NOT EXISTS (
+                SELECT 1
+                FROM core.outbox_messages AS earlier
+                WHERE earlier.aggregate_key = o.aggregate_key
+                  AND earlier.id < o.id
+                  AND earlier.status IN ('pending', 'processing'))
+          ORDER BY o.id
+          LIMIT @p1
+          FOR UPDATE SKIP LOCKED)
+      RETURNING m.*

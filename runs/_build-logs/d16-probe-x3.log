@@ -1,0 +1,53 @@
+Run:            runs\d16-probe-x3
+Versions:       v50
+Scenarios:      1 x 3 run(s) = 3 conversations
+Expected:       about 1,350,000 tokens, about USD 0.08
+Token cap:      3,000,000 tokens, at most about USD 0.18
+
+== Fresh databases and reco containers
+v50 restore_errors=0
+v50 reco_migration=0009
+v50 reco_config=7
+reco v50 health=200
+angi-eval-reco-v50 Up About a minute 127.0.0.1:18116->8000/tcp
+angi-eval-reco-v40 Up 31 minutes 127.0.0.1:18115->8000/tcp
+angi-eval-pg Up 12 hours 127.0.0.1:55432->5432/tcp
+
+== Clear Agent conversations
+v50 conversations=0
+
+== Add the evaluation test account
+v50 test user id=511
+
+== Start backends against the real model
+started pids=17436,8560
+v50 healthy
+
+== Run scenarios (one process per version)
+r1 v50 probe-d16-ts04-to-banh-can PASS turns=6 
+r2 v50 probe-d16-ts04-to-banh-can PASS turns=6 
+r3 v50 probe-d16-ts04-to-banh-can PASS turns=6 
+
+== Rescore against the catalog and the stored drafts
+
+== Report
+# Evaluation report: d16-probe-x3
+
+Scenario runs: 3. Model calls: 50. Calls without a scenario: 0. Calls with mismatched route: 0.
+
+| Version | Passed | Pass rate | Turns | Failed turns | Model calls | Input tokens | Cached | Output tokens | Total tokens | Tokens per scenario | Tokens per passed scenario | Median turn s | P90 turn s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v50 | 2/3 | 66.7% | 18 | 0 | 50 | 866,124 | 570,438 | 11,038 | 877,162 | 292,387 | 438,581 | 8.1 | 21.6 |
+
+## By scenario kind
+
+== Trace per scenario and backend signals
+trace: 3 scenario runs, 0 without trace → E:\ANGI-Agent-Eval\runs\d16-probe-x3\trace-audit.md
+
+== Stop services
+stopped
+
+Done. Results: E:\ANGI-Agent-Eval\runs\d16-probe-x3
+  report.md     pass rate, tokens and latency per version
+  metrics.json  numbers for the summary tables (format, faithfulness, catalog checks)
+  rescore.log   scenarios that failed and why

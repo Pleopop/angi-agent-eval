@@ -1,0 +1,24 @@
+﻿{
+    "runId":  "c244-1210b-x1",
+    "startedAt":  "2026-12-10T14:15:08.5848719+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "c244-banhcuon",
+                      "c244-chagio",
+                      "c244-sweet-over-plan",
+                      "c244-sweet-list",
+                      "c244-replace-buncha",
+                      "edit-swap",
+                      "c131-korean"
+                  ],
+    "repeats":  1,
+    "tokenCap":  2000000,
+    "build":  "build\\wt-1210-c244b"
+}

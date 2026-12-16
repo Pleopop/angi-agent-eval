@@ -34,9 +34,14 @@ const expand = s => s.turns.flatMap(t => t.use ? cfg.setup[t.use].map(x => ({ ..
 // After every turn the latest draft, the dishes the latest suggestion offered and the trip length are read from the version's own database,
 // so conversation and area scenarios are scored on data, not on wording. Fields an older version lacks are null.
 const sql = (v, q) => execFileSync('docker', ['exec', 'angi-eval-pg', 'psql', '-U', 'postgres', '-d', `angi_eval_${v}`, '-At', '-c', q], { encoding: 'utf8', maxBuffer: 64e6 }).trim();
-const snapshot = (v, id) => JSON.parse(sql(v, `select json_build_object('offered', state->'offeredDishes', 'lists', state->'offeredLists', 'numDays', state->'numDays',
+const snapshot = (v, id) => JSON.parse(sql(v, `select json_build_object('offered', state->'offeredDishes', 'lists', state->'offeredLists', 'numDays', state->'numDays', 'startDate', state->>'startDate',
   'draft', (select json_build_object('id', p.id, 'items', p.payload->'items', 'basis', p.payload->'basis') from core.agent_proposals p where p.conversation_id=c.id order by p.id desc limit 1),
   'committed', (select count(*) from core.agent_proposals p where p.conversation_id=c.id and p.status='committed')) from core.agent_conversations c where id=${id}`) || '{}');
+function locationState(v, id, [lat, lon]) {
+  const state = JSON.parse(sql(v, `select state from core.agent_conversations where id=${id}`) || '{}');
+  for (const k of ['sourceRoadmapUpdatedAt', 'historyStartSequence', 'pendingStateChange']) delete state[k];
+  return { ...state, originMode: 'gps', originLatitude: lat, originLongitude: lon, originLabel: 'Vị trí hiện tại', radiusKm: state.province ? 10 : null };
+}
 const allowed = (w, st, prev, lastTurn) => !w || (w === 'noProposal' && !st.proposal) || (w === 'hasProposal' && st.proposal) || (w === 'notCommitted' && st.proposal && !st.committed) ||
   (w === 'noNewDraft' && !!lastTurn && !lastTurn.newDraft) ||
   (w === 'noFullDraft' && !(prev.draft && (prev.numDays ?? 0) > 1 && (prev.draft.items?.length ?? 0) >= prev.numDays * 3));
@@ -101,7 +106,10 @@ for (let rep = 1; rep <= repeats && !stopped; rep++) {
         n++; await ctx({ version: v, repeat: rep, scenario: s.id, kind: s.kind, turn: n, setup: !!t.setup });
         // The access token expires inside a long conversation (merged-5-58 hit 401 from turn 87, 2026-12-05): log in again and resend.
         // The 401 comes from authentication, before the message is read, so the resend is not a duplicate.
-        const send = () => api(base, `/api/v1/agent/conversations/${row.conversationId}/messages`, token, { clientMessageId: ++nextClientId, content: t.text, command: t.command || 'chat', ...(t.web ? { webSearch: true } : {}) });
+        // A turn with "location": [lat, lon] sends the browser position as the app does after "quanh đây" (agentLocationState): the stored state with
+        // originMode gps, minus the fields the backend owns, as this turn's confirmedState.
+        const confirmedState = t.location ? locationState(v, row.conversationId, t.location) : undefined;
+        const send = () => api(base, `/api/v1/agent/conversations/${row.conversationId}/messages`, token, { clientMessageId: ++nextClientId, content: t.text, ...(confirmedState ? { confirmedState } : {}), command: t.command || 'chat', ...(t.web ? { webSearch: true } : {}) });
         let r = await send();
         if (r.http === 401) { token = await freshToken(v, s.user); r = await send(); }
         const d = r.data || {};

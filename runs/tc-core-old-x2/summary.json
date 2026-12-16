@@ -1,0 +1,44 @@
+[
+  {
+    "version": "v11",
+    "scenarios": 80,
+    "passed": 35,
+    "turns": 183,
+    "failedTurns": 0,
+    "calls": 159,
+    "input": 1577893,
+    "cached": 1148520,
+    "output": 46127,
+    "total": 1624020,
+    "medianMs": 441,
+    "p90Ms": 9451
+  },
+  {
+    "version": "v20",
+    "scenarios": 80,
+    "passed": 57,
+    "turns": 169,
+    "failedTurns": 0,
+    "calls": 345,
+    "input": 4211308,
+    "cached": 2377424,
+    "output": 107681,
+    "total": 4318989,
+    "medianMs": 3563,
+    "p90Ms": 16645
+  },
+  {
+    "version": "v40",
+    "scenarios": 80,
+    "passed": 66,
+    "turns": 142,
+    "failedTurns": 1,
+    "calls": 353,
+    "input": 5817546,
+    "cached": 3286680,
+    "output": 103842,
+    "total": 5921388,
+    "medianMs": 6676,
+    "p90Ms": 16505
+  }
+]

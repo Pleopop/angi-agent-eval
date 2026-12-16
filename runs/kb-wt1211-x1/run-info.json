@@ -1,0 +1,28 @@
+﻿{
+    "runId":  "kb-wt1211-x1",
+    "startedAt":  "2026-12-11T18:18:18.3289199+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "story-1-hn-tourist",
+                      "story-2-vegetarian",
+                      "story-3-itinerary",
+                      "story-4-before-trip",
+                      "story-5-attacker",
+                      "ut-001-plan-1d",
+                      "ut-002-plan-3d",
+                      "ut-005-one-line-500k",
+                      "ut-006-plan-edit-save",
+                      "ut-025-no-budget",
+                      "ut-036-area-veg-budget"
+                  ],
+    "repeats":  1,
+    "tokenCap":  8000000,
+    "build":  "build\\wt-1211-ut3b"
+}

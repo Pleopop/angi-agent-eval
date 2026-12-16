@@ -1,0 +1,512 @@
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:03 conversation=1 turn=1 completed  attempt=2   ✓ XONG   2.981s · 1 lần gọi LLM · 11,378 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Gần đây có gì ăn?   (chat)
+Trả lời    : Bạn muốn tìm món quanh chỗ nào vậy? Hãy nhấn “Dùng vị trí hiện tại” hoặc cho mình biết tên khu vực nhé.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.232s    claimed
+    0.238s    user_message           "Gần đây có gì ăn?"   (chat)
+    2.883s    llm                    #1 · 2.492s · 11378 tok (0 cached)
+    2.890s    llm_output             #1 · → clarify · "Bạn muốn tìm món quanh chỗ nào vậy? Hãy nhấn “Dùng vị trí hiện tại” hoặc cho mìn…"
+    2.893s    model_output           Read · clarify · reply 103 ký tự
+    2.976s    completed
+    2.981s    final_reply            "Bạn muốn tìm món quanh chỗ nào vậy? Hãy nhấn “Dùng vị trí hiện tại” hoặc cho mình biết tên khu vực n…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:03 conversation=1 turn=1 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:06 conversation=1 turn=3 completed  attempt=4   ✓ XONG   8.038s · 3 lần gọi LLM · 42,164 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Hà Nội có món gì ngon?   (chat)
+Trả lời    : Mình tìm được vài món ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợp bữa trưa, bữa tối) ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ), khoảng 400…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.033s    claimed
+    0.033s    user_message           "Hà Nội có món gì ngon?"   (chat)
+    2.216s    llm                    #1 · 2.166s · 11530 tok (10375 cached)
+    2.216s    llm_output             #1 · → use_tool suggest_dish
+    2.216s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    2.218s    use_tool               suggest_dish
+    3.961s    llm                    #2 · 1.742s · 17543 tok (16260 cached)
+    3.964s    llm_output             #2 · gọi tool suggest_dish
+    4.158s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 701 món (found)
+    4.531s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 701 (fromSql) · kiểm tag/bữa 701 (checked) · gộp chi nhánh cùng tên 636 (distinct) · bỏ món đã gợi ý 636 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 636 món (kept)
+    4.701s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 636 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò tiêu đen trên đĩa nóng, Mỳ E-fu Vịt Sốt Tiêu Đen, Cơm gà sốt tiêu, Cơm gà xào gừng, Cơm thố bò
+    4.726s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    4.735s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    4.749s    tool_result            suggest_dish · suggested · dishes=10
+    4.750s    tool                   suggest_dish · 0.777s
+    7.880s    llm                    #3 · 3.126s · 13091 tok (10694 cached)
+    7.880s    llm_output             #3 · → answer · "Mình tìm được vài món ở Hà Nội theo sở thích của bạn nè: {dishes}"
+    8.004s    ai_dishes              {"named":5,"onAngi":3,"notOnAngi":2,"alreadyShown":0}
+    8.007s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    8.038s    completed
+    8.038s    final_reply            chat · "Mình tìm được vài món ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:06 conversation=1 turn=3 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:14 conversation=1 turn=6 completed  attempt=6   ✓ XONG   8.481s · 3 lần gọi LLM · 52,268 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Ăn bún chả ở đâu ngon Hà Nội?   (chat)
+Trả lời    : Mình tìm được vài quán bún chả ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố Văn Miếu), khoảng 45.000 đồng - Bún chả chấm ở Yến Bún Chả (Phố Nguyễn Thái Học…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.026s    claimed
+    0.026s    user_message           "Ăn bún chả ở đâu ngon Hà Nội?"   (chat)
+    4.073s    llm                    #1 · 4.035s · 15244 tok (10375 cached)
+    4.073s    llm_output             #1 · → use_tool suggest_dish
+    4.073s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    4.073s    use_tool               suggest_dish
+    5.864s    llm                    #2 · 1.789s · 21139 tok (16260 cached)
+    5.865s    llm_output             #2 · gọi tool suggest_dish
+    5.910s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    6.106s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bún chả” (nameQuery) · kiểm tag/bữa 2 (checked) · gộp chi nhánh cùng tên 2 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 2 món (kept)
+    6.126s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 2 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bún chả chấm, Bún chả chấm
+    6.127s    suggest_mixed          {"personal":2,"community":0,"ai":true}
+    6.127s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 2 (found)
+    6.127s    tool_result            suggest_dish · suggested · dishes=2
+    6.127s    tool                   suggest_dish · 0.261s
+    8.435s    llm                    #3 · 2.307s · 15885 tok (10694 cached)
+    8.435s    llm_output             #3 · → answer · "Mình tìm được vài quán bún chả ở Hà Nội theo sở thích của bạn nè: {dishes}"
+    8.460s    ai_dishes              {"named":1,"onAngi":0,"notOnAngi":0,"alreadyShown":1}
+    8.460s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    8.480s    completed
+    8.481s    final_reply            chat · "Mình tìm được vài quán bún chả ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bún chả …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:14 conversation=1 turn=6 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:23 conversation=1 turn=9 completed  attempt=8   ✓ XONG   9.689s · 3 lần gọi LLM · 50,844 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Gợi ý vài món ăn trưa ở Hà Nội   (chat)
+Trả lời    : Mình tìm được vài món ăn trưa ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên ở Quán Nhỏ Vĩnh Tuy (122 P. Vĩnh Tuy), khoảng 228.000 đồng - Mỳ bò cay kiểu Tứ Xuyên ở N…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.023s    claimed
+    0.023s    user_message           "Gợi ý vài món ăn trưa ở Hà Nội"   (chat)
+    3.785s    llm                    #1 · 3.757s · 14554 tok (10375 cached)
+    3.785s    llm_output             #1 · → use_tool suggest_dish
+    3.785s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.786s    use_tool               suggest_dish
+    5.774s    llm                    #2 · 1.987s · 20444 tok (16260 cached)
+    5.774s    llm_output             #2 · gọi tool suggest_dish
+    5.874s    candidates_sql         [1] lọc cứng (SQL) · gợi ý bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    5.963s    candidates_kept        [2] lọc tiếp · gợi ý bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã gợi ý 607 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 607 món (kept)
+    6.020s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 607 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò lắc muối Tứ Xuyên, Mỳ bò cay kiểu Tứ Xuyên, Đậu Hũ Tứ Xuyên, Rạm cháy tiêu xanh, Lưỡi vịt Trùng Khánh
+    6.022s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    6.022s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    6.022s    tool_result            suggest_dish · suggested · dishes=10
+    6.022s    tool                   suggest_dish · 0.248s
+    9.585s    llm                    #3 · 3.562s · 15846 tok (10694 cached)
+    9.585s    llm_output             #3 · → answer · "Mình tìm được vài món ăn trưa ở Hà Nội theo sở thích của bạn nè: {dishes}"
+    9.670s    ai_dishes              {"named":5,"onAngi":4,"notOnAngi":1,"alreadyShown":0}
+    9.670s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    9.688s    completed
+    9.689s    final_reply            chat · "Mình tìm được vài món ăn trưa ở Hà Nội theo sở thích của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc mu…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:23 conversation=1 turn=9 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:33 conversation=1 turn=12 completed  attempt=10   ✓ XONG   3.081s · 1 lần gọi LLM · 17,408 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Quán thứ 2 mở cửa mấy giờ?   (chat)
+Trả lời    : Quán thứ hai, Nhà hàng May Mắn, mở cửa thứ Hai từ 10:00–14:00 và 17:00–22:00; mình không có giờ mở cửa các ngày khác.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.021s    claimed
+    0.021s    user_message           "Quán thứ 2 mở cửa mấy giờ?"   (chat)
+    3.003s    llm                    #1 · 2.976s · 17408 tok (10375 cached)
+    3.003s    llm_output             #1 · → answer · "Quán thứ hai, Nhà hàng May Mắn, mở cửa thứ Hai từ 10:00–14:00 và 17:00–22:00; mì…"
+    3.003s    model_output           Read · answer · reply 117 ký tự
+    3.080s    completed
+    3.081s    final_reply            "Quán thứ hai, Nhà hàng May Mắn, mở cửa thứ Hai từ 10:00–14:00 và 17:00–22:00; mình không có giờ mở c…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:33 conversation=1 turn=12 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:36 conversation=1 turn=14 completed  attempt=12   ✓ XONG (1 cảnh báo)   21.613s · 3 lần gọi LLM · 65,576 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Ở Hà Nội có quán bánh căn Phan Rang không?   (chat)
+Trả lời    : Mình chưa tìm thấy bánh căn Phan Rang trên ANGI ở Hà Nội. {dishes} 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 13 giây: Mình chưa thấy địa điểm nào đủ tin cậy trê…
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   6.234s  candidates_kept — [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+              ghi nhận tại AgentToolExecutor.SuggestAsync (AgentToolExecutor.cs:2440)
+
+DIỄN BIẾN
+    0.022s    claimed
+    0.022s    user_message           "Ở Hà Nội có quán bánh căn Phan Rang không?"   (chat)
+    4.581s    llm                    #1 · 4.552s · 17777 tok (10375 cached)
+    4.582s    llm_output             #1 · → use_tool suggest_dish
+    4.582s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    4.582s    use_tool               suggest_dish
+    6.102s    llm                    #2 · 1.519s · 22641 tok (16260 cached)
+    6.102s    llm_output             #2 · gọi tool suggest_dish
+    6.113s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    6.234s  ! candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+    6.234s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 0 (found)
+    6.345s    near_names             không có món tên “bánh căn Phan Rang” (asked) → đưa 25 tên gần đúng (count) cho model chọn
+    6.348s    tool_result            suggest_dish · near_names · nearNames=25
+    6.348s    tool                   suggest_dish · 0.245s
+    8.434s    llm                    #3 · 2.085s · 25158 tok (17680 cached)
+    8.434s    llm_output             #3 · → answer · "Mình chưa tìm thấy bánh căn Phan Rang trên ANGI ở Hà Nội. {dishes}"
+    8.434s    model_output           Act · answer · reply 66 ký tự
+    8.447s    missing_dish_web       {"dish":"bánh căn Phan Rang"}
+   21.583s    web_search             {"status":"ok","places":0,"searches":7,"inputTokens":29884,"cachedTokens":5033,"outputTokens":242,"elapsedMs":13121,"usedToday":1,"providerS…
+   21.613s    completed
+   21.613s    final_reply            "Mình chưa tìm thấy bánh căn Phan Rang trên ANGI ở Hà Nội. {dishes} 🌐 Tham khảo từ web (chưa có trên…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:36 conversation=1 turn=14 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:08:58 conversation=2 turn=1 completed  attempt=2   ✓ XONG   2.012s · 1 lần gọi LLM · 11,384 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Gần đây có gì ăn?   (chat)
+Trả lời    : Bạn đang ở khu nào vậy? Gửi mình tên địa điểm hoặc dùng nút “Dùng vị trí hiện tại”, mình mới gợi ý món gần bạn được nhé.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.019s    claimed
+    0.019s    user_message           "Gần đây có gì ăn?"   (chat)
+    1.981s    llm                    #1 · 1.950s · 11384 tok (0 cached)
+    1.981s    llm_output             #1 · → clarify · "Bạn đang ở khu nào vậy? Gửi mình tên địa điểm hoặc dùng nút “Dùng vị trí hiện tạ…"
+    1.981s    model_output           Read · clarify · reply 120 ký tự
+    2.011s    completed
+    2.012s    final_reply            "Bạn đang ở khu nào vậy? Gửi mình tên địa điểm hoặc dùng nút “Dùng vị trí hiện tại”, mình mới gợi ý m…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:08:58 conversation=2 turn=1 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:00 conversation=2 turn=3 completed  attempt=4   ✓ XONG   7.458s · 3 lần gọi LLM · 42,265 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Hà Nội có món gì ngon?   (chat)
+Trả lời    : Mình tìm được vài lựa chọn ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợp bữa trưa, bữa tối) ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ), khoảng 400.000 đồng - Mỳ E-…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.021s    claimed
+    0.021s    user_message           "Hà Nội có món gì ngon?"   (chat)
+    2.280s    llm                    #1 · 2.253s · 11574 tok (10375 cached)
+    2.280s    llm_output             #1 · → use_tool suggest_dish
+    2.280s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    2.280s    use_tool               suggest_dish
+    3.918s    llm                    #2 · 1.638s · 17559 tok (16260 cached)
+    3.918s    llm_output             #2 · gọi tool suggest_dish
+    3.932s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 701 món (found)
+    4.020s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 701 (fromSql) · kiểm tag/bữa 701 (checked) · gộp chi nhánh cùng tên 636 (distinct) · bỏ món đã gợi ý 636 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 636 món (kept)
+    4.076s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 636 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò tiêu đen trên đĩa nóng, Mỳ E-fu Vịt Sốt Tiêu Đen, Cơm gà sốt tiêu, Cơm gà xào gừng, Cơm thố bò
+    4.077s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    4.078s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    4.078s    tool_result            suggest_dish · suggested · dishes=10
+    4.078s    tool                   suggest_dish · 0.159s
+    7.366s    llm                    #3 · 3.288s · 13132 tok (10694 cached)
+    7.366s    llm_output             #3 · → answer · "Mình tìm được vài lựa chọn ở Hà Nội nè: {dishes} Nếu muốn, mình có thể gợi ý thê…"
+    7.437s    ai_dishes              {"named":5,"onAngi":3,"notOnAngi":2,"alreadyShown":0}
+    7.437s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    7.458s    completed
+    7.458s    final_reply            chat · "Mình tìm được vài lựa chọn ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợp bữa…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:00 conversation=2 turn=3 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:08 conversation=2 turn=6 completed  attempt=6   ✓ XONG   7.364s · 3 lần gọi LLM · 51,876 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Ăn bún chả ở đâu ngon Hà Nội?   (chat)
+Trả lời    : Mình tìm được vài quán bún chả ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố Văn Miếu), khoảng 45.000 đồng - Bún chả chấm ở Yến Bún Chả (Phố Nguyễn Thái Học), khoảng 45.000 đồng …   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.025s    claimed
+    0.025s    user_message           "Ăn bún chả ở đâu ngon Hà Nội?"   (chat)
+    3.195s    llm                    #1 · 3.159s · 15015 tok (10375 cached)
+    3.195s    llm_output             #1 · → use_tool suggest_dish
+    3.195s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.195s    use_tool               suggest_dish
+    4.855s    llm                    #2 · 1.660s · 20950 tok (16260 cached)
+    4.855s    llm_output             #2 · gọi tool suggest_dish
+    4.866s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    4.967s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bún chả” (nameQuery) · kiểm tag/bữa 2 (checked) · gộp chi nhánh cùng tên 2 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 2 món (kept)
+    4.989s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 2 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bún chả chấm, Bún chả chấm
+    4.989s    suggest_mixed          {"personal":2,"community":0,"ai":true}
+    4.989s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 2 (found)
+    4.989s    tool_result            suggest_dish · suggested · dishes=2
+    4.989s    tool                   suggest_dish · 0.134s
+    7.334s    llm                    #3 · 2.345s · 15911 tok (10694 cached)
+    7.334s    llm_output             #3 · → answer · "Mình tìm được vài quán bún chả ở Hà Nội nè: {dishes} Muốn mình gợi ý thêm quanh …"
+    7.347s    ai_dishes              {"named":1,"onAngi":0,"notOnAngi":0,"alreadyShown":1}
+    7.347s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    7.363s    completed
+    7.364s    final_reply            chat · "Mình tìm được vài quán bún chả ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố V…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:08 conversation=2 turn=6 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:15 conversation=2 turn=9 completed  attempt=8   ✓ XONG   8.738s · 3 lần gọi LLM · 50,887 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Gợi ý vài món ăn trưa ở Hà Nội   (chat)
+Trả lời    : Mình tìm được vài gợi ý cho bữa trưa ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên ở Quán Nhỏ Vĩnh Tuy (122 P. Vĩnh Tuy), khoảng 228.000 đồng - Mỳ bò cay kiểu Tứ Xuyên ở Nhà hàng May Mắn…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "Gợi ý vài món ăn trưa ở Hà Nội"   (chat)
+    3.805s    llm                    #1 · 3.780s · 14586 tok (10375 cached)
+    3.805s    llm_output             #1 · → use_tool suggest_dish
+    3.805s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.805s    use_tool               suggest_dish
+    5.379s    llm                    #2 · 1.573s · 20470 tok (16260 cached)
+    5.379s    llm_output             #2 · gọi tool suggest_dish
+    5.433s    candidates_sql         [1] lọc cứng (SQL) · gợi ý bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    5.528s    candidates_kept        [2] lọc tiếp · gợi ý bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã gợi ý 607 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 607 món (kept)
+    5.584s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 607 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò lắc muối Tứ Xuyên, Mỳ bò cay kiểu Tứ Xuyên, Đậu Hũ Tứ Xuyên, Rạm cháy tiêu xanh, Lưỡi vịt Trùng Khánh
+    5.585s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    5.585s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    5.585s    tool_result            suggest_dish · suggested · dishes=10
+    5.585s    tool                   suggest_dish · 0.206s
+    8.664s    llm                    #3 · 3.078s · 15831 tok (10694 cached)
+    8.664s    llm_output             #3 · → answer · "Mình tìm được vài gợi ý cho bữa trưa ở Hà Nội nè: {dishes}"
+    8.719s    ai_dishes              {"named":5,"onAngi":2,"notOnAngi":3,"alreadyShown":0}
+    8.719s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    8.737s    completed
+    8.738s    final_reply            chat · "Mình tìm được vài gợi ý cho bữa trưa ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên ở Q…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:15 conversation=2 turn=9 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:24 conversation=2 turn=12 completed  attempt=10   ✓ XONG   2.853s · 1 lần gọi LLM · 17,168 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Quán thứ 2 mở cửa mấy giờ?   (chat)
+Trả lời    : Quán thứ 2, Nhà hàng May Mắn, mở cửa thứ Hai từ 10:00–14:00 và 17:00–22:00. Mình không thấy giờ mở cửa các ngày khác trong thông tin hiện có.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.019s    claimed
+    0.019s    user_message           "Quán thứ 2 mở cửa mấy giờ?"   (chat)
+    2.833s    llm                    #1 · 2.809s · 17168 tok (10375 cached)
+    2.833s    llm_output             #1 · → answer · "Quán thứ 2, Nhà hàng May Mắn, mở cửa thứ Hai từ 10:00–14:00 và 17:00–22:00. Mình…"
+    2.833s    model_output           Read · answer · reply 141 ký tự
+    2.853s    completed
+    2.853s    final_reply            "Quán thứ 2, Nhà hàng May Mắn, mở cửa thứ Hai từ 10:00–14:00 và 17:00–22:00. Mình không thấy giờ mở c…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:24 conversation=2 turn=12 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:27 conversation=2 turn=14 completed  attempt=12   ✓ XONG (1 cảnh báo)   19.869s · 4 lần gọi LLM · 89,734 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Ở Hà Nội có quán bánh căn Phan Rang không?   (chat)
+Trả lời    : ANGI chưa có bánh căn Phan Rang trong danh sách món ở Hà Nội. Có thể bạn thử tìm quán qua web bên dưới nhé. 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 8 giây: Mì…
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   6.255s  candidates_kept — [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+              ghi nhận tại AgentToolExecutor.SuggestAsync (AgentToolExecutor.cs:2440)
+
+DIỄN BIẾN
+    0.023s    claimed
+    0.023s    user_message           "Ở Hà Nội có quán bánh căn Phan Rang không?"   (chat)
+    4.215s    llm                    #1 · 4.186s · 17409 tok (10375 cached)
+    4.215s    llm_output             #1 · → use_tool suggest_dish
+    4.215s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    4.215s    use_tool               suggest_dish
+    6.132s    llm                    #2 · 1.915s · 22335 tok (16260 cached)
+    6.132s    llm_output             #2 · gọi tool suggest_dish
+    6.147s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    6.255s  ! candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+    6.255s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 0 (found)
+    6.352s    near_names             không có món tên “bánh căn Phan Rang” (asked) → đưa 25 tên gần đúng (count) cho model chọn
+    6.352s    tool_result            suggest_dish · near_names · nearNames=25
+    6.352s    tool                   suggest_dish · 0.220s
+    8.303s    llm                    #3 · 1.950s · 24882 tok (17680 cached)
+    8.303s    llm_output             #3 · gọi tool suggest_dish
+    9.249s    same_dish_pick         {"name":"bánh căn Phan Rang","offered":1,"applied":true,"kept":[],"dropped":["bánh căn"],"tokens":390}
+    9.253s    tool_result            suggest_dish · not_same_dish
+    9.253s    tool                   suggest_dish · 0.949s
+   11.382s    llm                    #4 · 2.126s · 25108 tok (17680 cached)
+   11.383s    llm_output             #4 · → answer · "ANGI chưa có bánh căn Phan Rang trong danh sách món ở Hà Nội. Có thể bạn thử tìm…"
+   11.383s    model_output           Act · answer · reply 107 ký tự
+   11.392s    missing_dish_web       {"dish":"bánh căn Phan Rang"}
+   19.837s    web_search             {"status":"ok","places":0,"searches":4,"inputTokens":24172,"cachedTokens":5033,"outputTokens":202,"elapsedMs":8443,"usedToday":2,"providerSt…
+   19.868s    completed
+   19.869s    final_reply            "ANGI chưa có bánh căn Phan Rang trong danh sách món ở Hà Nội. Có thể bạn thử tìm quán qua web bên dư…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:27 conversation=2 turn=14 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:48 conversation=3 turn=1 completed  attempt=2   ✓ XONG   2.155s · 1 lần gọi LLM · 11,388 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Gần đây có gì ăn?   (chat)
+Trả lời    : Bạn đang muốn tìm món ăn gần đây đúng không? Mình chưa biết bạn đang ở đâu—bạn cho mình biết khu vực nhé.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.022s    claimed
+    0.022s    user_message           "Gần đây có gì ăn?"   (chat)
+    2.128s    llm                    #1 · 2.092s · 11388 tok (0 cached)
+    2.128s    llm_output             #1 · → clarify · "Bạn đang muốn tìm món ăn gần đây đúng không? Mình chưa biết bạn đang ở đâu—bạn c…"
+    2.128s    model_output           Read · clarify · reply 105 ký tự
+    2.155s    completed
+    2.155s    final_reply            "Bạn đang muốn tìm món ăn gần đây đúng không? Mình chưa biết bạn đang ở đâu—bạn cho mình biết khu vực…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:48 conversation=3 turn=1 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:50 conversation=3 turn=3 completed  attempt=4   ✓ XONG   8.911s · 3 lần gọi LLM · 42,719 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Hà Nội có món gì ngon?   (chat)
+Trả lời    : Ở Hà Nội mình tìm được vài lựa chọn ngon nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợp bữa trưa, bữa tối) ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ), khoảng 400.000 đồng - …   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.025s    claimed
+    0.025s    user_message           "Hà Nội có món gì ngon?"   (chat)
+    4.308s    llm                    #1 · 4.276s · 11904 tok (10375 cached)
+    4.308s    llm_output             #1 · → use_tool suggest_dish
+    4.308s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    4.308s    use_tool               suggest_dish
+    5.805s    llm                    #2 · 1.497s · 17744 tok (16260 cached)
+    5.805s    llm_output             #2 · gọi tool suggest_dish
+    5.821s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 701 món (found)
+    5.916s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 701 (fromSql) · kiểm tag/bữa 701 (checked) · gộp chi nhánh cùng tên 636 (distinct) · bỏ món đã gợi ý 636 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 636 món (kept)
+    5.973s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 636 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò tiêu đen trên đĩa nóng, Mỳ E-fu Vịt Sốt Tiêu Đen, Cơm gà sốt tiêu, Cơm gà xào gừng, Cơm thố bò
+    5.975s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    5.975s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    5.975s    tool_result            suggest_dish · suggested · dishes=10
+    5.975s    tool                   suggest_dish · 0.170s
+    8.792s    llm                    #3 · 2.816s · 13071 tok (10694 cached)
+    8.793s    llm_output             #3 · → answer · "Ở Hà Nội mình tìm được vài lựa chọn ngon nè: {dishes}"
+    8.892s    ai_dishes              {"named":5,"onAngi":3,"notOnAngi":2,"alreadyShown":0}
+    8.892s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    8.911s    completed
+    8.911s    final_reply            chat · "Ở Hà Nội mình tìm được vài lựa chọn ngon nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợ…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:50 conversation=3 turn=3 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:09:59 conversation=3 turn=6 completed  attempt=6   ✓ XONG   9.443s · 3 lần gọi LLM · 51,705 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Ăn bún chả ở đâu ngon Hà Nội?   (chat)
+Trả lời    : Mình tìm được vài quán bún chả ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố Văn Miếu), khoảng 45.000 đồng - Bún chả chấm ở Yến Bún Chả (Phố Nguyễn Thái Học), khoảng 45.000 đồng …   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.026s    claimed
+    0.026s    user_message           "Ăn bún chả ở đâu ngon Hà Nội?"   (chat)
+    2.189s    llm                    #1 · 2.155s · 14895 tok (10375 cached)
+    2.189s    llm_output             #1 · → use_tool suggest_dish
+    2.189s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    2.189s    use_tool               suggest_dish
+    6.505s    llm                    #2 · 4.315s · 20916 tok (16260 cached)
+    6.505s    llm_output             #2 · gọi tool suggest_dish
+    6.518s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    6.645s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bún chả” (nameQuery) · kiểm tag/bữa 2 (checked) · gộp chi nhánh cùng tên 2 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 2 món (kept)
+    6.666s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 2 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bún chả chấm, Bún chả chấm
+    6.666s    suggest_mixed          {"personal":2,"community":0,"ai":true}
+    6.666s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 2 (found)
+    6.666s    tool_result            suggest_dish · suggested · dishes=2
+    6.666s    tool                   suggest_dish · 0.161s
+    9.402s    llm                    #3 · 2.735s · 15894 tok (10694 cached)
+    9.402s    llm_output             #3 · → answer · "Mình tìm được vài quán bún chả ở Hà Nội nè: {dishes}"
+    9.424s    ai_dishes              {"named":2,"onAngi":0,"notOnAngi":1,"alreadyShown":1}
+    9.424s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    9.443s    completed
+    9.443s    final_reply            chat · "Mình tìm được vài quán bún chả ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố V…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:09:59 conversation=3 turn=6 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:10:09 conversation=3 turn=9 completed  attempt=8   ✓ XONG   7.286s · 3 lần gọi LLM · 50,483 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Gợi ý vài món ăn trưa ở Hà Nội   (chat)
+Trả lời    : Mình tìm được vài món ăn trưa ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên ở Quán Nhỏ Vĩnh Tuy (122 P. Vĩnh Tuy), khoảng 228.000 đồng - Mỳ bò cay kiểu Tứ Xuyên ở Nhà hàng May Mắn (Fortu…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.028s    claimed
+    0.028s    user_message           "Gợi ý vài món ăn trưa ở Hà Nội"   (chat)
+    2.719s    llm                    #1 · 2.683s · 14412 tok (10375 cached)
+    2.719s    llm_output             #1 · → use_tool suggest_dish
+    2.719s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    2.719s    use_tool               suggest_dish
+    4.214s    llm                    #2 · 1.495s · 20302 tok (16260 cached)
+    4.214s    llm_output             #2 · gọi tool suggest_dish
+    4.282s    candidates_sql         [1] lọc cứng (SQL) · gợi ý bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    4.380s    candidates_kept        [2] lọc tiếp · gợi ý bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã gợi ý 607 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 607 món (kept)
+    4.439s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 607 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò lắc muối Tứ Xuyên, Mỳ bò cay kiểu Tứ Xuyên, Đậu Hũ Tứ Xuyên, Rạm cháy tiêu xanh, Lưỡi vịt Trùng Khánh
+    4.440s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    4.441s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    4.441s    tool_result            suggest_dish · suggested · dishes=10
+    4.441s    tool                   suggest_dish · 0.226s
+    7.243s    llm                    #3 · 2.800s · 15769 tok (10694 cached)
+    7.243s    llm_output             #3 · → answer · "Mình tìm được vài món ăn trưa ở Hà Nội nè: {dishes} Bạn muốn đổi khẩu vị thì cứ …"
+    7.260s    ai_dishes              {"named":2,"onAngi":0,"notOnAngi":2,"alreadyShown":0}
+    7.260s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    7.285s    completed
+    7.286s    final_reply            chat · "Mình tìm được vài món ăn trưa ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò lắc muối Tứ Xuyên ở Quán Nhỏ…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:10:09 conversation=3 turn=9 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:10:16 conversation=3 turn=12 completed  attempt=10   ✓ XONG   2.468s · 1 lần gọi LLM · 16,600 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Quán thứ 2 mở cửa mấy giờ?   (chat)
+Trả lời    : Quán thứ hai là Nhà hàng May Mắn; giờ mở cửa được ghi là thứ Hai, 10:00–14:00 và 17:00–22:00.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.026s    claimed
+    0.026s    user_message           "Quán thứ 2 mở cửa mấy giờ?"   (chat)
+    2.440s    llm                    #1 · 2.407s · 16600 tok (10375 cached)
+    2.440s    llm_output             #1 · → answer · "Quán thứ hai là Nhà hàng May Mắn; giờ mở cửa được ghi là thứ Hai, 10:00–14:00 và…"
+    2.440s    model_output           Read · answer · reply 93 ký tự
+    2.468s    completed
+    2.468s    final_reply            "Quán thứ hai là Nhà hàng May Mắn; giờ mở cửa được ghi là thứ Hai, 10:00–14:00 và 17:00–22:00."
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:10:16 conversation=3 turn=12 completed"
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 15:10:19 conversation=3 turn=14 completed  attempt=12   ✓ XONG (1 cảnh báo)   23.306s · 5 lần gọi LLM · 115,605 tokens
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Người dùng : Ở Hà Nội có quán bánh căn Phan Rang không?   (chat)
+Trả lời    : ANGI chưa có thông tin về quán bánh căn Phan Rang ở Hà Nội, nên mình chưa thể xác nhận quán nào bán món này. 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 10 giây: …
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   5.562s  candidates_kept — [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+              ghi nhận tại AgentToolExecutor.SuggestAsync (AgentToolExecutor.cs:2440)
+
+DIỄN BIẾN
+    0.023s    claimed
+    0.023s    user_message           "Ở Hà Nội có quán bánh căn Phan Rang không?"   (chat)
+    3.716s    llm                    #1 · 3.687s · 16812 tok (10375 cached)
+    3.716s    llm_output             #1 · → use_tool suggest_dish
+    3.716s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.716s    use_tool               suggest_dish
+    5.425s    llm                    #2 · 1.708s · 21802 tok (16260 cached)
+    5.425s    llm_output             #2 · gọi tool suggest_dish
+    5.440s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    5.562s  ! candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+    5.562s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 0 (found)
+    5.640s    near_names             không có món tên “bánh căn Phan Rang” (asked) → đưa 25 tên gần đúng (count) cho model chọn
+    5.640s    tool_result            suggest_dish · near_names · nearNames=25
+    5.640s    tool                   suggest_dish · 0.215s
+    7.981s    llm                    #3 · 2.340s · 24358 tok (17680 cached)
+    7.981s    llm_output             #3 · gọi tool suggest_dish
+    8.751s    same_dish_pick         {"name":"bánh căn Phan Rang","offered":1,"applied":true,"kept":[],"dropped":["Bánh canh xá xíu"],"tokens":396}
+    8.751s    tool_result            suggest_dish · not_same_dish
+    8.751s    tool                   suggest_dish · 0.769s
+   10.434s    llm                    #4 · 1.682s · 24480 tok (17680 cached)
+   10.434s    llm_output             #4 · gọi tool search_catalog
+   10.521s    tool_result            search_catalog · near_names · matches=0 nearNames=25
+   10.521s    tool                   search_catalog · 0.086s
+   13.038s    llm                    #5 · 2.516s · 28153 tok (19948 cached)
+   13.038s    llm_output             #5 · → answer · "ANGI chưa có thông tin về quán bánh căn Phan Rang ở Hà Nội, nên mình chưa thể xá…"
+   13.038s    model_output           Act · answer · reply 108 ký tự
+   13.038s    missing_dish_web       {"dish":"bánh căn Phan Rang"}
+   23.280s    web_search             {"status":"ok","places":1,"searches":4,"inputTokens":30107,"cachedTokens":5033,"outputTokens":317,"elapsedMs":10233,"usedToday":3,"providerS…
+   23.306s    completed
+   23.306s    final_reply            "ANGI chưa có thông tin về quán bánh căn Phan Rang ở Hà Nội, nên mình chưa thể xác nhận quán nào bán …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 15:10:19 conversation=3 turn=14 completed"
+

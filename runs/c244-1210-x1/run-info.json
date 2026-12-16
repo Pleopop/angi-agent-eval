@@ -1,0 +1,39 @@
+﻿{
+    "runId":  "c244-1210-x1",
+    "startedAt":  "2026-12-10T13:51:03.3331383+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "c244-complaint",
+                      "c244-insult",
+                      "c244-sweet-like",
+                      "c244-sweet-over-plan",
+                      "c244-route-hk-th-bd",
+                      "c244-route-cg-lb",
+                      "c244-route-landmarks",
+                      "c244-route-3d-2named",
+                      "c244-route-hk-hk-dd",
+                      "c244-banhcuon",
+                      "c244-chagio",
+                      "c244-gap-day4",
+                      "c244-clear-all",
+                      "c244-longbien-lunch",
+                      "c244-add-dishes",
+                      "c244-plan-spicy",
+                      "c244-sour",
+                      "c244-light",
+                      "c244-sweet-list",
+                      "c244-sour-spicy",
+                      "c244-cheap",
+                      "c244-tonight"
+                  ],
+    "repeats":  1,
+    "tokenCap":  6000000,
+    "build":  "build\\wt-1210-c244"
+}

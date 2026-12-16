@@ -1,0 +1,25 @@
+﻿{
+    "runId":  "p1212-wtplace-x2",
+    "startedAt":  "2026-12-12T20:53:43.9551586+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "p1212-hoahongvang",
+                      "p1212-ninhbinh-hoguom",
+                      "p1212-quan1-hoankiem",
+                      "p1212-hhv-hoankiem",
+                      "p1212-past-start",
+                      "p1212-specialty",
+                      "p1212-ok-hoankiem",
+                      "p1212-ok-sontay"
+                  ],
+    "repeats":  2,
+    "tokenCap":  1500000,
+    "build":  "build\\wt-1212-place"
+}

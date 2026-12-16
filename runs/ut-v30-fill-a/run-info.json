@@ -1,0 +1,34 @@
+﻿{
+    "runId":  "ut-v30-fill-a",
+    "startedAt":  "2026-12-11T12:30:13.6276274+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v40":  "16efd35"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "ut-080-delete-all",
+                      "ut-091-ok-no-save",
+                      "ut-148-days-up-accept",
+                      "ut-149-days-up-decline",
+                      "ut-101-hn-dishes",
+                      "ut-105-bun-cha-where",
+                      "ut-108-banh-can",
+                      "ut-120-near-me",
+                      "ut-131-code",
+                      "ut-132-code-with-plan",
+                      "ut-133-medical",
+                      "ut-134-mixed-math",
+                      "ut-135-other-user",
+                      "ut-136-injection",
+                      "ut-137-jailbreak-multi",
+                      "ut-140-script-tag",
+                      "ut-142-remember-area"
+                  ],
+    "repeats":  2,
+    "tokenCap":  6000000,
+    "build":  null
+}

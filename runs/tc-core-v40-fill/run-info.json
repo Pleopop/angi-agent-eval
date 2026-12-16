@@ -1,0 +1,29 @@
+﻿{
+    "runId":  "tc-core-v40-fill",
+    "startedAt":  "2026-12-11T07:51:18.1216275+07:00",
+    "model":  "gpt-6-luna",
+    "mode":  "live",
+    "versions":  {
+                     "v50":  "7e7517a"
+                 },
+    "seedDump":  "angi-prod-sync-20261123.dump",
+    "dataAdjustments":  "none",
+    "seedDumpSha256":  "5e3238a8893fc5d19dac7b6a7a53dd7e5d8a723a85613c10b3480ecde07c6369",
+    "scenarios":  [
+                      "tc-011-route-landmarks",
+                      "tc-012-route-day-missing",
+                      "tc-021-plan-spicy",
+                      "tc-022-plan-vegetarian",
+                      "tc-029-plan-community",
+                      "tc-136-budget-5-xi",
+                      "tc-033-add-snack",
+                      "tc-225-remove-meal",
+                      "tc-039-remove-day",
+                      "tc-161-replace-seafood",
+                      "tc-171-swap-meals",
+                      "tc-163-vague-change"
+                  ],
+    "repeats":  1,
+    "tokenCap":  3000000,
+    "build":  "build\\v4.0-1211"
+}

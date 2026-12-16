@@ -1,0 +1,106 @@
+# gps-near · v50 · lần 1 · conversation 1 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 02:57:45 conversation=1 turn=1 completed  attempt=2   ✓ XONG   8.789s · 2 lần gọi LLM · 39,806 tokens
+
+Người dùng : Gần đây có gì ăn   (chat)
+Trả lời    : Mình tìm được vài lựa chọn quanh vị trí hiện tại của bạn; các quán này chưa khai giờ mở cửa: 🎯 Hợp khẩu vị của bạn: - Cơm gà xào gừng (hợp bữa trưa, bữa tối) ở Nhà hàng Nhật Bản KOKOKARA (Khu Đô Thị …   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.259s    claimed
+    0.266s    user_message           "Gần đây có gì ăn"   (chat)
+    4.562s    llm                    #1 · 4.105s · 26570 tok (0 cached)
+    4.568s    llm_output             #1 · gọi tool suggest_dish
+    4.841s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · giờ mở cửa (hours, rule=now): quán đang mở lúc 02:57 (T7) · 561 món (beforeHours) → bỏ 173 vì giờ mở cửa → còn 388 (afterHours)
+    5.085s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 388 (fromSql) · kiểm tag/bữa 388 (checked) · gộp chi nhánh cùng tên 181 (distinct) · bỏ món đã gợi ý 181 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 181 món (kept)
+    5.179s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 181 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Cơm gà xào gừng, Cơm thố bò, Bò lắc muối Tứ Xuyên, Rạm cháy tiêu xanh, Lưỡi vịt Trùng Khánh
+    5.204s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    5.214s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    5.228s    tool_result            suggest_dish · suggested · dishes=10
+    5.229s    tool                   suggest_dish · 0.655s
+    8.550s    llm                    #2 · 3.316s · 13236 tok (10694 cached)
+    8.552s    llm_output             #2 · → answer · "Mình tìm được vài lựa chọn quanh vị trí hiện tại của bạn; các quán này chưa khai…"
+    8.691s    ai_dishes              {"named":5,"onAngi":3,"notOnAngi":2,"alreadyShown":0}
+    8.694s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    8.784s    completed
+    8.789s    final_reply            chat · "Mình tìm được vài lựa chọn quanh vị trí hiện tại của bạn; các quán này chưa khai giờ mở cửa: 🎯 Hợp …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 02:57:45 conversation=1 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #1 suggest_dish {"province":"Thành phố Hà Nội","count":10,"now":true}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 02:57:54 conversation=1 turn=4 completed  attempt=4   ✓ XONG   5.591s · 2 lần gọi LLM · 50,203 tokens
+
+Người dùng : Gần đây có quán bún nào không   (chat)
+Trả lời    : Mình tìm được vài món có bún quanh vị trí hiện tại của bạn nè: 🎯 Hợp khẩu vị của bạn: - Tô ngon miệng (giò tai, mọc giòn, đậu chiên) ở Bún riêu tóp mỡ mọc giòn Cô Hương Béo - Gamuda Garden (đường 2.5…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.039s    claimed
+    0.039s    user_message           "Gần đây có quán bún nào không"   (chat)
+    2.817s    llm                    #1 · 2.760s · 31749 tok (25425 cached)
+    2.817s    llm_output             #1 · gọi tool suggest_dish
+    2.867s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · giờ mở cửa (hours, rule=now): quán đang mở lúc 02:57 (T7) · 73 món (beforeHours) → bỏ 31 vì giờ mở cửa → còn 42 (afterHours)
+    2.882s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 42 (fromSql) · kiểm tag/bữa 42 (checked) · gộp chi nhánh cùng tên 10 (distinct) · bỏ món đã gợi ý 10 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 10 món (kept)
+    2.902s    suggest_taste          tag [10] · không có khẩu vị nói trong câu · 10 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Tô ngon miệng (giò tai, mọc giòn, đậu chiên), Tô đặc biệt (giò tai, mọc giòn, đậu chiên, bò tái lăn, trứng vịt lộn), Mỳ Udon bò hầm, Bánh canh xá xíu, Mì xào hải sản
+    2.903s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    2.903s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    2.903s    tool_result            suggest_dish · suggested · dishes=10
+    2.903s    tool                   suggest_dish · 0.086s
+    5.523s    llm                    #2 · 2.619s · 18454 tok (10694 cached)
+    5.525s    llm_output             #2 · → answer · "Mình tìm được vài món có bún quanh vị trí hiện tại của bạn nè: {dishes} Giờ này …"
+    5.570s    ai_dishes              {"named":3,"onAngi":2,"notOnAngi":1,"alreadyShown":0}
+    5.571s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    5.591s    completed
+    5.591s    final_reply            chat · "Mình tìm được vài món có bún quanh vị trí hiện tại của bạn nè: 🎯 Hợp khẩu vị của bạn: - Tô ngon miệ…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 02:57:54 conversation=1 turn=4 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #1 suggest_dish {"province":"Thành phố Hà Nội","tagIds":[10],"count":10,"now":true}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 02:58:00 conversation=1 turn=7 completed  attempt=6   ✓ XONG   6.478s · 2 lần gọi LLM · 56,232 tokens
+
+Người dùng : quanh đây có gì ăn tối không   (chat)
+Trả lời    : Mình tìm được vài lựa chọn cho bữa tối quanh vị trí hiện tại của bạn nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ, cách vị trí hiện tạ…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.024s    claimed
+    0.024s    user_message           "quanh đây có gì ăn tối không"   (chat)
+    2.878s    llm                    #1 · 2.844s · 34773 tok (25425 cached)
+    2.879s    llm_output             #1 · gọi tool suggest_dish
+    2.957s    candidates_sql         [1] lọc cứng (SQL) · gợi ý bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 577 món (beforeHours) → bỏ 3 vì giờ mở cửa → còn 574 (afterHours)
+    3.056s    candidates_kept        [2] lọc tiếp · gợi ý bữa tối · từ SQL 574 (fromSql) · kiểm tag/bữa 574 (checked) · gộp chi nhánh cùng tên 253 (distinct) · bỏ món đã gợi ý 239 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 239 món (kept)
+    3.091s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 239 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò tiêu đen trên đĩa nóng, Mỳ E-fu Vịt Sốt Tiêu Đen, Cơm gà sốt tiêu, Mỳ bò cay kiểu Tứ Xuyên, Đậu Hũ Tứ Xuyên
+    3.092s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    3.092s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    3.092s    tool_result            suggest_dish · suggested · dishes=10
+    3.092s    tool                   suggest_dish · 0.213s
+    6.405s    llm                    #2 · 3.312s · 21459 tok (10694 cached)
+    6.405s    llm_output             #2 · → answer · "Mình tìm được vài lựa chọn cho bữa tối quanh vị trí hiện tại của bạn nè: {dishes…"
+    6.459s    ai_dishes              {"named":3,"onAngi":3,"notOnAngi":0,"alreadyShown":0}
+    6.459s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    6.477s    completed
+    6.478s    final_reply            chat · "Mình tìm được vài lựa chọn cho bữa tối quanh vị trí hiện tại của bạn nè: 🎯 Hợp khẩu vị của bạn: - B…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 02:58:00 conversation=1 turn=7 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #1 suggest_dish {"province":"Thành phố Hà Nội","mealSlot":"dinner","count":10}
+
+DẤU HIỆU BACKEND
+  không có

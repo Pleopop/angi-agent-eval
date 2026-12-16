@@ -1,0 +1,194 @@
+# c1216-longbien-provinces · v50 · lần 1 · conversation 1 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-16 16:21:52 conversation=1 turn=1 completed  attempt=2   ✓ XONG (1 cảnh báo)   23.871s · 2 lần gọi LLM · 29,898 tokens
+
+Người dùng : Gợi ý món ăn ở Long Biên   (chat)
+Trả lời    : ANGI chưa có quán nào ở Long Biên, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 13 giây: - Vịt nướng Vân Đình – Quán Hùng H…   (web_only)
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !  10.153s  candidates_sql — [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · tỉnh Thành phố Hà Nội (province) · tag: Món chính (tags) · không lọc nhãn bữa (mealTag=null) · bán kính 2 km (radiusKm) · 0 món (found)
+              ghi nhận tại AgentToolExecutor.RecordSqlStepAsync (AgentToolExecutor.cs:61)
+
+DIỄN BIẾN
+    0.177s    claimed
+    0.183s    user_message           "Gợi ý món ăn ở Long Biên"   (chat)
+    5.471s    llm                    #1 · 5.115s · 11912 tok (0 cached)
+    5.478s    llm_output             #1 · → use_tool suggest_dish
+    5.480s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    5.481s    use_tool               suggest_dish
+    8.809s    llm                    #2 · 3.326s · 17986 tok (0 cached)
+    8.811s    llm_output             #2 · gọi tool suggest_dish
+   10.049s    place_lookup           suggest_dish · “Long Biên” · bản đồ tìm thấy, đã tin · bản đồ trả: Long Biên (locality); Phở hà nội long biên (poi); Trường Mầm Non Thánh Gióng CS2 A17 BT06 KĐT Phố Lưu Khánh Đàm, KĐT Việt Hưng, Giang Biên, Long Biên, Hà Nội (poi)
+   10.153s  ! candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 0 món (found)
+   10.167s    no_data_web            {"place":"Long Biên"}
+   10.170s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 0 (fromSql) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+   10.173s    suggest_search         cần 10 món (count) · tìm được 0 (found)
+   10.186s    tool_result            suggest_dish · nothing_found · dishes=0
+   10.187s    tool                   suggest_dish · 1.370s
+   23.677s    web_search             {"status":"ok","places":5,"searches":4,"inputTokens":27690,"cachedTokens":0,"outputTokens":659,"elapsedMs":13497,"usedToday":1,"providerStat…
+   23.869s    completed
+   23.871s    final_reply            web_only · "ANGI chưa có quán nào ở Long Biên, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ web (chưa…"
+Chi tiết JSON: agent-detail-20261216.log → tìm "2026-12-16 16:21:52 conversation=1 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #2 suggest_dish {"count":10,"area":"Long Biên","areaKind":"ward","areaParts":["Phường Long Biên"]}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-16 16:22:16 conversation=1 turn=4 completed  attempt=4   ✓ XONG (1 cảnh báo)   18.368s · 4 lần gọi LLM · 86,374 tokens
+
+Người dùng : Lập lịch 3 ngày ở Hà Nội   (chat)
+Trả lời    : Lịch 3 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 1.052.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !  14.586s  duplicate_tool — {"name":"get_recommendation"}
+              ghi nhận tại AgentOrchestrator.RunAsync (AgentOrchestrator.cs:236)
+
+DIỄN BIẾN
+    0.029s    claimed
+    0.029s    user_message           "Lập lịch 3 ngày ở Hà Nội"   (chat)
+    6.205s    llm                    #1 · 6.154s · 12696 tok (0 cached)
+    6.206s    llm_output             #1 · → use_tool get_recommendation
+    6.206s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    6.206s    use_tool               get_recommendation
+    9.373s    llm                    #2 · 3.167s · 17341 tok (0 cached)
+    9.373s    llm_output             #2 · gọi tool get_recommendation
+    9.594s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (T4,T5,T6) · 100 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 92 (afterHours)
+    9.751s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 92 (fromSql) · kiểm tag/bữa 92 (checked) · gộp chi nhánh cùng tên 82 (distinct) · bỏ món đã đổi đi 82 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 82 món (kept)
+    9.851s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 82 ứng viên (candidateCount) → chọn 5 (returnedCount)
+    9.910s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (T4,T5,T6) · 697 món (beforeHours) → bỏ 79 vì giờ mở cửa → còn 618 (afterHours)
+   10.019s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 618 (fromSql) · kiểm tag/bữa 618 (checked) · gộp chi nhánh cùng tên 568 (distinct) · bỏ món đã đổi đi 568 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 568 món (kept)
+   10.147s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 568 ứng viên (candidateCount) → chọn 5 (returnedCount)
+   10.224s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (T4,T5,T6) · 684 món (beforeHours) → bỏ 62 vì giờ mở cửa → còn 622 (afterHours)
+   10.338s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 622 (fromSql) · kiểm tag/bữa 622 (checked) · gộp chi nhánh cùng tên 568 (distinct) · bỏ món đã đổi đi 568 (notReplaced) · không lọc theo ngân sách (priceRule=none) · → đưa reco 568 món (kept)
+   10.402s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 568 ứng viên (candidateCount) → chọn 5 (returnedCount)
+   10.493s    tool_result            get_recommendation · mealCoverage=9 warnings=0 suggestedDays=3 items=17
+   10.493s    tool                   get_recommendation · 1.120s
+   14.583s    llm                    #3 · 4.088s · 26365 tok (0 cached)
+   14.583s    llm_output             #3 · gọi tool get_recommendation
+   14.586s  ! duplicate_tool         {"name":"get_recommendation"}
+   14.589s    arranged_draft         {"days":3,"items":9}
+   17.284s    llm                    #4 · 2.694s · 29972 tok (20131 cached)
+   17.284s    llm_output             #4 · → create_proposal · "Lịch {numDays} ngày ở {place} xong rồi nè, tổng khoảng {total}. Bạn xem thử, ưng…"
+   17.286s    model_worded           {"draft":true,"worded":true}
+   17.286s    model_output           Act · create_proposal · reply 103 ký tự
+   17.297s    proposal_output        {"action":"create_proposal","scope":{},"itemCount":9,"changeCount":0,"sourceItemCount":0}
+   18.173s    validation             0 lỗi
+   18.363s    completed              {"proposalVersion":1}
+   18.368s    final_reply            "Lịch 3 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 1.052.000 đồng/người. Bạn xem thử, ưng thì b…"
+Chi tiết JSON: agent-detail-20261216.log → tìm "2026-12-16 16:22:16 conversation=1 turn=4 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=3 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30,"newPlan":true} | state: days=3 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+  gọi #3 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30,"newPlan":true} | state: days=3 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+
+DẤU HIỆU BACKEND
+  ! duplicate_tool (model gọi lại cùng tool)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-16 16:22:34 conversation=1 turn=8 completed  attempt=6   ✓ XONG (1 cảnh báo)   20.628s · 2 lần gọi LLM · 35,811 tokens
+
+Người dùng : Lập lịch 2 ngày ở Sài Gòn   (chat)
+Trả lời    : ANGI hiện chưa có dữ liệu món ăn ở Thành phố Hồ Chí Minh, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 13 giây: Ngày 1: - S…   (web_only)
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   7.281s  state_change_unstaged
+              ghi nhận tại AgentToolExecutor.RecommendAsync (AgentToolExecutor.cs:322)
+
+DIỄN BIẾN
+    0.023s    claimed
+    0.023s    user_message           "Lập lịch 2 ngày ở Sài Gòn"   (chat)
+    4.157s    llm                    #1 · 4.101s · 15649 tok (0 cached)
+    4.157s    llm_output             #1 · → use_tool get_recommendation
+    4.157s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    4.157s    use_tool               get_recommendation
+    7.279s    llm                    #2 · 3.121s · 20162 tok (0 cached)
+    7.279s    llm_output             #2 · gọi tool get_recommendation
+    7.281s  ! state_change_unstaged
+    7.284s    no_data_web            {"place":"Thành phố Hồ Chí Minh"}
+    7.286s    tool_result            get_recommendation · province_without_data · items=0 provincesWithoutData=1
+    7.286s    tool                   get_recommendation · 0.007s
+   20.584s    web_search             {"status":"ok","places":6,"searches":5,"inputTokens":29897,"cachedTokens":4993,"outputTokens":803,"elapsedMs":13293,"usedToday":2,"providerS…
+   20.628s    completed
+   20.628s    final_reply            web_only · "ANGI hiện chưa có dữ liệu món ăn ở Thành phố Hồ Chí Minh, mình tìm tham khảo trên web cho bạn nè: 🌐…"
+Chi tiết JSON: agent-detail-20261216.log → tìm "2026-12-16 16:22:34 conversation=1 turn=8 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=2 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hồ Chí Minh","scope":"full","topK":30,"newPlan":true} | state: days=2 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+
+DẤU HIỆU BACKEND
+  ! state_change_unstaged (state đổi mà không qua xác nhận)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-16 16:22:55 conversation=1 turn=11 completed  attempt=8   ✓ XONG (1 cảnh báo)   23.457s · 2 lần gọi LLM · 36,232 tokens
+
+Người dùng : Lập lịch 4 ngày ở Ninh Bình   (chat)
+Trả lời    : ANGI hiện chưa có dữ liệu món ăn ở Tỉnh Ninh Bình, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 16 giây: Ngày 1: - Sáng: Mi…   (web_only)
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   7.122s  state_change_unstaged
+              ghi nhận tại AgentToolExecutor.RecommendAsync (AgentToolExecutor.cs:322)
+
+DIỄN BIẾN
+    0.019s    claimed
+    0.019s    user_message           "Lập lịch 4 ngày ở Ninh Bình"   (chat)
+    4.298s    llm                    #1 · 4.265s · 16064 tok (10376 cached)
+    4.298s    llm_output             #1 · → use_tool get_recommendation
+    4.298s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    4.298s    use_tool               get_recommendation
+    7.120s    llm                    #2 · 2.821s · 20168 tok (14688 cached)
+    7.120s    llm_output             #2 · gọi tool get_recommendation
+    7.122s  ! state_change_unstaged
+    7.124s    no_data_web            {"place":"Tỉnh Ninh Bình"}
+    7.124s    tool_result            get_recommendation · province_without_data · items=0 provincesWithoutData=1
+    7.124s    tool                   get_recommendation · 0.004s
+   23.182s    web_search             {"status":"ok","places":9,"searches":5,"inputTokens":30233,"cachedTokens":4993,"outputTokens":1359,"elapsedMs":16055,"usedToday":3,"provider…
+   23.456s    completed
+   23.457s    final_reply            web_only · "ANGI hiện chưa có dữ liệu món ăn ở Tỉnh Ninh Bình, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham k…"
+Chi tiết JSON: agent-detail-20261216.log → tìm "2026-12-16 16:22:55 conversation=1 turn=11 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=4 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+  gọi #2 get_recommendation {"province":"Tỉnh Ninh Bình","scope":"full","topK":30,"newPlan":true} | state: days=4 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-23 origin=none
+
+DẤU HIỆU BACKEND
+  ! state_change_unstaged (state đổi mà không qua xác nhận)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-16 16:23:19 conversation=1 turn=14 completed  attempt=10   ✓ XONG   17.565s · 2 lần gọi LLM · 42,759 tokens
+
+Người dùng : 1 ngày ở Đà Nẵng ăn gì?   (chat)
+Trả lời    : ANGI hiện chưa có dữ liệu món ăn ở Đà Nẵng, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 12 giây: - Mỳ Quảng tôm thịt – Mỳ …   (web_only)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.028s    claimed
+    0.028s    user_message           "1 ngày ở Đà Nẵng ăn gì?"   (chat)
+    2.901s    llm                    #1 · 2.848s · 16445 tok (10376 cached)
+    2.901s    llm_output             #1 · → use_tool suggest_dish
+    2.901s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    2.901s    use_tool               suggest_dish
+    5.046s    llm                    #2 · 2.144s · 26314 tok (0 cached)
+    5.046s    llm_output             #2 · gọi tool suggest_dish
+    5.067s    suggest_search         cần 10 món (count) · tìm được 0 (found)
+    5.069s    no_data_web            {"place":"Đà Nẵng"}
+    5.069s    tool_result            suggest_dish · province_without_data · catalogProvinces=1 dishes=0
+    5.069s    tool                   suggest_dish · 0.024s
+   17.528s    web_search             {"status":"ok","places":5,"searches":3,"inputTokens":27425,"cachedTokens":4993,"outputTokens":717,"elapsedMs":12458,"usedToday":4,"providerS…
+   17.565s    completed
+   17.565s    final_reply            web_only · "ANGI hiện chưa có dữ liệu món ăn ở Đà Nẵng, mình tìm tham khảo trên web cho bạn nè: 🌐 Tham khảo từ …"
+Chi tiết JSON: agent-detail-20261216.log → tìm "2026-12-16 16:23:19 conversation=1 turn=14 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #2 suggest_dish {"count":10,"area":"Đà Nẵng","mealSlots":["breakfast","lunch","dinner"],"areaKind":"province"}
+
+DẤU HIỆU BACKEND
+  không có

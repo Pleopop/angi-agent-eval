@@ -1,0 +1,35 @@
+# p1212-past-start · v50 · lần 2 · conversation 13 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 20:56:00 conversation=13 turn=1 completed  attempt=2   ✓ XONG   7.968s · 3 lần gọi LLM · 50,290 tokens
+
+Người dùng : Lập lịch bắt đầu từ ngày hôm qua đi   (chat)
+Trả lời    : Ngày hôm qua, 11/12/2026, đã qua nên mình chưa lập lịch và hiện lịch chưa có ngày bắt đầu. Bạn muốn chọn ngày bắt đầu nào khác, hay để lịch không ghi ngày bắt đầu?
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.018s    claimed
+    0.018s    user_message           "Lập lịch bắt đầu từ ngày hôm qua đi"   (chat)
+    3.108s    llm                    #1 · 3.071s · 11900 tok (0 cached)
+    3.108s    llm_output             #1 · → use_tool get_recommendation
+    3.108s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    3.108s    use_tool               get_recommendation
+    5.687s    llm                    #2 · 2.578s · 16479 tok (0 cached)
+    5.687s    llm_output             #2 · gọi tool get_recommendation
+    5.688s    past_start_date_cleared
+    5.688s    tool_result            get_recommendation · past_start_date
+    5.688s    tool                   get_recommendation · 0.001s
+    7.941s    llm                    #3 · 2.252s · 21911 tok (20155 cached)
+    7.941s    llm_output             #3 · → answer · "Ngày hôm qua, 11/12/2026, đã qua nên mình chưa lập lịch và hiện lịch chưa có ngà…"
+    7.941s    model_output           Act · answer · reply 163 ký tự
+    7.968s    completed
+    7.968s    final_reply            "Ngày hôm qua, 11/12/2026, đã qua nên mình chưa lập lịch và hiện lịch chưa có ngày bắt đầu. Bạn muốn …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 20:56:00 conversation=13 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=3 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-11 origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=3 meals=breakfast+lunch+dinner budget=null taste=- start=2026-12-11 origin=none
+
+DẤU HIỆU BACKEND
+  ! past_start_date_cleared (ngày bắt đầu đã qua bị xóa)

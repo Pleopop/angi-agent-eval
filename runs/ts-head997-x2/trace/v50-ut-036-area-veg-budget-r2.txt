@@ -1,0 +1,74 @@
+# ut-036-area-veg-budget · v50 · lần 2 · conversation 17 · PASS
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:42:43 conversation=17 turn=1 completed  attempt=2   ✓ XONG (1 cảnh báo)   25.851s · 5 lần gọi LLM · 103,917 tokens
+
+Người dùng : Ngày 1 Hoàn Kiếm, ngày 2 Tây Hồ; mình ăn chay, 200k mỗi ngày   (chat)
+Trả lời    : Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 288.000 đồng/người. Ngày 2, các bữa lấy quán gần Tây Hồ nhất trên ANGI, xa khoảng 5,9 km; bạn xem thử, ưng thì bảo mình chốt nhé! 🌐 Tham khảo t…
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !  12.440s  duplicate_tool — {"name":"get_recommendation"}
+              ghi nhận tại AgentOrchestrator.RunAsync (AgentOrchestrator.cs:236)
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "Ngày 1 Hoàn Kiếm, ngày 2 Tây Hồ; mình ăn chay, 200k mỗi ngày"   (chat)
+    3.947s    llm                    #1 · 3.915s · 11687 tok (0 cached)
+    3.947s    llm_output             #1 · → use_tool locate_places
+    3.947s    model_output           Read · use_tool locate_places · reply 0 ký tự
+    3.947s    use_tool               locate_places
+    5.742s    llm                    #2 · 1.794s · 17368 tok (0 cached)
+    5.742s    llm_output             #2 · gọi tool locate_places
+    5.749s    place_lookup           locate_places · “Hoàn Kiếm” · khớp địa chỉ quán ANGI
+    5.749s    place_lookup           locate_places · “Hoàn Kiếm” · khớp địa chỉ quán ANGI
+    5.749s    place_lookup           locate_places · “Tây Hồ” · bản đồ tìm thấy, đã tin · bản đồ trả: Tây Hồ (locality); Công An Thành Phố Hà Nội - Cơ Sở Tây Hồ (poi); Tây Hồ (locality)
+    5.749s    locate_places          {"days":2,"tripArea":false,"unresolved":0,"zones":0,"zonesUnresolved":0,"moved":0}
+    5.750s    tool_result            locate_places · located · unresolved=0 wholeProvinceDays=0 dayAreas=2 catalogProvinces=1 itineraryChangedDays=0 outsideTrip=0
+    5.750s    tool                   locate_places · 0.008s
+    8.455s    llm                    #3 · 2.705s · 21552 tok (20020 cached)
+    8.455s    llm_output             #3 · gọi tool get_recommendation
+    8.463s    scope_split            {"parts":2}
+    8.484s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 28 món (beforeHours) → bỏ 3 vì giờ mở cửa → còn 25 (afterHours)
+    8.496s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 25 (fromSql) · kiểm tag/bữa 25 (checked) · gộp chi nhánh cùng tên 21 (distinct) · bỏ món đã đổi đi 21 (notReplaced) · ngân sách 66.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 21 món (kept)
+    8.525s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 21 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    8.547s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 160 món (beforeHours) → bỏ 3 vì giờ mở cửa → còn 157 (afterHours)
+    8.570s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 157 (fromSql) · kiểm tag/bữa 157 (checked) · gộp chi nhánh cùng tên 151 (distinct) · bỏ món đã đổi đi 151 (notReplaced) · ngân sách 66.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 34 món (kept)
+    8.605s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 34 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    8.627s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 160 món (beforeHours) → bỏ 3 vì giờ mở cửa → còn 157 (afterHours)
+    8.650s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 157 (fromSql) · kiểm tag/bữa 157 (checked) · gộp chi nhánh cùng tên 151 (distinct) · bỏ món đã đổi đi 151 (notReplaced) · ngân sách 66.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 34 món (kept)
+    8.685s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 34 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    8.738s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 2 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 78 món (beforeHours) → bỏ 4 vì giờ mở cửa → còn 74 (afterHours)
+    8.756s    candidates_kept        [2] lọc tiếp · lập lịch ngày 2 bữa sáng · từ SQL 74 (fromSql) · kiểm tag/bữa 74 (checked) · gộp chi nhánh cùng tên 64 (distinct) · bỏ món đã đổi đi 64 (notReplaced) · ngân sách 66.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 39 món (kept)
+    8.791s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 39 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    8.838s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 2 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 421 món (beforeHours) → bỏ 16 vì giờ mở cửa → còn 405 (afterHours)
+    8.894s    candidates_kept        [2] lọc tiếp · lập lịch ngày 2 bữa trưa · từ SQL 405 (fromSql) · kiểm tag/bữa 405 (checked) · gộp chi nhánh cùng tên 385 (distinct) · bỏ món đã đổi đi 385 (notReplaced) · ngân sách 66.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 83 món (kept)
+    8.944s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 83 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    8.994s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 2 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 420 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 412 (afterHours)
+    9.043s    candidates_kept        [2] lọc tiếp · lập lịch ngày 2 bữa tối · từ SQL 412 (fromSql) · kiểm tag/bữa 412 (checked) · gộp chi nhánh cùng tên 390 (distinct) · bỏ món đã đổi đi 390 (notReplaced) · ngân sách 66.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 83 món (kept)
+    9.082s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 83 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    9.085s    tool_result            get_recommendation · mealCoverage=6 warnings=4 suggestedDays=2 scopedResults=2
+    9.085s    tool                   get_recommendation · 0.630s
+   12.439s    llm                    #4 · 3.354s · 25025 tok (20020 cached)
+   12.439s    llm_output             #4 · gọi tool get_recommendation
+   12.440s  ! duplicate_tool         {"name":"get_recommendation"}
+   12.440s    arranged_draft         {"days":2,"items":6}
+   15.070s    llm                    #5 · 2.630s · 28285 tok (19948 cached)
+   15.070s    llm_output             #5 · → create_proposal · "Lịch {numDays} ngày ở {place} xong rồi nè, tổng khoảng {total}. Ngày 2, các bữa …"
+   15.070s    model_worded           {"draft":true,"worded":true}
+   15.070s    model_output           Act · create_proposal · reply 173 ký tự
+   15.070s    proposal_output        {"action":"create_proposal","scope":{},"itemCount":6,"changeCount":0}
+   15.225s    validation             0 lỗi
+   15.226s    empty_place_web        {"places":"Tây Hồ"}
+   25.823s    web_search             {"status":"ok","places":5,"searches":4,"inputTokens":29872,"cachedTokens":5032,"outputTokens":672,"elapsedMs":10596,"usedToday":5,"providerS…
+   25.850s    completed              {"proposalVersion":1}
+   25.851s    final_reply            "Lịch 2 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 288.000 đồng/người. Ngày 2, các bữa lấy quán…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:42:43 conversation=17 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=2 meals=breakfast+lunch+dinner budget=400000 taste=- start=null origin=none
+  gọi #2 locate_places {"stops":[{"days":[1],"place":"Hoàn Kiếm","kind":"ward","parts":["Phường Hoàn Kiếm","Hoàn Kiếm"]},{"days":[2],"place":"Tây Hồ","kind":"ward","parts":["Phường Tây Hồ","Tây Hồ"]}]}
+  gọi #3 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","excludeTagIds":[5],"topK":30} | state: days=2 meals=breakfast+lunch+dinner budget=400000 taste=- start=null origin=none
+  gọi #4 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","excludeTagIds":[5],"topK":30} | state: days=2 meals=breakfast+lunch+dinner budget=400000 taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  ! duplicate_tool (model gọi lại cùng tool)

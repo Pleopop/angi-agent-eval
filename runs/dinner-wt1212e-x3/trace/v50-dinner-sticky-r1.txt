@@ -1,0 +1,54 @@
+# dinner-sticky · v50 · lần 1 · conversation 1 · FAIL
+
+Lỗi chấm điểm:
+  - proposal should be true
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 01:09:03 conversation=1 turn=1 completed  attempt=2   ✓ XONG   4.999s · 1 lần gọi LLM · 11,557 tokens
+
+Người dùng : Lập lịch 1 ngày, chỉ bữa tối   (chat)
+Trả lời    : Mình hiểu bạn muốn lịch 1 ngày, chỉ có bữa tối. Bạn muốn ăn ở đâu?
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.224s    claimed
+    0.231s    user_message           "Lập lịch 1 ngày, chỉ bữa tối"   (chat)
+    4.859s    llm                    #1 · 4.471s · 11557 tok (0 cached)
+    4.868s    llm_output             #1 · → clarify · "Mình hiểu bạn muốn lịch 1 ngày, chỉ có bữa tối. Bạn muốn ăn ở đâu?"
+    4.872s    model_output           Read · clarify · reply 66 ký tự
+    4.917s    intake                 {"stage":"details"}
+    4.996s    completed
+    4.999s    final_reply            "Mình hiểu bạn muốn lịch 1 ngày, chỉ có bữa tối. Bạn muốn ăn ở đâu?"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 01:09:03 conversation=1 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=1 meals=dinner budget=null taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 01:09:08 conversation=1 turn=3 completed  attempt=4   ✓ XONG   3.979s · 1 lần gọi LLM · 11,834 tokens
+
+Người dùng : Lập lịch 2 ngày, 800k cả chuyến   (chat)
+Trả lời    : Mình hiểu bạn muốn lịch 2 ngày, chỉ bữa tối, ngân sách 800k cho cả chuyến. Bạn muốn đi ăn ở đâu?
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.039s    claimed
+    0.039s    user_message           "Lập lịch 2 ngày, 800k cả chuyến"   (chat)
+    3.950s    llm                    #1 · 3.892s · 11834 tok (10375 cached)
+    3.952s    llm_output             #1 · → clarify · "Mình hiểu bạn muốn lịch 2 ngày, chỉ bữa tối, ngân sách 800k cho cả chuyến. Bạn m…"
+    3.952s    model_output           Read · clarify · reply 96 ký tự
+    3.958s    intake                 {"stage":"details"}
+    3.979s    completed
+    3.979s    final_reply            "Mình hiểu bạn muốn lịch 2 ngày, chỉ bữa tối, ngân sách 800k cho cả chuyến. Bạn muốn đi ăn ở đâu?"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 01:09:08 conversation=1 turn=3 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=2 meals=dinner budget=800000 taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  không có

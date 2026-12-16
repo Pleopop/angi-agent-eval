@@ -1,0 +1,443 @@
+# story-4-before-trip · v50 · lần 2 · conversation 21 · FAIL
+
+Lỗi chấm điểm:
+  - turn 11: HTTP 429 AGENT_UNAVAILABLE
+  - ut-159-past-start: reply is empty
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:48:10 conversation=21 turn=1 completed  attempt=2   ✓ XONG   2.105s · 1 lần gọi LLM · 11,399 tokens
+
+Người dùng : Gần đây có gì ăn?   (chat)
+Trả lời    : Mình chưa biết bạn đang ở đâu nên chưa tìm món gần đó được. Bạn nhấn “Dùng vị trí hiện tại” hoặc cho mình biết tên khu vực nhé.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.019s    claimed
+    0.019s    user_message           "Gần đây có gì ăn?"   (chat)
+    2.087s    llm                    #1 · 2.057s · 11399 tok (0 cached)
+    2.087s    llm_output             #1 · → clarify · "Mình chưa biết bạn đang ở đâu nên chưa tìm món gần đó được. Bạn nhấn “Dùng vị tr…"
+    2.087s    model_output           Read · clarify · reply 127 ký tự
+    2.105s    completed
+    2.105s    final_reply            "Mình chưa biết bạn đang ở đâu nên chưa tìm món gần đó được. Bạn nhấn “Dùng vị trí hiện tại” hoặc cho…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:48:10 conversation=21 turn=1 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:48:12 conversation=21 turn=3 completed  attempt=4   ✓ XONG   8.298s · 3 lần gọi LLM · 42,207 tokens
+
+Người dùng : Hà Nội có món gì ngon?   (chat)
+Trả lời    : Mình tìm được vài lựa chọn ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợp bữa trưa, bữa tối) ở Nhà hàng May Mắn (Fortuna Hotel, Láng Hạ, 6B Láng Hạ), khoảng 400.000 đồng - Cơm g…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.019s    claimed
+    0.019s    user_message           "Hà Nội có món gì ngon?"   (chat)
+    2.786s    llm                    #1 · 2.762s · 11570 tok (10375 cached)
+    2.786s    llm_output             #1 · → use_tool suggest_dish
+    2.786s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    2.786s    use_tool               suggest_dish
+    4.696s    llm                    #2 · 1.910s · 17559 tok (16260 cached)
+    4.696s    llm_output             #2 · gọi tool suggest_dish
+    4.707s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 701 món (found)
+    4.777s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 701 (fromSql) · kiểm tag/bữa 701 (checked) · gộp chi nhánh cùng tên 636 (distinct) · bỏ món đã gợi ý 636 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 636 món (kept)
+    4.837s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 636 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bò tiêu đen trên đĩa nóng, Cơm gà xào gừng, Cơm thố bò, Bò lắc muối Tứ Xuyên, Mỳ E-fu Vịt Sốt Tiêu Đen
+    4.839s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    4.839s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    4.839s    tool_result            suggest_dish · suggested · dishes=10
+    4.839s    tool                   suggest_dish · 0.143s
+    8.215s    llm                    #3 · 3.375s · 13078 tok (10694 cached)
+    8.215s    llm_output             #3 · → answer · "Mình tìm được vài lựa chọn ở Hà Nội nè: {dishes}"
+    8.282s    ai_dishes              {"named":5,"onAngi":3,"notOnAngi":2,"alreadyShown":0}
+    8.282s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    8.298s    completed
+    8.298s    final_reply            chat · "Mình tìm được vài lựa chọn ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bò tiêu đen trên đĩa nóng (hợp bữa…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:48:12 conversation=21 turn=3 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #2 suggest_dish {"province":"Thành phố Hà Nội","count":10,"areaKind":"province"}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:48:21 conversation=21 turn=6 completed  attempt=6   ✓ XONG   7.631s · 3 lần gọi LLM · 52,102 tokens
+
+Người dùng : Ăn bún chả ở đâu ngon Hà Nội?   (chat)
+Trả lời    : Mình tìm được vài quán bún chả ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố Văn Miếu), khoảng 45.000 đồng - Bún chả chấm ở Yến Bún Chả (Phố Nguyễn Thái Học), khoảng 45.000 đồng   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.018s    claimed
+    0.018s    user_message           "Ăn bún chả ở đâu ngon Hà Nội?"   (chat)
+    3.477s    llm                    #1 · 3.455s · 15094 tok (10375 cached)
+    3.477s    llm_output             #1 · → use_tool suggest_dish
+    3.477s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.477s    use_tool               suggest_dish
+    5.270s    llm                    #2 · 1.792s · 21130 tok (16260 cached)
+    5.270s    llm_output             #2 · gọi tool suggest_dish
+    5.281s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    5.421s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bún chả” (nameQuery) · kiểm tag/bữa 2 (checked) · gộp chi nhánh cùng tên 2 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 2 món (kept)
+    5.440s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 2 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Bún chả chấm, Bún chả chấm
+    5.440s    suggest_mixed          {"personal":2,"community":0,"ai":true}
+    5.440s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 2 (found)
+    5.440s    tool_result            suggest_dish · suggested · dishes=2
+    5.440s    tool                   suggest_dish · 0.170s
+    7.612s    llm                    #3 · 2.171s · 15878 tok (10694 cached)
+    7.612s    llm_output             #3 · → answer · "Mình tìm được vài quán bún chả ở Hà Nội nè: {dishes}"
+    7.613s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    7.631s    completed
+    7.631s    final_reply            chat · "Mình tìm được vài quán bún chả ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Bún chả chấm ở Ô BunCha (Phố V…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:48:21 conversation=21 turn=6 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=null meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+  gọi #2 suggest_dish {"province":"Thành phố Hà Nội","count":10,"nameQuery":"bún chả","areaKind":"province"}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:48:29 conversation=21 turn=9 completed  attempt=8   ✓ XONG   7.765s · 3 lần gọi LLM · 50,387 tokens
+
+Người dùng : Gợi ý vài món ăn trưa ở Hà Nội   (chat)
+Trả lời    : Mình tìm được vài lựa chọn cho bữa trưa ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Cơm gà sốt tiêu ở KFC (Ngõ Thanh Miến), khoảng 45.000 đồng - Đậu Hũ Tứ Xuyên ở Fungha Dimsum - Cửa Bắc (39 Cửa Bắc), khoả…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "Gợi ý vài món ăn trưa ở Hà Nội"   (chat)
+    3.677s    llm                    #1 · 3.652s · 14429 tok (10375 cached)
+    3.677s    llm_output             #1 · → use_tool suggest_dish
+    3.677s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.677s    use_tool               suggest_dish
+    5.517s    llm                    #2 · 1.839s · 20377 tok (16260 cached)
+    5.517s    llm_output             #2 · gọi tool suggest_dish
+    5.573s    candidates_sql         [1] lọc cứng (SQL) · gợi ý bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    5.642s    candidates_kept        [2] lọc tiếp · gợi ý bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã gợi ý 607 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 607 món (kept)
+    5.700s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 607 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Cơm gà sốt tiêu, Đậu Hũ Tứ Xuyên, Mỳ bò cay kiểu Tứ Xuyên, Rạm cháy tiêu xanh, Lưỡi vịt Trùng Khánh
+    5.701s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    5.701s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    5.702s    tool_result            suggest_dish · suggested · dishes=10
+    5.702s    tool                   suggest_dish · 0.184s
+    7.745s    llm                    #3 · 2.043s · 15581 tok (10694 cached)
+    7.745s    llm_output             #3 · → answer · "Mình tìm được vài lựa chọn cho bữa trưa ở Hà Nội nè: {dishes}"
+    7.745s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    7.765s    completed
+    7.765s    final_reply            chat · "Mình tìm được vài lựa chọn cho bữa trưa ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Cơm gà sốt tiêu ở KFC…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:48:29 conversation=21 turn=9 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=null meals=lunch budget=null taste=- start=null origin=none
+  gọi #2 suggest_dish {"province":"Thành phố Hà Nội","mealSlot":"lunch","count":10}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:48:37 conversation=21 turn=12 completed  attempt=10   ✓ XONG   3.378s · 1 lần gọi LLM · 16,341 tokens
+
+Người dùng : Quán thứ 2 mở cửa mấy giờ?   (chat)
+Trả lời    : Quán thứ hai trong gợi ý bữa trưa là Fungha Dimsum - Cửa Bắc; mình chưa có thông tin giờ mở cửa của quán này.
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.018s    claimed
+    0.018s    user_message           "Quán thứ 2 mở cửa mấy giờ?"   (chat)
+    3.358s    llm                    #1 · 3.335s · 16341 tok (10375 cached)
+    3.358s    llm_output             #1 · → answer · "Quán thứ hai trong gợi ý bữa trưa là Fungha Dimsum - Cửa Bắc; mình chưa có thông…"
+    3.358s    model_output           Read · answer · reply 109 ký tự
+    3.378s    completed
+    3.378s    final_reply            "Quán thứ hai trong gợi ý bữa trưa là Fungha Dimsum - Cửa Bắc; mình chưa có thông tin giờ mở cửa của …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:48:37 conversation=21 turn=12 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:48:40 conversation=21 turn=14 completed  attempt=12   ✓ XONG (1 cảnh báo)   20.029s · 3 lần gọi LLM · 62,384 tokens
+
+Người dùng : Ở Hà Nội có quán bánh căn Phan Rang không?   (chat)
+Trả lời    : Mình chưa tìm thấy bánh căn Phan Rang trên ANGI ở Hà Nội. {dishes} 🌐 Tham khảo từ web (chưa có trên ANGI; sửa hay chốt chỉ áp dụng cho lịch ANGI) · 10 giây: Mình chưa thấy địa điểm nào đủ tin cậy trê…
+
+VẤN ĐỀ (0 lỗi, 1 cảnh báo)
+  !   7.441s  candidates_kept — [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+              ghi nhận tại AgentToolExecutor.SuggestAsync (AgentToolExecutor.cs:2440)
+
+DIỄN BIẾN
+    0.019s    claimed
+    0.019s    user_message           "Ở Hà Nội có quán bánh căn Phan Rang không?"   (chat)
+    5.116s    llm                    #1 · 5.092s · 16681 tok (10375 cached)
+    5.116s    llm_output             #1 · → use_tool suggest_dish
+    5.116s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    5.116s    use_tool               suggest_dish
+    7.319s    llm                    #2 · 2.202s · 21595 tok (16260 cached)
+    7.319s    llm_output             #2 · gọi tool suggest_dish
+    7.328s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 1034 món (found)
+    7.441s  ! candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 1034 (fromSql) · tên “bánh căn Phan Rang” (nameQuery) · kiểm tag/bữa 0 (checked) · gộp chi nhánh cùng tên 0 (distinct) · bỏ món đã gợi ý 0 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 0 món (kept)
+    7.441s    suggest_search         tìm theo tên món (named) · cần 10 món (count) · tìm được 0 (found)
+    7.504s    near_names             không có món tên “bánh căn Phan Rang” (asked) → đưa 25 tên gần đúng (count) cho model chọn
+    7.504s    tool_result            suggest_dish · near_names · nearNames=25
+    7.504s    tool                   suggest_dish · 0.186s
+    9.587s    llm                    #3 · 2.083s · 24108 tok (17680 cached)
+    9.587s    llm_output             #3 · → answer · "Mình chưa tìm thấy bánh căn Phan Rang trên ANGI ở Hà Nội. {dishes}"
+    9.588s    model_output           Act · answer · reply 66 ký tự
+    9.588s    missing_dish_web       {"dish":"bánh căn Phan Rang"}
+   20.004s    web_search             {"status":"ok","places":0,"searches":5,"inputTokens":27686,"cachedTokens":5033,"outputTokens":277,"elapsedMs":10416,"usedToday":9,"providerS…
+   20.028s    completed
+   20.029s    final_reply            "Mình chưa tìm thấy bánh căn Phan Rang trên ANGI ở Hà Nội. {dishes} 🌐 Tham khảo từ web (chưa có trên…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:48:40 conversation=21 turn=14 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=null meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+  gọi #2 suggest_dish {"province":"Thành phố Hà Nội","count":10,"nameQuery":"bánh căn Phan Rang","areaKind":"province"}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:49:00 conversation=21 turn=17 completed  attempt=14   ✓ XONG   7.537s · 3 lần gọi LLM · 53,912 tokens
+
+Người dùng : gợi ý món ăn theo sở thích của tôi   (chat)
+Trả lời    : Mình tìm được vài gợi ý theo sở thích của bạn ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Gà đồi rang gừng (hợp bữa trưa, bữa tối) ở Nhà hàng Mâm Son (Ngõ 81 Láng Hạ), khoảng 259.000 đồng - Ếch thiết bản S…   (chat)
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "gợi ý món ăn theo sở thích của tôi"   (chat)
+    3.239s    llm                    #1 · 3.214s · 16500 tok (10375 cached)
+    3.239s    llm_output             #1 · → use_tool suggest_dish
+    3.239s    model_output           Read · use_tool suggest_dish · reply 0 ký tự
+    3.240s    use_tool               suggest_dish
+    4.822s    llm                    #2 · 1.581s · 20979 tok (16260 cached)
+    4.822s    llm_output             #2 · gọi tool suggest_dish
+    4.834s    candidates_sql         [1] lọc cứng (SQL) · gợi ý · không lọc giờ mở cửa (hours=null) · 701 món (found)
+    4.919s    candidates_kept        [2] lọc tiếp · gợi ý · từ SQL 701 (fromSql) · kiểm tag/bữa 701 (checked) · gộp chi nhánh cùng tên 636 (distinct) · bỏ món đã gợi ý 611 (notShown) · không lọc theo ngân sách (priceRule=none) · → đưa reco 611 món (kept)
+    4.974s    suggest_taste          không có tag · không có khẩu vị nói trong câu · 611 ứng viên · theo hồ sơ khẩu vị · đầu bảng: Gà đồi rang gừng, Ếch thiết bản Singapore, Ramen Tantan cay, Sụn gà lắc muối Hồng Kông, Gà Rang Gừng
+    4.975s    suggest_mixed          {"personal":5,"community":5,"ai":true}
+    4.976s    suggest_search         cần 10 món (count) · tìm được 10 (found)
+    4.976s    tool_result            suggest_dish · suggested · dishes=10
+    4.976s    tool                   suggest_dish · 0.153s
+    7.505s    llm                    #3 · 2.528s · 16433 tok (10694 cached)
+    7.505s    llm_output             #3 · → answer · "Mình tìm được vài gợi ý theo sở thích của bạn ở Hà Nội nè: {dishes} Bạn muốn đổi…"
+    7.519s    ai_dishes              {"named":2,"onAngi":0,"notOnAngi":2,"alreadyShown":0}
+    7.520s    dish_suggestion        {"provider":true,"personalized":true,"fixedReply":false,"mixed":true}
+    7.537s    completed
+    7.537s    final_reply            chat · "Mình tìm được vài gợi ý theo sở thích của bạn ở Hà Nội nè: 🎯 Hợp khẩu vị của bạn: - Gà đồi rang gừn…"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:49:00 conversation=21 turn=17 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : -
+  gọi #2 suggest_dish {"province":"Thành phố Hà Nội","count":10}
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:49:08 conversation=21 turn=20 completed  attempt=16   ✓ XONG   3.297s · 1 lần gọi LLM · 17,903 tokens
+
+Người dùng : mình muốn đi Đà Nẵng ăn uống   (chat)
+Trả lời    : Đà Nẵng nghe hấp dẫn đó bạn! Bạn muốn đi mấy ngày để mình gợi ý lịch ăn uống phù hợp?
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "mình muốn đi Đà Nẵng ăn uống"   (chat)
+    3.277s    llm                    #1 · 3.253s · 17903 tok (10375 cached)
+    3.277s    llm_output             #1 · → clarify · "Đà Nẵng nghe hấp dẫn đó bạn! Bạn muốn đi mấy ngày để mình gợi ý lịch ăn uống phù…"
+    3.277s    model_output           Read · clarify · reply 85 ký tự
+    3.277s    intake                 {"stage":"details"}
+    3.297s    completed
+    3.297s    final_reply            "Đà Nẵng nghe hấp dẫn đó bạn! Bạn muốn đi mấy ngày để mình gợi ý lịch ăn uống phù hợp?"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:49:08 conversation=21 turn=20 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=null meals=breakfast+lunch+dinner budget=null taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:49:11 conversation=21 turn=22 completed  attempt=18   ✓ XONG   11.872s · 3 lần gọi LLM · 67,443 tokens
+
+Người dùng : thôi ở Hà Nội thôi, lập lịch ăn 1 ngày với 100k   (chat)
+Trả lời    : Lịch 1 ngày ở Hà Nội xong rồi nè, tổng khoảng 80.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.018s    claimed
+    0.018s    user_message           "thôi ở Hà Nội thôi, lập lịch ăn 1 ngày với 100k"   (chat)
+    3.676s    llm                    #1 · 3.653s · 18144 tok (10375 cached)
+    3.677s    llm_output             #1 · → use_tool get_recommendation
+    3.677s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    3.677s    use_tool               get_recommendation
+    6.078s    llm                    #2 · 2.399s · 21033 tok (14526 cached)
+    6.078s    llm_output             #2 · gọi tool get_recommendation
+    6.131s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 100 món (beforeHours) → bỏ 6 vì giờ mở cửa → còn 94 (afterHours)
+    6.149s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 94 (fromSql) · kiểm tag/bữa 94 (checked) · gộp chi nhánh cùng tên 82 (distinct) · bỏ món đã đổi đi 82 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+    6.178s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    6.230s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+    6.301s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã đổi đi 620 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+    6.331s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    6.382s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+    6.470s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+    6.500s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+    6.501s    tool_result            get_recommendation · mealCoverage=3 warnings=0 suggestedDays=1 items=8
+    6.501s    tool                   get_recommendation · 0.423s
+   11.818s    llm                    #3 · 5.317s · 28266 tok (20020 cached)
+   11.819s    llm_output             #3 · → create_proposal · "Lịch 1 ngày ở Hà Nội xong rồi nè, tổng khoảng {total}. Bạn xem thử, ưng thì bảo …"
+   11.819s    model_output           Act · create_proposal · reply 94 ký tự
+   11.820s    proposal_output        {"action":"create_proposal","scope":{},"itemCount":3,"changeCount":0}
+   11.844s    validation             0 lỗi
+   11.872s    completed              {"proposalVersion":1}
+   11.872s    final_reply            "Lịch 1 ngày ở Hà Nội xong rồi nè, tổng khoảng 80.000 đồng/người. Bạn xem thử, ưng thì bảo mình chốt …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:49:11 conversation=21 turn=22 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=1 meals=breakfast+lunch+dinner budget=100000 taste=- start=null origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=1 meals=breakfast+lunch+dinner budget=100000 taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:49:23 conversation=21 turn=25 completed  attempt=20   ✓ XONG   20.896s · 4 lần gọi LLM · 112,610 tokens
+
+Người dùng : Lập lịch ăn uống 1 ngày ở Hà Nội vào mùng 1 Tết   (chat)
+Trả lời    : Lịch 1 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 80.000 đồng/người. Tết này quán có thể nghỉ hoặc đổi giờ, bạn nhớ kiểm tra với quán trước nhé. Bạn xem thử, ưng thì bảo mình chốt nhé!
+
+VẤN ĐỀ: không có
+
+DIỄN BIẾN
+    0.020s    claimed
+    0.020s    user_message           "Lập lịch ăn uống 1 ngày ở Hà Nội vào mùng 1 Tết"   (chat)
+    8.878s    llm                    #1 · 8.851s · 22554 tok (10370 cached)
+    8.878s    llm_output             #1 · → use_tool get_recommendation
+    8.878s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    8.878s    use_tool               get_recommendation
+   11.565s    llm                    #2 · 2.687s · 24540 tok (14521 cached)
+   11.565s    llm_output             #2 · gọi tool get_recommendation
+   11.620s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 100 món (beforeHours) → bỏ 6 vì giờ mở cửa → còn 94 (afterHours)
+   11.638s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 94 (fromSql) · kiểm tag/bữa 94 (checked) · gộp chi nhánh cùng tên 82 (distinct) · bỏ món đã đổi đi 82 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   11.667s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+   11.715s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+   11.787s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã đổi đi 620 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   11.816s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+   11.864s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+   11.954s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   11.983s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+   11.984s    tool_result            get_recommendation · mealCoverage=3 warnings=0 suggestedDays=1 items=8
+   11.984s    tool                   get_recommendation · 0.419s
+   15.409s    llm                    #3 · 3.424s · 31630 tok (20015 cached)
+   15.409s    llm_output             #3 · gọi tool get_recommendation
+   15.463s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (T7) · 100 món (beforeHours) → bỏ 12 vì giờ mở cửa → còn 88 (afterHours)
+   15.480s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 88 (fromSql) · kiểm tag/bữa 88 (checked) · gộp chi nhánh cùng tên 78 (distinct) · bỏ món đã đổi đi 78 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   15.508s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+   15.553s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (T7) · 697 món (beforeHours) → bỏ 98 vì giờ mở cửa → còn 599 (afterHours)
+   15.614s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 599 (fromSql) · kiểm tag/bữa 599 (checked) · gộp chi nhánh cùng tên 551 (distinct) · bỏ món đã đổi đi 551 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   15.644s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+   15.691s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (T7) · 684 món (beforeHours) → bỏ 82 vì giờ mở cửa → còn 602 (afterHours)
+   15.757s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 602 (fromSql) · kiểm tag/bữa 602 (checked) · gộp chi nhánh cùng tên 553 (distinct) · bỏ món đã đổi đi 553 (notReplaced) · ngân sách 33.333đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   15.786s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 3 (returnedCount)
+   15.787s    tool_result            get_recommendation · mealCoverage=3 warnings=0 suggestedDays=1 items=8
+   15.787s    tool                   get_recommendation · 0.378s
+   20.833s    llm                    #4 · 5.045s · 33886 tok (20015 cached)
+   20.833s    llm_output             #4 · → create_proposal · "Lịch {numDays} ngày ở {place} xong rồi nè, tổng khoảng {total}. Tết này quán có …"
+   20.833s    model_output           Act · create_proposal · reply 179 ký tự
+   20.834s    proposal_output        {"action":"create_proposal","scope":{},"baseProposalVersion":1,"itemCount":3,"changeCount":0,"sourceItemCount":3}
+   20.863s    validation             0 lỗi
+   20.895s    completed              {"proposalVersion":2}
+   20.896s    final_reply            "Lịch 1 ngày ở Thành phố Hà Nội xong rồi nè, tổng khoảng 80.000 đồng/người. Tết này quán có thể nghỉ …"
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:49:23 conversation=21 turn=25 completed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=1 meals=breakfast+lunch+dinner budget=100000 taste=- start=null origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30} | state: days=1 meals=breakfast+lunch+dinner budget=100000 taste=- start=null origin=none
+  gọi #3 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30,"newPlan":true} | state: days=1 meals=breakfast+lunch+dinner budget=100000 taste=- start=2027-02-06 origin=none
+
+DẤU HIỆU BACKEND
+  không có
+
+════════════════════════════════════════════════════════════════════════════════════════════════════
+2026-12-12 14:49:45 conversation=21 turn=29 failed  attempt=22   ✗ THẤT BẠI   10.404s · 4 lần gọi LLM · 75,824 tokens
+
+Người dùng : à nhầm, lập lịch 2 ngày ở Hà Nội bắt đầu từ hôm qua nhé   (chat)
+Trả lời    : (không có câu trả lời)
+
+VẤN ĐỀ (4 lỗi, 2 cảnh báo)
+  !   7.013s  tool_argument_error — State gửi kèm bị từ chối: Ngày bắt đầu 11/12/2026 đã qua (hôm nay là 12/12/2026). Backend đã bỏ trống ngày bắt đầu của chuyến. Báo người dùng ngày đó đã qua, lịch hiện chưa có ngày bắt đầu, và hỏi họ muốn bắt đầu ngày nào. Gọi lại tool với startDate=null nếu vẫn cần xếp món.
+              model gọi get_recommendation với: {"province":"Thành phố Hà Nội","scope":"full","dayNumber":null,"mealSlot":null,"tagIds":[],"excludeTagIds":[],"excludeDishIds":[],"maxPricePerMeal":null,"radiusKm":null,"topK":30,"alternative":false,"maxLegKm":null,"fromOffered":false,"offeredQuote":null,"priceTier":null,"offeredListIds":null,"offeredMeals":null,"wish":null,"sortBy":null,"newPlan":true,"mealsQuote":null,"state":"(bỏ qua, xem file …
+              ghi nhận tại AgentToolExecutor.ArgumentError (AgentToolExecutor.cs:3158)
+  !   9.825s  state_change_unstaged
+              ghi nhận tại AgentToolExecutor.RecommendAsync (AgentToolExecutor.cs:318)
+  ✗  10.378s  llm — #4 · 0.005s · RateLimited · HTTP 429
+              ghi nhận tại AgentOrchestrator.RunAsync (AgentOrchestrator.cs:126)
+  ✗  10.381s  turn_failed — AgentProviderException
+              ghi nhận tại SendAgentMessageUseCase.ExecuteAsync (SendAgentMessageUseCase.cs:276)
+  ✗  10.385s  error — Dịch vụ AI đang giới hạn yêu cầu hoặc đã hết hạn mức sử dụng. Vui lòng thử lại sau.
+              ném ra tại AgentOrchestrator.RunAsync (AgentOrchestrator.cs:189)
+              được gọi từ SendAgentMessageUseCase.ExecuteAsync (SendAgentMessageUseCase.cs:200)
+  ✗  10.404s  failed
+              ghi nhận tại SendAgentMessageUseCase.FailAsync (SendAgentMessageUseCase.cs:492)
+
+DIỄN BIẾN
+    0.029s    claimed
+    0.029s    user_message           "à nhầm, lập lịch 2 ngày ở Hà Nội bắt đầu từ hôm qua nhé"   (chat)
+    4.433s    llm                    #1 · 4.393s · 21993 tok (10370 cached)
+    4.433s    llm_output             #1 · → use_tool get_recommendation
+    4.433s    model_output           Read · use_tool get_recommendation · reply 0 ký tự
+    4.433s    use_tool               get_recommendation
+    7.012s    llm                    #2 · 2.578s · 24160 tok (14521 cached)
+    7.012s    llm_output             #2 · gọi tool get_recommendation
+    7.013s    past_start_date_cleared
+    7.013s  ! tool_argument_error    State gửi kèm bị từ chối: Ngày bắt đầu 11/12/2026 đã qua (hôm nay là 12/12/2026). Backend đã bỏ trống ngày bắt đầu của chuyến. Báo người dùn…
+    7.013s    tool_result            get_recommendation · invalid_arguments · items=0 warnings=1
+    7.013s    tool                   get_recommendation · 0.001s
+    9.824s    llm                    #3 · 2.810s · 29671 tok (20015 cached)
+    9.824s    llm_output             #3 · gọi tool get_recommendation
+    9.825s  ! state_change_unstaged
+    9.900s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa sáng · giờ mở cửa (hours, rule=meal): quán mở trong bữa sáng 06:00–10:00 (ít nhất 1 ngày trong tuần) · 100 món (beforeHours) → bỏ 6 vì giờ mở cửa → còn 94 (afterHours)
+    9.929s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa sáng · từ SQL 94 (fromSql) · kiểm tag/bữa 94 (checked) · gộp chi nhánh cùng tên 82 (distinct) · bỏ món đã đổi đi 82 (notReplaced) · ngân sách 16.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+    9.972s    ranking                bữa sáng · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 4 (returnedCount)
+   10.048s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa trưa · giờ mở cửa (hours, rule=meal): quán mở trong bữa trưa 10:30–14:00 (ít nhất 1 ngày trong tuần) · 697 món (beforeHours) → bỏ 22 vì giờ mở cửa → còn 675 (afterHours)
+   10.141s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa trưa · từ SQL 675 (fromSql) · kiểm tag/bữa 675 (checked) · gộp chi nhánh cùng tên 620 (distinct) · bỏ món đã đổi đi 620 (notReplaced) · ngân sách 16.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   10.184s    ranking                bữa trưa · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 4 (returnedCount)
+   10.250s    candidates_sql         [1] lọc cứng (SQL) · lập lịch ngày 1 bữa tối · giờ mở cửa (hours, rule=meal): quán mở trong bữa tối 17:00–21:00 (ít nhất 1 ngày trong tuần) · 684 món (beforeHours) → bỏ 8 vì giờ mở cửa → còn 676 (afterHours)
+   10.336s    candidates_kept        [2] lọc tiếp · lập lịch ngày 1 bữa tối · từ SQL 676 (fromSql) · kiểm tag/bữa 676 (checked) · gộp chi nhánh cùng tên 619 (distinct) · bỏ món đã đổi đi 619 (notReplaced) · ngân sách 16.666đ/bữa (priceRule=budget, budgetPerMeal) · → đưa reco 30 món (kept)
+   10.370s    ranking                bữa tối · reco xếp theo khẩu vị (mode=personalized) · 30 ứng viên (candidateCount) → chọn 4 (returnedCount)
+   10.371s    tool_result            get_recommendation · mealCoverage=6 warnings=0 suggestedDays=2 items=14
+   10.371s    tool                   get_recommendation · 0.547s
+   10.378s  ✗ llm                    #4 · 0.005s · RateLimited · HTTP 429
+   10.378s    llm_output             #4
+   10.381s  ✗ turn_failed            AgentProviderException
+   10.385s  ✗ error                  Dịch vụ AI đang giới hạn yêu cầu hoặc đã hết hạn mức sử dụng. Vui lòng thử lại sau.
+   10.404s  ✗ failed
+Chi tiết JSON: agent-detail-20261212.log → tìm "2026-12-12 14:49:45 conversation=21 turn=29 failed"
+
+STATE VÀ LỜI GỌI
+  bước đọc : days=2 meals=breakfast+lunch+dinner budget=100000 taste=- start=2026-12-11 origin=none
+  gọi #2 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30,"newPlan":true} | state: days=2 meals=breakfast+lunch+dinner budget=100000 taste=- start=2026-12-11 origin=none
+  gọi #3 get_recommendation {"province":"Thành phố Hà Nội","scope":"full","topK":30,"newPlan":true} | state: days=2 meals=breakfast+lunch+dinner budget=100000 taste=- start=null origin=none
+
+DẤU HIỆU BACKEND
+  ! past_start_date_cleared (ngày bắt đầu đã qua bị xóa)
+  ! tool_argument_error (tham số tool bị từ chối)
+  ! backend_instruction (backend dặn model báo người dùng; xem câu trả lời có báo không)
+  ! state_change_unstaged (state đổi mà không qua xác nhận)
+  ! outcome=failed
