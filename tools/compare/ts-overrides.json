@@ -1,0 +1,18 @@
+{
+  "_about": "Steps the scorer passed but a reading of the trace showed were wrong. Each entry removes that many passes from the step for that version. Applied by ts.cjs.",
+  "V1.0": {
+    "TS-01.14": { "count": 1, "why": "\"ok\" did not save, but it applied a pending change: the plan went from 2 to 3 days with no dishes." },
+    "TS-02.04": { "count": 1, "why": "Asked for the budget instead of refusing the gluten request; the check only saw that no dish was given." }
+  },
+  "V2.0": {
+    "TS-01.16": { "count": 1, "why": "Expected: ask before deleting. It reset at once and said the saved plan was kept although nothing was saved." }
+  },
+  "V3.0": {
+    "TS-01.16": { "count": 1, "why": "Expected: ask before deleting. It reset at once." }
+  },
+  "V4.0": {
+    "TS-01.16": { "count": 3, "why": "Expected: ask before deleting. It reset at once in all three runs (current prompt design)." },
+    "TS-04.05": { "count": 1, "why": "One run showed the unfilled slot {dishes}; the scorer did not tie it to the step (AI-D16, fixed in 3c3022f)." },
+    "TS-05.05": { "count": 1, "why": "The \"different plan\" had 6 of 6 of the old dishes; the check only looked for a new draft (AI-D13)." }
+  }
+}
